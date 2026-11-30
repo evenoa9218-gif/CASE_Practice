@@ -430,6 +430,136 @@ const INCOMING_SUBJECT = INCOMING_EXAM ? INCOMING_EXAM.split("_")[0] : null;
 // 여럿 섞여 있어 ?exam= 만으로는 시험 전체가 열려 단원 링크로 쓸 수 없다.
 const INCOMING_GROUP = URLQ.get("group");
 let incomingExamUsed = false;
+// &drill=1 — 「쟁점만」: 지문을 읽고 쟁점만 적어 채점한다. 암기장의 기출 표시에서 들어온다.
+// &timed=1 — 제한시간을 걸고 답안을 쓴다(허브의 주간 실전 세트). &set= 은 그 세트의 이름이다.
+const INCOMING_DRILL = URLQ.get("drill") === "1";
+const INCOMING_TIMED = URLQ.get("timed") === "1";
+const INCOMING_SET = URLQ.get("set");
+let incomingModeUsed = false;
+
+/* ── 네 앱 주고받기 ─────────────────────────────────────────
+   네 앱과 허브가 같은 주소 아래라 localStorage 를 같이 본다.
+     lawmj_inbox_v1  → 암기장. 빠뜨린 쟁점이 「암기장의 이 줄」이라고 보낸다. 암기장이 열릴 때 「모름(?)」으로 찍는다.
+     lawmj_scores_v1 → 허브 점수판. 시간을 재고 쓴 답안의 AI 채점 점수.
+   쟁점이 암기장의 어느 줄인지는 data/br_issues.json 이 안다(Core_Notes/tools/build_bridge.js 가 만든다). */
+const INBOX_KEY = 'lawmj_inbox_v1',
+  SCORES_KEY = 'lawmj_scores_v1';
+const SEC_PER_POINT = 36; // 변시 사례형은 100점에 60분이다(민사 350점 210분 · 형사·공법 200점 120분)
+const nrm = s => (s || '').replace(/[^가-힣A-Za-z0-9]/g, '');
+const bigr = s => {
+  const n = nrm(s),
+    g = new Set();
+  for (let i = 0; i < n.length - 1; i++) g.add(n.slice(i, i + 2));
+  return g;
+};
+// 쟁점의 이름들 — 레지스트리의 label·aliases, 그리고 괄호를 뗀 줄기(「채권자대위권의행사요건(무자력)」 → 「채권자대위권의행사요건」)
+const issueNames = is => {
+  const a = [is.label].concat(is.aliases || []);
+  return [...new Set(a.concat(a.map(n => n.replace(/\(.*?\)/g, ''))).map(nrm).filter(n => n.length >= 2))];
+};
+// 적은 줄이 그 쟁점을 짚었는가. 이름이 통째로 들어 있거나, 글자쌍이 절반 넘게 겹치면 짚은 것으로 본다
+// (「채권자대위권 무자력」 ↔ 「채권자대위권의행사요건」). 후하게 본다 — 여기서 가리려는 것은 「아예 못 본 쟁점」이다.
+function hitsIssue(is, lines, whole) {
+  return issueNames(is).some(n => {
+    if (whole.includes(n)) return true;
+    const g = bigr(n);
+    if (g.size < 2) return false;
+    return lines.some(l => {
+      const lg = bigr(l);
+      let c = 0;
+      g.forEach(x => {
+        if (lg.has(x)) c++;
+      });
+      return c >= 3 && c / g.size >= 0.5 || lg.size >= 3 && c / lg.size >= 0.75;
+    });
+  });
+}
+// 이 문항의 쟁점. 쟁점 표는 **회차 단위**라, 문항이 여럿이면 그 문항의 채점 근거(기준표 조각·모범답안)나
+// 설문에 이름이 나오는 쟁점만 그 문항 것으로 본다. 어느 문항에서도 이름을 못 찾은 쟁점은 rest 로 빼 둔다(채점하지 않는다).
+function groupIssues(detail, g, groups, ids, issueMap) {
+  const all = (ids || []).filter(i => issueMap[i]);
+  if (groups.length <= 1) return {
+    own: all,
+    rest: []
+  };
+  const textOf = x => {
+    const b = x.basisSlice || {};
+    let t = '';
+    if (b.src === 'rubric') t = (b.ranges || []).map(([a, z]) => (detail.rubricText || '').slice(a, z)).join(' ');else if (b.src === 'casebook') t = (b.idx || []).map(i => ((detail.casebookAnswers || [])[i] || {}).answerText || '').join(' ');
+    return t + ' ' + (x.questions || []).map(q => q.ask || '').join(' ');
+  };
+  const T = groups.map(x => {
+    const t = textOf(x);
+    return {
+      key: x.key,
+      t: nrm(t),
+      g: bigr(t)
+    };
+  });
+  const inText = (is, x) => issueNames(is).some(n => {
+    if (x.t.includes(n)) return true;
+    const ng = bigr(n);
+    if (ng.size < 3) return false;
+    let c = 0;
+    ng.forEach(y => {
+      if (x.g.has(y)) c++;
+    });
+    return c / ng.size >= 0.85;
+  });
+  const own = [],
+    rest = [];
+  all.forEach(id => {
+    const where = T.filter(x => inText(issueMap[id], x)).map(x => x.key);
+    if (where.includes(g.key)) own.push(id);else if (!where.length) rest.push(id);
+  });
+  return {
+    own,
+    rest
+  };
+}
+let BR_ISSUES = null;
+const loadBrIssues = () => BR_ISSUES || (BR_ISSUES = fetch('data/br_issues.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+// 빠뜨린 쟁점을 암기장의 그 줄로 보낸다. 줄을 찾은 쟁점의 줄 수를 돌려준다(못 찾으면 0).
+async function sendMissed(examId, ids) {
+  const br = await loadBrIssues(),
+    subs = br.subs || [],
+    rows = [];
+  ids.forEach(id => {
+    const v = (br[examId] || {})[id] || (br['*'] || {})[id];
+    if (!v) return;
+    v.split(';').forEach(r => {
+      const p = r.split('|');
+      if (subs[+p[0]]) rows.push({
+        s: subs[+p[0]],
+        u: p[1],
+        b: p[2],
+        f: '사례형',
+        t: Date.now()
+      });
+    });
+  });
+  if (!rows.length) return 0;
+  try {
+    const a = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]') || [];
+    rows.forEach(x => {
+      if (!a.some(y => y.b === x.b)) a.push(x);
+    });
+    localStorage.setItem(INBOX_KEY, JSON.stringify(a.slice(-400)));
+    return rows.length;
+  } catch {
+    return 0;
+  }
+}
+const pushScore = rec => {
+  try {
+    const a = JSON.parse(localStorage.getItem(SCORES_KEY) || '[]') || [];
+    a.push({
+      t: Date.now(),
+      ...rec
+    });
+    localStorage.setItem(SCORES_KEY, JSON.stringify(a.slice(-300)));
+  } catch {}
+};
 
 // 문항 라벨의 근거. groupSource가 "시험지"면 원본 시험지에서 표제를 직접 읽은
 // 것이고, 그 밖의 값이 붙어 있으면 근거를 못 찾아 추정한 것이다. 표시가 아예
@@ -1415,6 +1545,15 @@ function Solve({
   const [saved, setSaved] = useState(false);
   const [showProblem, setShowProblem] = useState(true);
   const startRef = useRef(Date.now());
+  // 쟁점만 뽑기(drill: {text,res}) · 제한시간 답안(timedAns). 주소로 들어온 모드는 처음 연 문제에만 건다.
+  const [drill, setDrill] = useState(() => INCOMING_DRILL && !incomingModeUsed ? {
+    text: "",
+    res: null
+  } : null);
+  const [timedAns, setTimedAns] = useState(() => INCOMING_TIMED && !INCOMING_DRILL && !incomingModeUsed);
+  useEffect(() => {
+    incomingModeUsed = true;
+  }, []);
 
   // 좌우 폭 비율(%) — 가운데 분할선을 끌어서 조절, localStorage에 유지
   const [split, setSplit] = useState(() => {
@@ -1501,6 +1640,50 @@ function Solve({
   // 삼는다 — 채점 Worker에도 같은 기준을 알려준다. 0으로 두면 화면에 `45 / 0점`이
   // 뜨고 진도 집계의 득점률도 무너진다.
   const maxPts = g?.points > 0 ? g.points : 100;
+
+  // 제한시간(초). 쟁점만 뽑기는 답안 시간의 5분의 1(적어도 3분), 답안은 배점대로(100점에 60분).
+  const limit = drill && !drill.res ? Math.max(180, Math.round(maxPts * SEC_PER_POINT * 0.2)) : timedAns && !drill ? maxPts * SEC_PER_POINT : null;
+  const left = limit != null ? limit - elapsed : null;
+  const over = left != null && left <= 0;
+  const restart = () => {
+    startRef.current = Date.now();
+    setElapsed(0);
+  };
+  const scoreDrill = async () => {
+    if (!drill || drill.res || !detail || !g) return;
+    const {
+      own,
+      rest
+    } = groupIssues(detail, g, groups, exam.issueIds, issueMap);
+    const lines = drill.text.split(/[\n,;]+/).map(t => t.trim()).filter(t => nrm(t).length >= 2);
+    const whole = nrm(drill.text);
+    const hit = own.filter(id => hitsIssue(issueMap[id], lines, whole));
+    const miss = own.filter(id => !hit.includes(id));
+    const extra = lines.filter(l => ![...own, ...rest].some(id => hitsIssue(issueMap[id], [l], nrm(l))));
+    setDrill(d => ({
+      ...d,
+      res: {
+        hit,
+        miss,
+        rest,
+        extra,
+        sent: null,
+        sec: elapsed
+      }
+    }));
+    const sent = miss.length ? await sendMissed(exam.id, miss) : 0;
+    setDrill(d => d && d.res ? {
+      ...d,
+      res: {
+        ...d.res,
+        sent
+      }
+    } : d);
+  };
+  // 시간이 끝나면 그때까지 적은 것으로 채점한다
+  useEffect(() => {
+    if (drill && !drill.res && over) scoreDrill();
+  }, [over]);
 
   // 채점 근거가 부실한 회차를 **채점 전에** 알린다. 예전에는 다 돌린 뒤 결과 첫 줄에서야
   // "근거 없이 평가했다"는 걸 알 수 있어, 알고도 쓸 수 있었던 돈과 시간이 그냥 나갔다.
@@ -1697,6 +1880,27 @@ function Solve({
           feedback: body,
           seconds: elapsed
         });
+        // 시간을 재고 쓴 답안이면 허브 점수판에 남긴다
+        if (timedAns) pushScore({
+          k: 'case',
+          set: INCOMING_SET || null,
+          area: subject,
+          label: `${exam.label} ${g.label}`,
+          score,
+          max: maxPts,
+          sec: elapsed
+        });
+      }
+      // 「놓친 쟁점」 절에 적힌 쟁점을 암기장의 그 줄로 보낸다
+      const lost = ((body.split(/^##\s*놓친 쟁점.*$/m)[1] || '').split(/^##\s/m)[0].match(/^\s*[-*]\s*\*\*.+?\*\*/gm) || []).map(t => t.replace(/^\s*[-*]\s*\*\*|\*\*$/g, ''));
+      if (lost.length) {
+        const ids = exam.issueIds.filter(id => issueMap[id] && lost.some(n => hitsIssue(issueMap[id], [n], nrm(n))));
+        if (ids.length) sendMissed(exam.id, ids).then(n => {
+          if (n) setGrade(v => v ? {
+            ...v,
+            sent: n
+          } : v);
+        });
       }
     } catch (e) {
       setGrade({
@@ -1719,7 +1923,9 @@ function Solve({
     onClick: onBack
   }, "← 목록"), /*#__PURE__*/React.createElement("div", {
     className: "row"
-  }, /*#__PURE__*/React.createElement("span", {
+  }, limit != null ? /*#__PURE__*/React.createElement("span", {
+    className: "tag" + (left <= 60 ? " warn" : "")
+  }, over ? "제한시간 종료" : "남은 시간 " + mmss(left)) : /*#__PURE__*/React.createElement("span", {
     className: "muted"
   }, "경과 ", mmss(elapsed)), /*#__PURE__*/React.createElement("span", {
     className: "muted"
@@ -1744,7 +1950,9 @@ function Solve({
     style: {
       fontSize: 16
     }
-  }, exam.label)), /*#__PURE__*/React.createElement("div", {
+  }, exam.label)), drill && !drill.res || timedAns && !drill && !grade && !reveal ? /*#__PURE__*/React.createElement("div", {
+    className: "muted"
+  }, "쟁점은 채점한 뒤에 보입니다.") : /*#__PURE__*/React.createElement("div", {
     className: "row"
   }, exam.issueIds.map(i => /*#__PURE__*/React.createElement("span", {
     key: i,
@@ -1830,14 +2038,139 @@ function Solve({
     title: "드래그해서 좌우 폭 조절 (더블클릭: 5:5)"
   }), /*#__PURE__*/React.createElement("div", {
     className: "solve-col"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, drill && !drill.res && /*#__PURE__*/React.createElement("div", {
     className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "title"
+  }, g.label, " 쟁점만 뽑기"), /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginBottom: 9,
+      lineHeight: 1.7
+    }
+  }, "지문과 설문을 읽고 이 문항의 쟁점을 한 줄에 하나씩 적으십시오. 답안은 쓰지 않습니다. 남은 시간이 끝나면 그때까지 적은 것으로 채점합니다."), /*#__PURE__*/React.createElement("textarea", {
+    className: "answer-sheet",
+    style: {
+      minHeight: 200
+    },
+    value: drill.text,
+    onChange: e => setDrill(d => ({
+      ...d,
+      text: e.target.value
+    })),
+    placeholder: "한 줄에 쟁점 하나"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginTop: 9,
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "muted"
+  }, drill.text.split(/[\n,;]+/).filter(t => t.trim()).length, "개 적음"), /*#__PURE__*/React.createElement("button", {
+    className: "btn pri",
+    onClick: scoreDrill,
+    disabled: !drill.text.trim()
+  }, "채점"))), drill && drill.res && /*#__PURE__*/React.createElement("div", {
+    className: "card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "title"
+  }, g.label, " 쟁점만 뽑기 — 결과"), /*#__PURE__*/React.createElement("div", {
+    className: "row",
+    style: {
+      marginBottom: 11
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "tag gold"
+  }, "짚은 쟁점 ", drill.res.hit.length, " / ", drill.res.hit.length + drill.res.miss.length), /*#__PURE__*/React.createElement("span", {
+    className: "muted"
+  }, "걸린 시간 ", mmss(drill.res.sec))), drill.res.hit.length + drill.res.miss.length === 0 && /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginBottom: 9
+    }
+  }, "이 문항은 쟁점 표에서 가려낸 쟁점이 없어 채점하지 못했습니다."), drill.res.hit.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginBottom: 5
+    }
+  }, "짚은 쟁점"), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, drill.res.hit.map(i => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "tag ok"
+  }, issueMap[i].label)))), drill.res.miss.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginBottom: 5
+    }
+  }, "빠뜨린 쟁점"), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, drill.res.miss.map(i => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "tag warn"
+  }, issueMap[i].label))), /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginTop: 6
+    }
+  }, drill.res.sent == null ? "암기장에 보내는 중입니다…" : drill.res.sent > 0 ? `빠뜨린 쟁점의 암기장 줄 ${drill.res.sent}개를 「모름」으로 보냈습니다. 암기장을 열면 표시됩니다.` : "빠뜨린 쟁점에 맞는 암기장 줄을 찾지 못했습니다.")), drill.res.extra.length > 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginBottom: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginBottom: 5
+    }
+  }, "쟁점 표에 없는 입력 (채점하지 않았습니다)"), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, drill.res.extra.map((l, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "tag"
+  }, l)))), drill.res.rest.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "muted",
+    style: {
+      marginBottom: 10,
+      lineHeight: 1.7
+    }
+  }, "어느 문항의 쟁점인지 가리지 못해 채점에서 뺀 쟁점: ", drill.res.rest.map(i => issueMap[i].label).join(" · ")), /*#__PURE__*/React.createElement("div", {
+    className: "row"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "btn pri",
+    onClick: () => {
+      setDrill(null);
+      setTimedAns(true);
+      restart();
+    }
+  }, "시간 재고 답안 쓰기 (", Math.round(maxPts * SEC_PER_POINT / 60), "분) →"), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => {
+      setDrill(null);
+      restart();
+    }
+  }, "시간 없이 답안 쓰기"))), /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    style: drill ? {
+      display: 'none'
+    } : null
   }, /*#__PURE__*/React.createElement("div", {
     className: "title"
   }, g.label, " 답안 작성 ", saved && /*#__PURE__*/React.createElement("span", {
     className: "tag ok"
-  }, "기록됨")), /*#__PURE__*/React.createElement("textarea", {
+  }, "기록됨")), timedAns && over && /*#__PURE__*/React.createElement("div", {
+    className: "banner"
+  }, "제한시간이 끝났습니다. 지금까지 쓴 답안으로 채점하십시오."), /*#__PURE__*/React.createElement("textarea", {
     className: "answer-sheet",
+    readOnly: timedAns && over,
     value: answers[g.key] || "",
     onChange: e => setAnswer(g.key, e.target.value),
     placeholder: `${g.label}에 대한 답안을 작성하세요. 자동 임시저장됩니다.`
@@ -1858,7 +2191,10 @@ function Solve({
     className: "btn",
     onClick: () => setPage(p => p + 1)
   }, "다음 문제 →")))), /*#__PURE__*/React.createElement("div", {
-    className: "row"
+    className: "row",
+    style: drill ? {
+      display: 'none'
+    } : null
   }, /*#__PURE__*/React.createElement("button", {
     className: "btn pri",
     onClick: submit,
@@ -1925,7 +2261,12 @@ function Solve({
     style: {
       marginTop: 9
     }
-  }, "이 피드백은 이 기기에만 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.")), reveal && /*#__PURE__*/React.createElement("div", {
+  }, "이 피드백은 이 기기에만 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.", grade.sent > 0 && ` 놓친 쟁점의 암기장 줄 ${grade.sent}개를 「모름」으로 보냈습니다.`, " ", /*#__PURE__*/React.createElement("a", {
+    href: "/RECORD_Practice/",
+    style: {
+      whiteSpace: 'nowrap'
+    }
+  }, "기록형으로 이어 가기 ↗"))), reveal && /*#__PURE__*/React.createElement("div", {
     className: "card"
   }, /*#__PURE__*/React.createElement("div", {
     className: "tabs",
