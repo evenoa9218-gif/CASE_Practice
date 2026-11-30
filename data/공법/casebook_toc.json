@@ -2065,7 +2065,7 @@
   },
   "parts": [
    {
-    "title": "기출 해설 (12사례)",
+    "title": "변호사시험 기출 해설 (12사례)",
     "cases": [
      {
       "uid": "pa001",
@@ -2169,11 +2169,219 @@
      {
       "uid": "pa012",
       "caseNo": "4-2-1",
-      "source": "제4회 변호사시험 제2문의 1",
-      "label": "제4회 변호사시험 제2문의 1",
+      "source": "제4회 변호사시험 제2문의 1·2",
+      "label": "제4회 변호사시험 제2문의 1·2",
       "examId": "공법_변시_4회_사례",
       "groupKey": null,
       "kind": "exam"
+     }
+    ]
+   },
+   {
+    "title": "입법고시 기출 (2015~2025년, 11회)",
+    "cases": [
+     {
+      "uid": "pa013",
+      "caseNo": "입41",
+      "source": "2025년 제41회 입법고시",
+      "label": "2025년 제41회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa014",
+      "caseNo": "입40",
+      "source": "2024년 제40회 입법고시",
+      "label": "2024년 제40회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa015",
+      "caseNo": "입39",
+      "source": "2023년 제39회 입법고시",
+      "label": "2023년 제39회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa016",
+      "caseNo": "입38",
+      "source": "2022년 제38회 입법고시",
+      "label": "2022년 제38회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa017",
+      "caseNo": "입37",
+      "source": "2021년 제37회 입법고시",
+      "label": "2021년 제37회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa018",
+      "caseNo": "입36",
+      "source": "2020년 제36회 입법고시",
+      "label": "2020년 제36회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa019",
+      "caseNo": "입35",
+      "source": "2019년 제35회 입법고시",
+      "label": "2019년 제35회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa020",
+      "caseNo": "입34",
+      "source": "2018년 제34회 입법고시",
+      "label": "2018년 제34회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa021",
+      "caseNo": "입33",
+      "source": "2017년 제33회 입법고시",
+      "label": "2017년 제33회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa022",
+      "caseNo": "입32",
+      "source": "2016년 제32회 입법고시",
+      "label": "2016년 제32회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa023",
+      "caseNo": "입31",
+      "source": "2015년 제31회 입법고시",
+      "label": "2015년 제31회 입법고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     }
+    ]
+   },
+   {
+    "title": "법원행정고시 기출 (2015~2025년, 11회)",
+    "cases": [
+     {
+      "uid": "pa024",
+      "caseNo": "법43",
+      "source": "2025년 제43회 법원행정고시",
+      "label": "2025년 제43회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa025",
+      "caseNo": "법42",
+      "source": "2024년 제42회 법원행정고시",
+      "label": "2024년 제42회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa026",
+      "caseNo": "법41",
+      "source": "2023년 제41회 법원행정고시",
+      "label": "2023년 제41회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa027",
+      "caseNo": "법40",
+      "source": "2022년 제40회 법원행정고시",
+      "label": "2022년 제40회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa028",
+      "caseNo": "법39",
+      "source": "2021년 제39회 법원행정고시",
+      "label": "2021년 제39회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa029",
+      "caseNo": "법38",
+      "source": "2020년 제38회 법원행정고시",
+      "label": "2020년 제38회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa030",
+      "caseNo": "법37",
+      "source": "2019년 제37회 법원행정고시",
+      "label": "2019년 제37회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa031",
+      "caseNo": "법36",
+      "source": "2018년 제36회 법원행정고시",
+      "label": "2018년 제36회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa032",
+      "caseNo": "법35",
+      "source": "2017년 제35회 법원행정고시",
+      "label": "2017년 제35회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa033",
+      "caseNo": "법34",
+      "source": "2016년 제34회 법원행정고시",
+      "label": "2016년 제34회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa034",
+      "caseNo": "법33",
+      "source": "2015년 제33회 법원행정고시",
+      "label": "2015년 제33회 법원행정고시",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
      }
     ]
    }
