@@ -2065,112 +2065,522 @@
   },
   "parts": [
    {
-    "title": "변호사시험 기출 해설 (12사례)",
+    "title": "제1편 5급 공채 (33사례)",
     "cases": [
      {
       "uid": "pa001",
+      "caseNo": "5급25-1",
+      "source": "2025년 5급 공채",
+      "label": "2025년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa002",
+      "caseNo": "5급25-2",
+      "source": "2025년 5급 공채",
+      "label": "2025년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa003",
+      "caseNo": "5급25-3",
+      "source": "2025년 5급 공채",
+      "label": "2025년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa004",
+      "caseNo": "5급24-1",
+      "source": "2024년 5급 공채",
+      "label": "2024년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa005",
+      "caseNo": "5급24-2",
+      "source": "2024년 5급 공채",
+      "label": "2024년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa006",
+      "caseNo": "5급24-3",
+      "source": "2024년 5급 공채",
+      "label": "2024년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa007",
+      "caseNo": "5급23-1",
+      "source": "2023년 5급 공채",
+      "label": "2023년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa008",
+      "caseNo": "5급23-2",
+      "source": "2023년 5급 공채",
+      "label": "2023년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa009",
+      "caseNo": "5급23-3",
+      "source": "2023년 5급 공채",
+      "label": "2023년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa010",
+      "caseNo": "5급22-1",
+      "source": "2022년 5급 공채",
+      "label": "2022년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa011",
+      "caseNo": "5급22-2",
+      "source": "2022년 5급 공채",
+      "label": "2022년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa012",
+      "caseNo": "5급22-3",
+      "source": "2022년 5급 공채",
+      "label": "2022년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa013",
+      "caseNo": "5급21-1",
+      "source": "2021년 5급 공채",
+      "label": "2021년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa014",
+      "caseNo": "5급21-2",
+      "source": "2021년 5급 공채",
+      "label": "2021년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa015",
+      "caseNo": "5급21-3",
+      "source": "2021년 5급 공채",
+      "label": "2021년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa016",
+      "caseNo": "5급20-1",
+      "source": "2020년 5급 공채",
+      "label": "2020년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa017",
+      "caseNo": "5급20-2",
+      "source": "2020년 5급 공채",
+      "label": "2020년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa018",
+      "caseNo": "5급20-3",
+      "source": "2020년 5급 공채",
+      "label": "2020년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa019",
+      "caseNo": "5급19-1",
+      "source": "2019년 5급 공채",
+      "label": "2019년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa020",
+      "caseNo": "5급19-2",
+      "source": "2019년 5급 공채",
+      "label": "2019년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa021",
+      "caseNo": "5급19-3",
+      "source": "2019년 5급 공채",
+      "label": "2019년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa022",
+      "caseNo": "5급18-1",
+      "source": "2018년 5급 공채",
+      "label": "2018년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa023",
+      "caseNo": "5급18-2",
+      "source": "2018년 5급 공채",
+      "label": "2018년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa024",
+      "caseNo": "5급18-3",
+      "source": "2018년 5급 공채",
+      "label": "2018년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa025",
+      "caseNo": "5급17-1",
+      "source": "2017년 5급 공채",
+      "label": "2017년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa026",
+      "caseNo": "5급17-2",
+      "source": "2017년 5급 공채",
+      "label": "2017년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa027",
+      "caseNo": "5급17-3",
+      "source": "2017년 5급 공채",
+      "label": "2017년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa028",
+      "caseNo": "5급16-1",
+      "source": "2016년 5급 공채",
+      "label": "2016년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa029",
+      "caseNo": "5급16-2",
+      "source": "2016년 5급 공채",
+      "label": "2016년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa030",
+      "caseNo": "5급16-3",
+      "source": "2016년 5급 공채",
+      "label": "2016년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa031",
+      "caseNo": "5급15-1",
+      "source": "2015년 5급 공채",
+      "label": "2015년 5급 공채 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa032",
+      "caseNo": "5급15-2",
+      "source": "2015년 5급 공채",
+      "label": "2015년 5급 공채 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa033",
+      "caseNo": "5급15-3",
+      "source": "2015년 5급 공채",
+      "label": "2015년 5급 공채 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     }
+    ]
+   },
+   {
+    "title": "제2편 변호사시험 (24사례)",
+    "cases": [
+     {
+      "uid": "pa034",
       "caseNo": "15-1-3",
-      "source": "제15회 변호사시험 제1문의 3",
+      "source": "제15회 변호사시험",
       "label": "제15회 변호사시험 제1문의 3",
       "examId": "공법_변시_15회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa002",
+      "uid": "pa035",
+      "caseNo": "15-2",
+      "source": "제15회 변호사시험",
+      "label": "제15회 변호사시험 제2문",
+      "examId": "공법_변시_15회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa036",
       "caseNo": "14-1",
-      "source": "제14회 변호사시험 제1문",
+      "source": "제14회 변호사시험",
       "label": "제14회 변호사시험 제1문",
       "examId": "공법_변시_14회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa003",
+      "uid": "pa037",
+      "caseNo": "14-2",
+      "source": "제14회 변호사시험",
+      "label": "제14회 변호사시험 제2문",
+      "examId": "공법_변시_14회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa038",
       "caseNo": "13-1",
-      "source": "제13회 변호사시험 제1문",
+      "source": "제13회 변호사시험",
       "label": "제13회 변호사시험 제1문",
       "examId": "공법_변시_13회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa004",
+      "uid": "pa039",
+      "caseNo": "13-2",
+      "source": "제13회 변호사시험",
+      "label": "제13회 변호사시험 제2문",
+      "examId": "공법_변시_13회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa040",
       "caseNo": "12-1",
-      "source": "제12회 변호사시험 제1문",
+      "source": "제12회 변호사시험",
       "label": "제12회 변호사시험 제1문",
       "examId": "공법_변시_12회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa005",
+      "uid": "pa041",
+      "caseNo": "12-2",
+      "source": "제12회 변호사시험",
+      "label": "제12회 변호사시험 제2문",
+      "examId": "공법_변시_12회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa042",
       "caseNo": "11-1",
-      "source": "제11회 변호사시험 제1문",
+      "source": "제11회 변호사시험",
       "label": "제11회 변호사시험 제1문",
       "examId": "공법_변시_11회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa006",
+      "uid": "pa043",
+      "caseNo": "11-2",
+      "source": "제11회 변호사시험",
+      "label": "제11회 변호사시험 제2문",
+      "examId": "공법_변시_11회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa044",
       "caseNo": "10-1-2",
-      "source": "제10회 변호사시험 제1문의 2",
+      "source": "제10회 변호사시험",
       "label": "제10회 변호사시험 제1문의 2",
       "examId": "공법_변시_10회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa007",
+      "uid": "pa045",
+      "caseNo": "10-2",
+      "source": "제10회 변호사시험",
+      "label": "제10회 변호사시험 제2문",
+      "examId": "공법_변시_10회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa046",
       "caseNo": "9-1-2",
-      "source": "제9회 변호사시험 제1문의 2",
+      "source": "제9회 변호사시험",
       "label": "제9회 변호사시험 제1문의 2",
       "examId": "공법_변시_9회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa008",
+      "uid": "pa047",
+      "caseNo": "9-2",
+      "source": "제9회 변호사시험",
+      "label": "제9회 변호사시험 제2문",
+      "examId": "공법_변시_9회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa048",
       "caseNo": "8-1-2",
-      "source": "제8회 변호사시험 제1문의 2",
+      "source": "제8회 변호사시험",
       "label": "제8회 변호사시험 제1문의 2",
       "examId": "공법_변시_8회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa009",
+      "uid": "pa049",
+      "caseNo": "8-2",
+      "source": "제8회 변호사시험",
+      "label": "제8회 변호사시험 제2문",
+      "examId": "공법_변시_8회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa050",
       "caseNo": "7-1",
-      "source": "제7회 변호사시험 제1문",
+      "source": "제7회 변호사시험",
       "label": "제7회 변호사시험 제1문",
       "examId": "공법_변시_7회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa010",
+      "uid": "pa051",
+      "caseNo": "7-2",
+      "source": "제7회 변호사시험",
+      "label": "제7회 변호사시험 제2문",
+      "examId": "공법_변시_7회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa052",
       "caseNo": "6-1",
-      "source": "제6회 변호사시험 제1문",
+      "source": "제6회 변호사시험",
       "label": "제6회 변호사시험 제1문",
       "examId": "공법_변시_6회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa011",
+      "uid": "pa053",
+      "caseNo": "6-2",
+      "source": "제6회 변호사시험",
+      "label": "제6회 변호사시험 제2문",
+      "examId": "공법_변시_6회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa054",
       "caseNo": "5-1",
-      "source": "제5회 변호사시험 제1문",
+      "source": "제5회 변호사시험",
       "label": "제5회 변호사시험 제1문",
       "examId": "공법_변시_5회_사례",
       "groupKey": null,
       "kind": "exam"
      },
      {
-      "uid": "pa012",
+      "uid": "pa055",
+      "caseNo": "5-2",
+      "source": "제5회 변호사시험",
+      "label": "제5회 변호사시험 제2문",
+      "examId": "공법_변시_5회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa056",
       "caseNo": "4-2-1",
-      "source": "제4회 변호사시험 제2문의 1·2",
-      "label": "제4회 변호사시험 제2문의 1·2",
+      "source": "제4회 변호사시험",
+      "label": "제4회 변호사시험 제2문의 1",
+      "examId": "공법_변시_4회_사례",
+      "groupKey": null,
+      "kind": "exam"
+     },
+     {
+      "uid": "pa057",
+      "caseNo": "4-2-2",
+      "source": "제4회 변호사시험",
+      "label": "제4회 변호사시험 제2문의 2",
       "examId": "공법_변시_4회_사례",
       "groupKey": null,
       "kind": "exam"
@@ -2178,103 +2588,301 @@
     ]
    },
    {
-    "title": "입법고시 기출 (2015~2025년, 11회)",
+    "title": "제3편 입법고시 (33사례)",
     "cases": [
      {
-      "uid": "pa013",
-      "caseNo": "입41",
+      "uid": "pa058",
+      "caseNo": "입41-1",
       "source": "2025년 제41회 입법고시",
-      "label": "2025년 제41회 입법고시",
+      "label": "2025년 제41회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa014",
-      "caseNo": "입40",
+      "uid": "pa059",
+      "caseNo": "입41-2",
+      "source": "2025년 제41회 입법고시",
+      "label": "2025년 제41회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa060",
+      "caseNo": "입41-3",
+      "source": "2025년 제41회 입법고시",
+      "label": "2025년 제41회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa061",
+      "caseNo": "입40-1",
       "source": "2024년 제40회 입법고시",
-      "label": "2024년 제40회 입법고시",
+      "label": "2024년 제40회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa015",
-      "caseNo": "입39",
+      "uid": "pa062",
+      "caseNo": "입40-2",
+      "source": "2024년 제40회 입법고시",
+      "label": "2024년 제40회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa063",
+      "caseNo": "입40-3",
+      "source": "2024년 제40회 입법고시",
+      "label": "2024년 제40회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa064",
+      "caseNo": "입39-1",
       "source": "2023년 제39회 입법고시",
-      "label": "2023년 제39회 입법고시",
+      "label": "2023년 제39회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa016",
-      "caseNo": "입38",
+      "uid": "pa065",
+      "caseNo": "입39-2",
+      "source": "2023년 제39회 입법고시",
+      "label": "2023년 제39회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa066",
+      "caseNo": "입39-3",
+      "source": "2023년 제39회 입법고시",
+      "label": "2023년 제39회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa067",
+      "caseNo": "입38-1",
       "source": "2022년 제38회 입법고시",
-      "label": "2022년 제38회 입법고시",
+      "label": "2022년 제38회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa017",
-      "caseNo": "입37",
+      "uid": "pa068",
+      "caseNo": "입38-2",
+      "source": "2022년 제38회 입법고시",
+      "label": "2022년 제38회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa069",
+      "caseNo": "입38-3",
+      "source": "2022년 제38회 입법고시",
+      "label": "2022년 제38회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa070",
+      "caseNo": "입37-1",
       "source": "2021년 제37회 입법고시",
-      "label": "2021년 제37회 입법고시",
+      "label": "2021년 제37회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa018",
-      "caseNo": "입36",
+      "uid": "pa071",
+      "caseNo": "입37-2",
+      "source": "2021년 제37회 입법고시",
+      "label": "2021년 제37회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa072",
+      "caseNo": "입37-3",
+      "source": "2021년 제37회 입법고시",
+      "label": "2021년 제37회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa073",
+      "caseNo": "입36-1",
       "source": "2020년 제36회 입법고시",
-      "label": "2020년 제36회 입법고시",
+      "label": "2020년 제36회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa019",
-      "caseNo": "입35",
+      "uid": "pa074",
+      "caseNo": "입36-2",
+      "source": "2020년 제36회 입법고시",
+      "label": "2020년 제36회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa075",
+      "caseNo": "입36-3",
+      "source": "2020년 제36회 입법고시",
+      "label": "2020년 제36회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa076",
+      "caseNo": "입35-1",
       "source": "2019년 제35회 입법고시",
-      "label": "2019년 제35회 입법고시",
+      "label": "2019년 제35회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa020",
-      "caseNo": "입34",
+      "uid": "pa077",
+      "caseNo": "입35-2",
+      "source": "2019년 제35회 입법고시",
+      "label": "2019년 제35회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa078",
+      "caseNo": "입35-3",
+      "source": "2019년 제35회 입법고시",
+      "label": "2019년 제35회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa079",
+      "caseNo": "입34-1",
       "source": "2018년 제34회 입법고시",
-      "label": "2018년 제34회 입법고시",
+      "label": "2018년 제34회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa021",
-      "caseNo": "입33",
+      "uid": "pa080",
+      "caseNo": "입34-2",
+      "source": "2018년 제34회 입법고시",
+      "label": "2018년 제34회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa081",
+      "caseNo": "입34-3",
+      "source": "2018년 제34회 입법고시",
+      "label": "2018년 제34회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa082",
+      "caseNo": "입33-1",
       "source": "2017년 제33회 입법고시",
-      "label": "2017년 제33회 입법고시",
+      "label": "2017년 제33회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa022",
-      "caseNo": "입32",
+      "uid": "pa083",
+      "caseNo": "입33-2",
+      "source": "2017년 제33회 입법고시",
+      "label": "2017년 제33회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa084",
+      "caseNo": "입33-3",
+      "source": "2017년 제33회 입법고시",
+      "label": "2017년 제33회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa085",
+      "caseNo": "입32-1",
       "source": "2016년 제32회 입법고시",
-      "label": "2016년 제32회 입법고시",
+      "label": "2016년 제32회 입법고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa023",
-      "caseNo": "입31",
+      "uid": "pa086",
+      "caseNo": "입32-2",
+      "source": "2016년 제32회 입법고시",
+      "label": "2016년 제32회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa087",
+      "caseNo": "입32-3",
+      "source": "2016년 제32회 입법고시",
+      "label": "2016년 제32회 입법고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa088",
+      "caseNo": "입31-1",
       "source": "2015년 제31회 입법고시",
-      "label": "2015년 제31회 입법고시",
+      "label": "2015년 제31회 입법고시 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa089",
+      "caseNo": "입31-2",
+      "source": "2015년 제31회 입법고시",
+      "label": "2015년 제31회 입법고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa090",
+      "caseNo": "입31-3",
+      "source": "2015년 제31회 입법고시",
+      "label": "2015년 제31회 입법고시 제3문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
@@ -2282,103 +2890,202 @@
     ]
    },
    {
-    "title": "법원행정고시 기출 (2015~2025년, 11회)",
+    "title": "제4편 법원행정고시 (22사례)",
     "cases": [
      {
-      "uid": "pa024",
-      "caseNo": "법43",
+      "uid": "pa091",
+      "caseNo": "법43-1",
       "source": "2025년 제43회 법원행정고시",
-      "label": "2025년 제43회 법원행정고시",
+      "label": "2025년 제43회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa025",
-      "caseNo": "법42",
+      "uid": "pa092",
+      "caseNo": "법42-1",
       "source": "2024년 제42회 법원행정고시",
-      "label": "2024년 제42회 법원행정고시",
+      "label": "2024년 제42회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa026",
-      "caseNo": "법41",
+      "uid": "pa093",
+      "caseNo": "법42-2",
+      "source": "2024년 제42회 법원행정고시",
+      "label": "2024년 제42회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa094",
+      "caseNo": "법41-1",
       "source": "2023년 제41회 법원행정고시",
-      "label": "2023년 제41회 법원행정고시",
+      "label": "2023년 제41회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa027",
-      "caseNo": "법40",
+      "uid": "pa095",
+      "caseNo": "법41-2",
+      "source": "2023년 제41회 법원행정고시",
+      "label": "2023년 제41회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa096",
+      "caseNo": "법40-1",
       "source": "2022년 제40회 법원행정고시",
-      "label": "2022년 제40회 법원행정고시",
+      "label": "2022년 제40회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa028",
-      "caseNo": "법39",
+      "uid": "pa097",
+      "caseNo": "법40-2",
+      "source": "2022년 제40회 법원행정고시",
+      "label": "2022년 제40회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa098",
+      "caseNo": "법39-1",
       "source": "2021년 제39회 법원행정고시",
-      "label": "2021년 제39회 법원행정고시",
+      "label": "2021년 제39회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa029",
-      "caseNo": "법38",
+      "uid": "pa099",
+      "caseNo": "법39-2",
+      "source": "2021년 제39회 법원행정고시",
+      "label": "2021년 제39회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa100",
+      "caseNo": "법38-1",
       "source": "2020년 제38회 법원행정고시",
-      "label": "2020년 제38회 법원행정고시",
+      "label": "2020년 제38회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa030",
-      "caseNo": "법37",
+      "uid": "pa101",
+      "caseNo": "법38-2",
+      "source": "2020년 제38회 법원행정고시",
+      "label": "2020년 제38회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa102",
+      "caseNo": "법37-1",
       "source": "2019년 제37회 법원행정고시",
-      "label": "2019년 제37회 법원행정고시",
+      "label": "2019년 제37회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa031",
-      "caseNo": "법36",
+      "uid": "pa103",
+      "caseNo": "법37-2",
+      "source": "2019년 제37회 법원행정고시",
+      "label": "2019년 제37회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa104",
+      "caseNo": "법36-1",
       "source": "2018년 제36회 법원행정고시",
-      "label": "2018년 제36회 법원행정고시",
+      "label": "2018년 제36회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa032",
-      "caseNo": "법35",
+      "uid": "pa105",
+      "caseNo": "법36-2",
+      "source": "2018년 제36회 법원행정고시",
+      "label": "2018년 제36회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa106",
+      "caseNo": "법35-1",
       "source": "2017년 제35회 법원행정고시",
-      "label": "2017년 제35회 법원행정고시",
+      "label": "2017년 제35회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa033",
-      "caseNo": "법34",
+      "uid": "pa107",
+      "caseNo": "법35-2",
+      "source": "2017년 제35회 법원행정고시",
+      "label": "2017년 제35회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa108",
+      "caseNo": "법35-3",
+      "source": "2017년 제35회 법원행정고시",
+      "label": "2017년 제35회 법원행정고시 제3문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa109",
+      "caseNo": "법34-1",
       "source": "2016년 제34회 법원행정고시",
-      "label": "2016년 제34회 법원행정고시",
+      "label": "2016년 제34회 법원행정고시 제1문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
      },
      {
-      "uid": "pa034",
-      "caseNo": "법33",
+      "uid": "pa110",
+      "caseNo": "법34-2",
+      "source": "2016년 제34회 법원행정고시",
+      "label": "2016년 제34회 법원행정고시 제2문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa111",
+      "caseNo": "법33-1",
       "source": "2015년 제33회 법원행정고시",
-      "label": "2015년 제33회 법원행정고시",
+      "label": "2015년 제33회 법원행정고시 제1문",
+      "examId": null,
+      "groupKey": null,
+      "kind": "other"
+     },
+     {
+      "uid": "pa112",
+      "caseNo": "법33-2",
+      "source": "2015년 제33회 법원행정고시",
+      "label": "2015년 제33회 법원행정고시 제2문",
       "examId": null,
       "groupKey": null,
       "kind": "other"
