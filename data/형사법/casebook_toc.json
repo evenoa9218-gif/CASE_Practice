@@ -3602,11 +3602,11 @@
      {
       "uid": "b022",
       "caseNo": "4-8",
-      "source": "법전협 2023(기모의(제2문)",
+      "source": "2023년 제2차 모의시험",
       "label": "위법성조각사유",
-      "examId": null,
+      "examId": "형사법_모의_2023_2차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      }
     ]
    },
@@ -3684,7 +3684,7 @@
      {
       "uid": "b030",
       "caseNo": "6-5",
-      "source": "2012년 제64회 사법시험(제2문)",
+      "source": "2012년 제54회 사법시험(제2문)",
       "label": "금지착오 및 위법성조각사유의 전제사실의 착오",
       "examId": null,
       "groupKey": null,
@@ -3939,11 +3939,11 @@
      {
       "uid": "b055",
       "caseNo": "12-3",
-      "source": "법전협 2025(기모의(제1문)",
+      "source": "2025년 제2차 모의시험",
       "label": "공동정범",
-      "examId": null,
+      "examId": "형사법_모의_2025_2차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "b056",
@@ -4048,7 +4048,7 @@
      {
       "uid": "b066",
       "caseNo": "14-5",
-      "source": "2015년 제57회 사법시험(제2문의",
+      "source": "2015년 제57회 사법시험(제2문의3)",
       "label": "정범·공범과 신분",
       "examId": null,
       "groupKey": null,
@@ -4262,7 +4262,7 @@
      {
       "uid": "b087",
       "caseNo": "19-1",
-      "source": "사례 19-1 2015년 제57회 사법시험(제2문의기",
+      "source": "2015년 제57회 사법시험(제2문의2)",
       "label": "형벌론",
       "examId": null,
       "groupKey": null,
@@ -4271,7 +4271,7 @@
      {
       "uid": "b088",
       "caseNo": "19-2",
-      "source": "2016년 제58회 사법시험(제2문외",
+      "source": "2016년 제58회 사법시험(제2문의2)",
       "label": "형벌론",
       "examId": null,
       "groupKey": null,
@@ -4280,7 +4280,7 @@
      {
       "uid": "b089",
       "caseNo": "19-3",
-      "source": "2017년 제59회 사법시험(제2문의",
+      "source": "2017년 제59회 사법시험(제2문의2)",
       "label": "형벌론",
       "examId": null,
       "groupKey": null,
@@ -4394,7 +4394,7 @@
      {
       "uid": "b100",
       "caseNo": "22-3",
-      "source": "법무사 2021(분 1.)",
+      "source": "법무사 2021(문 1.)",
       "label": "강간과 추행의 죄",
       "examId": null,
       "groupKey": null,
@@ -4495,11 +4495,11 @@
      {
       "uid": "b109",
       "caseNo": "26-2",
-      "source": "법전협 2018(회모의(제2문)",
+      "source": "2018년 제3차 모의시험",
       "label": "절도의 죄",
-      "examId": null,
+      "examId": "형사법_모의_2018_3차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "b110",
@@ -4911,7 +4911,7 @@
      {
       "uid": "b153",
       "caseNo": "30-2",
-      "source": "2012년 제64회 사법시험(제2문)",
+      "source": "2012년 제54회 사법시험(제2문)",
       "label": "횡령의 죄",
       "examId": null,
       "groupKey": null,
@@ -5196,11 +5196,11 @@
      {
       "uid": "b183",
       "caseNo": "33-1",
-      "source": "법전협 2018(기모의(제2문)",
+      "source": "2018년 제2차 모의시험",
       "label": "문서에 관한 죄",
-      "examId": null,
+      "examId": "형사법_모의_2018_2차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "b184",
@@ -5241,11 +5241,11 @@
      {
       "uid": "b188",
       "caseNo": "33-6",
-      "source": "법전협 20기(1)모의(제2문)",
+      "source": "2021년 제1차 모의시험",
       "label": "문서에 관한 죄",
-      "examId": null,
+      "examId": "형사법_모의_2021_1차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "b189",
@@ -5386,7 +5386,7 @@
      {
       "uid": "b203",
       "caseNo": "35-5",
-      "source": "2016년 제38회 사법시험(제2문의",
+      "source": "2016년 제58회 사법시험(제2문의1)",
       "label": "공무원의 직무에 관한 죄",
       "examId": null,
       "groupKey": null,
@@ -5590,11 +5590,11 @@
      {
       "uid": "b224",
       "caseNo": "38-6",
-      "source": "2021(가모의(제1문)",
+      "source": "2021년 제2차 모의시험",
       "label": "위증과 증거인멸의 죄",
-      "examId": null,
+      "examId": "형사법_모의_2021_2차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "b225",
@@ -5631,7 +5631,7 @@
      {
       "uid": "b228",
       "caseNo": "39-2",
-      "source": "2014년 제56회 사법시험(제2문의",
+      "source": "2014년 제56회 사법시험(제2문의2)",
       "label": "무고의 죄",
       "examId": null,
       "groupKey": null,
@@ -5663,11 +5663,11 @@
      {
       "uid": "b231",
       "caseNo": "40-2",
-      "source": "법전협 2022(기모의(제2문)",
+      "source": "2022년 제2차 모의시험",
       "label": "도로교통법 및 특가법",
-      "examId": null,
+      "examId": "형사법_모의_2022_2차_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "b232",
@@ -5749,7 +5749,7 @@
      {
       "uid": "b240",
       "caseNo": "41-3",
-      "source": "2013년 제55회 사법시험(제2문의",
+      "source": "2013년 제55회 사법시험(제2문의1)",
       "label": "성폭력특별법",
       "examId": null,
       "groupKey": null,
@@ -5776,11 +5776,11 @@
      {
       "uid": "b243",
       "caseNo": "41-6",
-      "source": "2022년 제11회 변호사시훼제뾰)",
+      "source": "제11회 변호사시험",
       "label": "성폭력특별법",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      }
     ]
    }
@@ -5800,27 +5800,27 @@
       "caseNo": "1",
       "source": "사시17, 변시13·16(1)",
       "label": "항소심에서의 사물관할의 변경과 관할법원의 문제",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c002",
       "caseNo": "2",
       "source": "사시13·16, 변시18(2) 등",
       "label": "약식명령과 제척사유, '형종 상향의 금지'",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c003",
       "caseNo": "3",
-      "source": "설문(2) - 변시17·19(1), 법10, 사시07(위장출석), 설문(3) - 변시22(3) 유사",
+      "source": "설문 (2) - 변시17·19(1), 법10, 사시07(위장출석), 설문 (3) - 변시22(3) 유사",
       "label": "성명모용소송",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c004",
@@ -5881,54 +5881,54 @@
       "caseNo": "10",
       "source": "변시21(1), 법행19 유사",
       "label": "국선변호인이 피고인의 귀책사유 없이 항소이유서를 제출하지 않은 경우, 항소법원이 피고인이 선임한 사선변호인에 대한 소송기록접수통지 요부",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c011",
       "caseNo": "11",
       "source": "법행19 유사, 변시23(3)",
       "label": "필요적 변호사건에서 소송기록접수통지 후에 새로 선임된 사선변호인에 대한 소송기록접수통지 요부",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c012",
       "caseNo": "12",
       "source": "변시18(3),21(1)·24 유사",
       "label": "필요적 변호사건의 제1심 절차가 변호인 없이 이루어진 경우, 제1심의 소송행위 효력과 항소심의 조치",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c013",
       "caseNo": "13",
       "source": "변시16, 20·14(3) 유사 등",
       "label": "구속피의자의 피의자신문을 위한 구인 허부",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c014",
       "caseNo": "14",
       "source": "변시18(1) 등",
       "label": "변호인의 접견교통권 침해 여부 및 그에 대한 불복방법",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c015",
       "caseNo": "15",
       "source": "변시19(2) 등, 법16 유사",
       "label": "변호인의 피의자신문 참여권의 침해와 불복방법, 진술거부권을 고지하였지만 제244조의3 제2항에 위반하여 작성한 피신조서의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c016",
@@ -5944,18 +5944,18 @@
       "caseNo": "17",
       "source": "법13, 변시22(유사)",
       "label": "법원의 증거개시결정에 대한 불복의 허부",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c018",
       "caseNo": "18",
       "source": "변시20(2)",
       "label": "변호인의 수사기록 열람·등사의 허부 등",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c019",
@@ -5980,36 +5980,36 @@
       "caseNo": "21",
       "source": "변시15(3)·16(3)",
       "label": "착오에 의한 소송행위의 무효원인 여부",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c022",
       "caseNo": "22",
       "source": "변시15(2),21·23(1) 유사",
       "label": "변호인선임의 추완 허부",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c023",
       "caseNo": "23",
       "source": "법21 유사, 변시25 등",
       "label": "고소·고발의 추완 허부",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c024",
       "caseNo": "24",
       "source": "변시22(3)",
       "label": "공소장에 기명날인·서명이 누락된 공소제기와 추완 허부",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c025",
@@ -6039,45 +6039,45 @@
       "caseNo": "27",
       "source": "사시11 일부, 변25(1)(내사와 수사의 구별)",
       "label": "내 사",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c028",
       "caseNo": "28",
       "source": "변시18(3)·24(1), 법21 유사",
       "label": "고소 전 수사의 적법성 여부",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c029",
       "caseNo": "29",
       "source": "변시13, 법행15·09, 입시11(위법한 함정수사의 소송법적 효과) 등",
       "label": "함정수사",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c030",
       "caseNo": "30",
       "source": "변시15(1)·24 유사, 사시09, 입시15 등",
       "label": "불심검문과 소지품검사의 한계",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c031",
       "caseNo": "31",
       "source": "사시15·08, 변시14(2), 법 21 유사",
       "label": "고소 전 수사, 고소의 추완, 고소의 포기",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c032",
@@ -6102,9 +6102,9 @@
       "caseNo": "34",
       "source": "법18, 변26 유사",
       "label": "합의서 제출 후 번복과 고소취소의 허부",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c035",
@@ -6129,9 +6129,9 @@
       "caseNo": "37",
       "source": "변시16·22(1), 법행20 등 다수",
       "label": "반의사불벌죄와 고소 주관적불가분 원칙의 준용여부",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c038",
@@ -6147,9 +6147,9 @@
       "caseNo": "39",
       "source": "변시13(2) 유사",
       "label": "긴급체포의 적법성",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c040",
@@ -6165,54 +6165,54 @@
       "caseNo": "41",
       "source": "사시15, 변시13 유사, 법16",
       "label": "현행범체포시 체포의 필요성 요부",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c042",
       "caseNo": "42",
       "source": "변시26·18·13, 사시07·11, 법원18 유사",
       "label": "구속영장청구 기각결정에 대한 검사의 조치 및 구속 전 피의자심문조서의 증거능력 등",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c043",
       "caseNo": "43",
       "source": "변시15(3)·23(1), 사시04 등",
       "label": "보증금납입조건부 피의자석방결정에 대한 검사의 항고 허부",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c044",
       "caseNo": "44",
       "source": "변시20(1)·24 유사, 법20 등 기출다수",
       "label": "압수의 목적물 - 사건과의 관련성, 녹음파일의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c045",
       "caseNo": "45",
       "source": "변시25(2)",
       "label": "'정보처리장치 및 정보저장매체에 저장되어 있는 전자정보'의 압수에 휴대전화도 포함되는지 여부",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c046",
       "caseNo": "46",
       "source": "변시22·24 유사",
       "label": "별건압수의 방법",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c047",
@@ -6228,9 +6228,9 @@
       "caseNo": "48",
       "source": "변시18(2)",
       "label": "정보저장매체등을 수사기관 조사실로 반출하여 압수시 참여권 보장",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c049",
@@ -6264,9 +6264,9 @@
       "caseNo": "52",
       "source": "변시25(3) 유사, 법13 유사, 사시07",
       "label": "압수·수색집행시 변호인의 참여권의 법적 성격",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c053",
@@ -6282,9 +6282,9 @@
       "caseNo": "54",
       "source": "변시22",
       "label": "휴대전화의 동영상 파일을 복사한 CD의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c055",
@@ -6300,9 +6300,9 @@
       "caseNo": "56",
       "source": "변시20(3)",
       "label": "체포목적의 피의자 수색",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c057",
@@ -6336,36 +6336,36 @@
       "caseNo": "60",
       "source": "사시15, 변시17 유사",
       "label": "현행범체포시 체포의 필요성 요부, 체포현장 또는 범죄장소에서의 압수",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c061",
       "caseNo": "61",
       "source": "변시21(2)",
       "label": "체포현장, 범죄장소에서의 영장 없는 압수(1)",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c062",
       "caseNo": "62",
       "source": "변시21 유사, 사시10 등 기출다수",
       "label": "긴급체포시 영장 없는 압수(1)",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c063",
       "caseNo": "63",
       "source": "변시21(3)·19 등 기출다수",
       "label": "긴급체포시 영장 없는 압수(2)와 요급처분의 문제",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c064",
@@ -6381,81 +6381,81 @@
       "caseNo": "65",
       "source": "변시17(3)",
       "label": "임의제출물의 압수(1), 비망록의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c066",
       "caseNo": "66",
       "source": "변시17 유사, 사시15 유사",
       "label": "임의제출물의 압수(2)",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c067",
       "caseNo": "67",
       "source": "변시17·19",
       "label": "별건압수물 환부 후 임의제출과 제출의 임의성의 입증 등",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c068",
       "caseNo": "68",
       "source": "변시23, 22(3), 법원22 유사",
       "label": "피해자 등 제3자가 피의자가 소유·관리하는 전자정보를 임의제출한 경우, 압수의 제문제",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c069",
       "caseNo": "69",
       "source": "변시26",
       "label": "압수목록의 작성·교부시기",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c070",
       "caseNo": "70",
       "source": "법행11, 변시21(3) 유사, 입시12",
       "label": "강제채혈 등",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c071",
       "caseNo": "71",
       "source": "변시20(2), 법행19",
       "label": "강제채뇨",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c072",
       "caseNo": "72",
       "source": "변시12(3)",
       "label": "압수물 환부청구권의 포기 등",
-      "examId": null,
+      "examId": "형사법_변시_1회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c073",
       "caseNo": "73",
       "source": "사시98·12, 변시14·20(2)·22(2)·23(3), 법행01 등",
       "label": "증거보전, 증인신문의 청구",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c074",
@@ -6471,9 +6471,9 @@
       "caseNo": "75",
       "source": "변시20,22(3) 유사",
       "label": "증인신문 전 작성된 번복 '진술조서'의 증거능력과 법정 증언의 증명력",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      }
     ]
    },
@@ -6485,9 +6485,9 @@
       "caseNo": "76",
       "source": "사시16 수정, 변시18(2)·15(3), 법원18",
       "label": "재정신청의 제문제",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c077",
@@ -6530,36 +6530,36 @@
       "caseNo": "81",
       "source": "사시04, 변시21(3), 법원20",
       "label": "공소장일본주의와 전과기재, 엄격증명·자유증명",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c082",
       "caseNo": "82",
       "source": "사시14·12·04, 변시13·15(3) 등",
       "label": "일죄의 일부에 대한 공소제기",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c083",
       "caseNo": "83",
       "source": "사시15, 변시17(3)·22, 법18 유사",
       "label": "공소시효와 공소장변경",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c084",
       "caseNo": "84",
       "source": "변시22 등, 법18·25",
       "label": "공소시효와 공범(대향범 관계에 있는 재의 시효의 정지여부",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c085",
@@ -6580,72 +6580,72 @@
       "caseNo": "86",
       "source": "변시14·23(2), 법원23, 법행23 등 기출다수",
       "label": "포괄일죄에 대한 추가기소시 검사와 법원의 조치",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c087",
       "caseNo": "87",
       "source": "변시14(1), 24(3) 유사(20점)",
       "label": "심판대상의 변경방법",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c088",
       "caseNo": "88",
       "source": "변시17(2), 사시16, 법원07",
       "label": "공소사실의 동일성(공소장변경의 한계와 기판력의 객관적 범위)",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c089",
       "caseNo": "89",
       "source": "변시13 일부",
       "label": "공소사실의 동일성(이중기소와 기판력의 범위)",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c090",
       "caseNo": "90",
       "source": "사시14·16, 변시20(기수 → 미수), 법19(강제추행치상→강제추행) 등 기출다수",
       "label": "공소장변경의 필요성",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c091",
       "caseNo": "91",
       "source": "변시15 유사",
       "label": "단독범을 공동정범으로 인정하는 경우 공소장변경의 필요성",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c092",
       "caseNo": "92",
       "source": "변시18·21(1), 사시17, 법원09, 법19 등",
       "label": "공소장변경의 필요성(축소사실의 인정과 판결편의주의), 항소심에서의 고소취소의 허부",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c093",
       "caseNo": "93",
       "source": "변시13 등, 사시13·16, 법19",
       "label": "법원의 공소장변경요구",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c094",
@@ -6697,27 +6697,27 @@
       "caseNo": "99",
       "source": "법원22, 변시25(2) 유사",
       "label": "불출석한 핵심 증인에 대한 소재탐지나 구인장 발부 없이 증인채택 결정을 취소한 법원조치의 위법 여부",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c100",
       "caseNo": "100",
       "source": "변시20(1),23(3) 유사, 사시11, 법행08 등 기출다수",
       "label": "공동피고인의 증인적격(1)",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c101",
       "caseNo": "101",
       "source": "변시13·20(1),23(3) 유사",
       "label": "공동피고인의 증인적격(2), 공범인 공동피고인의 증언거부권",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c102",
@@ -6733,18 +6733,18 @@
       "caseNo": "103",
       "source": "변시18(1)·20(2)·23(3) 유사, 법16, 법원24 등",
       "label": "공동피고인의 법정진술의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c104",
       "caseNo": "104",
       "source": "법행08, 변시14(1)·22(2) 유사, 법원17",
       "label": "유죄판결이 확정된 공범의 증언거부권 유무와 위증죄 성부",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c105",
@@ -6769,9 +6769,9 @@
       "caseNo": "107",
       "source": "변시22(3), 법23 등",
       "label": "피해자의 자유로운 진술의 확보 방안",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c108",
@@ -6787,9 +6787,9 @@
       "caseNo": "109",
       "source": "변시26",
       "label": "법원의 변론재개의 법적 성격 등",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c110",
@@ -6814,9 +6814,9 @@
       "caseNo": "112",
       "source": "변시16·16(1) 등, 법23, 법원16 등",
       "label": "국민참여재판의 제문제",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      }
     ]
    },
@@ -6828,27 +6828,27 @@
       "caseNo": "113",
       "source": "사시10, 변시16(3)·17",
       "label": "엄격한 증명과 자유로운 증명, 자백의 임의성에 대한 증명",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c114",
       "caseNo": "114",
       "source": "변시25, 법행11, 법원22",
       "label": "제1심의 사실인정에 관한 판단과 항소심",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c115",
       "caseNo": "115",
       "source": "변시16(2)·20",
       "label": "약속에 의한 자백, 검사작성 공범에 대한 피의자신문조서의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c116",
@@ -6864,18 +6864,18 @@
       "caseNo": "117",
       "source": "사시09, 변시15(2)",
       "label": "사인이 위법하게 수집(절취)한 증거의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c118",
       "caseNo": "118",
       "source": "법원10 유사, 변시12, 사시10 등",
       "label": "독수과실과 그 예외(1)",
-      "examId": null,
+      "examId": "형사법_변시_1회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c119",
@@ -6891,27 +6891,27 @@
       "caseNo": "120",
       "source": "변시22(2)",
       "label": "독수과실과 그 예외(3)",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c121",
       "caseNo": "121",
       "source": "변시19 유사",
       "label": "임의동행의 적법성 요건과 위법수집증거배제법칙의 주장적격",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c122",
       "caseNo": "122",
       "source": "법17, 변12·23, 사시09·13 등",
       "label": "전문법칙의 적용범위(개념요소)",
-      "examId": null,
+      "examId": "형사법_변시_1회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c123",
@@ -6927,18 +6927,18 @@
       "caseNo": "124",
       "source": "변시13(3) 등, 사시07·13, 법14",
       "label": "다른 사건(공범)의 공판조서",
-      "examId": null,
+      "examId": "형사법_변시_2회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c125",
       "caseNo": "125",
       "source": "변시18(1) 등 기출다수",
       "label": "공범인 공동피고인의 공판정(법정) 자백의 증거능력 등",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c126",
@@ -6954,9 +6954,9 @@
       "caseNo": "127",
       "source": "변시19 등 기출다수",
       "label": "사경작성 공범에 대한 피의자신문조서, 제314조 적용여부",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c128",
@@ -6990,45 +6990,45 @@
       "caseNo": "131",
       "source": "변시23(2) 유사, 법행23 유사, 법23 유사",
       "label": "실질적 반대신문권의 기회가 부여되지 않은 증인의 법정진술, 증인신문조서 등의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c132",
       "caseNo": "132",
       "source": "변시25(2)",
       "label": "형사조정조서의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c133",
       "caseNo": "133",
       "source": "변시25(1)",
       "label": "대검찰청 소속 진술분석관이 녹화한 영상녹화물의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c134",
       "caseNo": "134",
       "source": "법행19 유사, 변시26 유사",
       "label": "수사기록하지 않은 피고인 아닌 자의 수사과정 진술서의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c135",
       "caseNo": "135",
       "source": "변시19·20(3)·23 등, 사시97",
       "label": "검증조서의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c136",
@@ -7044,54 +7044,54 @@
       "caseNo": "137",
       "source": "변시25(2), 법원15, 법행18, 사시99 등",
       "label": "수사보고서의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c138",
       "caseNo": "138",
       "source": "변시16·21(1), 법14, 법행20·16 등 기출다수",
       "label": "증언거부권의 행사가 제314조의 '그 밖에 이에 준하는 사유에 해당여부",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c139",
       "caseNo": "139",
       "source": "변시19(1), 법행20·16",
       "label": "진술거부권의 행사가 제314조의 '그 밖에 이에 준하는 사유에 해당여부 등",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c140",
       "caseNo": "140",
       "source": "변시25(1)",
       "label": "유서의 증거능력(제314조의 특신상태의 의미와 증명의 정도)",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c141",
       "caseNo": "141",
       "source": "변시26",
       "label": "제315조의 당연히 증거능력이 있는 서류",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c142",
       "caseNo": "142",
       "source": "변시21 등 기출다수",
       "label": "제316조 제2항의 '피고인 아닌 타인'의 의미(1)",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c143",
@@ -7107,54 +7107,54 @@
       "caseNo": "144",
       "source": "사시09·11, 변시14·20(1), 법행18, 25 유사 등",
       "label": "조사자증언의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c145",
       "caseNo": "145",
       "source": "변시20(3)·21·23, 법12 등 기출다수",
       "label": "재전문증거의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c146",
       "caseNo": "146",
       "source": "변시18 유사",
       "label": "현장사진(CCTV)의 증거능력(1)",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c147",
       "caseNo": "147",
       "source": "변시18·22(2) 유사",
       "label": "CCTV(현장사진)를 복사한 CD의 증거능력(2)",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c148",
       "caseNo": "148",
       "source": "사시15, 변시21·23(1), 법행23 유사",
       "label": "피해자가 피고인과의 대화내용을 비밀녹음한 녹음테이프(진술녹음)의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c149",
       "caseNo": "149",
       "source": "변시18(1)",
       "label": "통비법상 타인간의 '대화' 여부와 사인의 위법수집증거의 증거능력",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c150",
@@ -7170,9 +7170,9 @@
       "caseNo": "151",
       "source": "법원12·18, 변시17(3)·20(3) 등",
       "label": "증거동의의 의제와 증거동의의 취소·철회의 허용시기",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c152",
@@ -7188,18 +7188,18 @@
       "caseNo": "153",
       "source": "사시11·15, 변시18(1)",
       "label": "내용을 부인한 사경작성 피신조서의 탄핵증거 허부",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c154",
       "caseNo": "154",
       "source": "사시15, 변시18(1)·21(1)",
       "label": "진술거부권 불고지하 피의자신문조서의 탄핵증거 허부",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c155",
@@ -7215,9 +7215,9 @@
       "caseNo": "156",
       "source": "사시10, 변시17(3)·20(1) 등 기출다수",
       "label": "공범자의 자백과 보강증거 요부",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c157",
@@ -7247,108 +7247,108 @@
       "caseNo": "159",
       "source": "변시22(1) 유사",
       "label": "제323조 제2항의 소송관계인의 주장에 대한 법원의 판단 명시 요부",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c160",
       "caseNo": "160",
       "source": "법12, 변시17·24(1), 법행17 등",
       "label": "포괄일죄(상습범)의 일부 확정판결의 기판력",
-      "examId": null,
+      "examId": "형사법_변시_6회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c161",
       "caseNo": "161",
       "source": "변시18·17(2)",
       "label": "확정판결 전후의 포괄일죄의 분리 여부와 기판력",
-      "examId": null,
+      "examId": "형사법_변시_7회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c162",
       "caseNo": "162",
       "source": "변시26",
       "label": "변호인의 항소취하와 피고인의 동의",
-      "examId": null,
+      "examId": "형사법_변시_15회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c163",
       "caseNo": "163",
       "source": "변시21·25(1), 법행20 유사",
       "label": "공소기각판결에 대한 피고인의 상소이익",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c164",
       "caseNo": "164",
       "source": "변시16·15(3), 법행15·09·21",
       "label": "포괄일죄의 일부상소",
-      "examId": null,
+      "examId": "형사법_변시_5회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c165",
       "caseNo": "165",
       "source": "변시24·25, 사시00·13 등 기출다수",
       "label": "경합범의 일부상소와 상소심의 파기범위(1)",
-      "examId": null,
+      "examId": "형사법_변시_13회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c166",
       "caseNo": "166",
       "source": "변시25·20(1), 사시00·13, 법원22 관련(파기환송 전 원심과 파기환송 후의 원심 사이에도 불변금 적용) 등",
       "label": "경합범의 일부상소와 상소심의 파기범위(기 및 파기환송법원의 조치",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c167",
       "caseNo": "167",
       "source": "변시23,12(1) 유사, 사시03",
       "label": "경합범에 대한 일부상소시 일죄로 판명된 경우",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c168",
       "caseNo": "168",
       "source": "변시22 유사",
       "label": "불이익변경금지원칙에서 불이익변경의 판단기준",
-      "examId": null,
+      "examId": "형사법_변시_11회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c169",
       "caseNo": "169",
       "source": "변시23(2)·25, 법원22",
       "label": "파기환송심에서 불이익변경금지원칙 적용 여부",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c170",
       "caseNo": "170",
       "source": "변시19·15(2)",
       "label": "불이익변경금지원칙과 병합사건",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c171",
@@ -7373,36 +7373,36 @@
       "caseNo": "173",
       "source": "변시20(2)",
       "label": "불이익변경금지원칙과 집행유예",
-      "examId": null,
+      "examId": "형사법_변시_9회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c174",
       "caseNo": "174",
       "source": "법14, 변시14, 사시13",
       "label": "약식명령에 대한 피고인의 정식재판청구사건의 공판절차에서 불이익변경금지원칙과 공소장변경의 허부",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c175",
       "caseNo": "175",
       "source": "법14, 변시14 유사, 사시13 유사",
       "label": "파기판결의 구속력과 그 배제, 불이익변경금지 등",
-      "examId": null,
+      "examId": "형사법_변시_3회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c176",
       "caseNo": "176",
       "source": "변시23(2)",
       "label": "공시송달에 의한 궐석재판의 요건",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c177",
@@ -7436,18 +7436,18 @@
       "caseNo": "180",
       "source": "법행20, 변시24(2)",
       "label": "검사의 항소이유서 추상적 기재의 효력",
-      "examId": null,
+      "examId": "형사법_변시_13회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c181",
       "caseNo": "181",
       "source": "변시21, 법원19",
       "label": "항소이유서 제출기간 경과 전 항소사건의 심판 허부",
-      "examId": null,
+      "examId": "형사법_변시_10회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c182",
@@ -7499,9 +7499,9 @@
       "caseNo": "187",
       "source": "변시23(3)",
       "label": "피고인의 비약적 상고와 검사의 항소가 경합된 경우, 피고인의 비약적 상고의 효력, 피고인의 비약적 상고에 항소로서의 효력이 인정되는지 및 항소심 법원의 심판범위",
-      "examId": null,
+      "examId": "형사법_변시_12회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c188",
@@ -7526,9 +7526,9 @@
       "caseNo": "190",
       "source": "변시15(1) 일부",
       "label": "증거의 신규성 - 위장자수자에 대한 구제방법 등",
-      "examId": null,
+      "examId": "형사법_변시_4회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c191",
@@ -7544,9 +7544,9 @@
       "caseNo": "192",
       "source": "변시19(3)·22",
       "label": "공범자간의 모순된 판결과 재심사유 여부",
-      "examId": null,
+      "examId": "형사법_변시_8회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      },
      {
       "uid": "c193",
@@ -7589,9 +7589,9 @@
       "caseNo": "197",
       "source": "변시25(3)",
       "label": "경범죄처벌법상 통고처분 후, 경찰서장의 통고처분 취소의 허부 및 검사의 공소제기의 허부",
-      "examId": null,
+      "examId": "형사법_변시_14회_사례",
       "groupKey": null,
-      "kind": "other"
+      "kind": "exam"
      }
     ]
    }
