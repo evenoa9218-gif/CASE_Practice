@@ -1891,10 +1891,32 @@ function Solve({
           sec: elapsed
         });
       }
-      // 「놓친 쟁점」 절에 적힌 쟁점을 암기장의 그 줄로 보낸다
-      const lost = ((body.split(/^##\s*놓친 쟁점.*$/m)[1] || '').split(/^##\s/m)[0].match(/^\s*[-*]\s*\*\*.+?\*\*/gm) || []).map(t => t.replace(/^\s*[-*]\s*\*\*|\*\*$/g, ''));
+      // 「놓친 쟁점」 절에 적힌 쟁점을 암기장의 그 줄로 보낸다.
+      // 모델은 쟁점 표의 이름이 아니라 풀어 쓴 말로 적는다(「심급대리 원칙과 상소제기 특별수권」) — 굵은 이름만 맞대면
+      // 하나도 안 맞는다(2026-12 실제 채점으로 확인). 그래서 항목 한 줄 전체(이름 + 모범 문장)를 보되, 후보를
+      // **이 문항의 쟁점**(groupIssues 의 own — 이 문항의 채점 근거에 이름이 나오는 쟁점)으로 좁힌 다음
+      // 쟁점 이름의 글자쌍이 60% 넘게 들어 있으면 그 쟁점으로 본다. 문항이 하나뿐이면 좁힐 수 없으니 굵은 이름만 본다.
+      const lost = (body.split(/^##\s*놓친 쟁점.*$/m)[1] || '').split(/^##\s/m)[0].match(/^\s*[-*]\s*\*\*.+$/gm) || [];
       if (lost.length) {
-        const ids = exam.issueIds.filter(id => issueMap[id] && lost.some(n => hitsIssue(issueMap[id], [n], nrm(n))));
+        const narrow = groups.length > 1;
+        const cand = (narrow ? groupIssues(detail, g, groups, exam.issueIds, issueMap).own : exam.issueIds).filter(id => issueMap[id]);
+        const ids = cand.filter(id => lost.some(line => {
+          const name = (line.match(/\*\*(.+?)\*\*/) || [])[1] || '';
+          if (hitsIssue(issueMap[id], [name], nrm(name))) return true;
+          if (!narrow) return false;
+          const w = nrm(line),
+            lg = bigr(line);
+          return issueNames(issueMap[id]).some(n => {
+            if (w.includes(n)) return true;
+            const ng = bigr(n);
+            if (ng.size < 2) return false;
+            let c = 0;
+            ng.forEach(x => {
+              if (lg.has(x)) c++;
+            });
+            return c / ng.size >= 0.6;
+          });
+        }));
         if (ids.length) sendMissed(exam.id, ids).then(n => {
           if (n) setGrade(v => v ? {
             ...v,
