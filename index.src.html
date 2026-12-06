@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
-<script src="core/store.js?v=2"></script>
+<script src="core/store.js?v=3"></script>
 <script src="core/richdoc.js?v=6"></script>
 <script>
 // 테마: MCQ와 동일한 토큰 체계. 기본 라이트.
@@ -715,6 +715,8 @@ function App(){
     setRecords(await Store.getRecords({subject}));
   },[uid,round,subject]);
   useEffect(()=>{ if(uid) reload(uid,round); },[uid,round,subject,reload]);
+  // 다른 기기에서 쓴 기록이 늦게 도착하면(store.js 기기 잇기) 다시 읽는다
+  useEffect(()=>{ const h=()=>reload(); window.addEventListener('lawhub-sync',h); return ()=>window.removeEventListener('lawhub-sync',h); },[reload]);
 
   if(err) return <div className="wrap"><div className="card" style={{borderColor:'var(--no)'}}>
     <b>불러오기 오류</b><div className="muted" style={{marginTop:8}}>{err}</div>
@@ -742,7 +744,7 @@ function App(){
         <button className="btn pri" style={{width:'100%'}} disabled={!uidInput.trim()}
           onClick={()=>{ Store.setUser(uidInput.trim()); setUid(uidInput.trim()); }}>시작하기</button>
         <div className="muted" style={{marginTop:13,fontSize:11.5,lineHeight:1.7}}>
-          {Store.isRemote()? "기기 간 동기화 활성":"이 기기에 저장됩니다"} · 답안 전문은 기기 밖으로 나가지 않습니다
+          {Store.isRemote()? "같은 ID면 다른 기기에서도 답안·첨삭 기록이 이어집니다":"이 기기에 저장됩니다"}
         </div>
       </div>
     </div>
@@ -1263,7 +1265,7 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   };
 
   // AI 채점 — Worker가 SSE로 흘려보내는 피드백을 받아 쌓는다.
-  // 피드백 전문은 기기에만 남는다(원격에는 점수·시간만 간다).
+  // 피드백 전문도 같은 ID 서버 자리에 함께 올라간다(store.js 기기 잇기, 의견 #21).
   const runGrade = async()=>{
     const text = (answers[g.key]||"").trim();
     if(!text || !GRADER_URL) return;
@@ -1524,7 +1526,7 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
                     채점기준표와 대조하고 있습니다. 30초쯤 걸립니다.</div>}
               {!grade.running && grade.text &&
                 <div className="muted" style={{marginTop:9}}>
-                  이 피드백은 이 기기에만 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.
+                  이 피드백은 같은 ID의 기록에 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.
                   {grade.sent>0 && ` 놓친 쟁점의 암기장 줄 ${grade.sent}개를 「모름」으로 보냈습니다.`}
                   {" "}<a href="/RECORD_Practice/" style={{whiteSpace:'nowrap'}}>기록형으로 이어 가기 ↗</a>
                 </div>}

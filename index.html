@@ -18,7 +18,7 @@
 <title>사례형 연습 — 변호사시험</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="core/store.js?v=2"></script>
+<script src="core/store.js?v=3"></script>
 <script src="core/richdoc.js?v=6"></script>
 <script>
 // 테마: MCQ와 동일한 토큰 체계. 기본 라이트.
@@ -861,6 +861,12 @@ function App() {
   useEffect(() => {
     if (uid) reload(uid, round);
   }, [uid, round, subject, reload]);
+  // 다른 기기에서 쓴 기록이 늦게 도착하면(store.js 기기 잇기) 다시 읽는다
+  useEffect(() => {
+    const h = () => reload();
+    window.addEventListener('lawhub-sync', h);
+    return () => window.removeEventListener('lawhub-sync', h);
+  }, [reload]);
   if (err) return /*#__PURE__*/React.createElement("div", {
     className: "wrap"
   }, /*#__PURE__*/React.createElement("div", {
@@ -942,7 +948,7 @@ function App() {
       fontSize: 11.5,
       lineHeight: 1.7
     }
-  }, Store.isRemote() ? "기기 간 동기화 활성" : "이 기기에 저장됩니다", " · 답안 전문은 기기 밖으로 나가지 않습니다")));
+  }, Store.isRemote() ? "같은 ID면 다른 기기에서도 답안·첨삭 기록이 이어집니다" : "이 기기에 저장됩니다")));
   const cur = curId ? exams.find(e => e.id === curId) : null;
   const issueMap = Object.fromEntries(issues.map(i => [i.id, i]));
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
@@ -1786,7 +1792,7 @@ function Solve({
   };
 
   // AI 채점 — Worker가 SSE로 흘려보내는 피드백을 받아 쌓는다.
-  // 피드백 전문은 기기에만 남는다(원격에는 점수·시간만 간다).
+  // 피드백 전문도 같은 ID 서버 자리에 함께 올라간다(store.js 기기 잇기, 의견 #21).
   const runGrade = async () => {
     const text = (answers[g.key] || "").trim();
     if (!text || !GRADER_URL) return;
@@ -2284,7 +2290,7 @@ function Solve({
     style: {
       marginTop: 9
     }
-  }, "이 피드백은 이 기기에만 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.", grade.sent > 0 && ` 놓친 쟁점의 암기장 줄 ${grade.sent}개를 「모름」으로 보냈습니다.`, " ", /*#__PURE__*/React.createElement("a", {
+  }, "이 피드백은 같은 ID의 기록에 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.", grade.sent > 0 && ` 놓친 쟁점의 암기장 줄 ${grade.sent}개를 「모름」으로 보냈습니다.`, " ", /*#__PURE__*/React.createElement("a", {
     href: "/RECORD_Practice/",
     style: {
       whiteSpace: 'nowrap'
