@@ -117,8 +117,9 @@ npx wrangler tail       # 실시간 로그
 - 워커 쪽은 `src/account.js`. `POST /auth/signup · login · logout · password`, `GET /auth/me`,
   `GET|PUT|PATCH|DELETE /db/<길>.json`. 표는 `migrations/0005_accounts.sql`
   (accounts · sessions · udata · activity). 비밀번호는 PBKDF2 해시만 둔다.
-- 가입하면 바로 쓴다. 다만 **가입 전부터 그 아이디로 쌓인 기록이 있으면 「승인 대기」** 가 되고,
-  관리자 화면(`/feedback-admin.html` → 이용자)에서 승인해야 들어온다 — 남의 옛 아이디를 먼저 차지하는 것을 막는다.
+- 가입하면 바로 쓴다. 가입 전부터 그 아이디로 쌓인 기록이 있어도 바로 이어받고(`accounts.legacy = 1`),
+  운영실 이용자 표에 「옛 아이디」로 표시된다. 남이 차지한 것이면 관리자가 나중에 「이용 중지」한다
+  (처음에는 승인제였는데 그때그때 승인하기 번거로워 2026-12-07 에 바꿨다).
 - 관리자 화면의 「이용자」 탭: 실명·상태·접속 기록·로그인한 기기·학습 기록 보기, 승인·중지·임시 비밀번호·삭제.
   선택형 앱 안의 관리자 탭은 `accounts.admin = 1` 인 계정만 남의 기록을 읽는다(이용자 탭에서 「관리자 권한 주기」).
 - 관리자 창구는 `ADMIN_LIMIT`(분당 120회), 비밀번호 창구는 `GRADE_LIMIT`(분당 10회)로 늦춘다.
