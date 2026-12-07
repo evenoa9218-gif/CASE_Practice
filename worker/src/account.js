@@ -135,7 +135,7 @@ export async function handleAuth(request, env, origin, origins, ctx, notify) {
         ctx.waitUntil(notify({
           id: null, app: 'HUB', kind: '가입',
           text: legacy
-            ? `가입 승인 요청: ${id} (${name}) — 예전에 쓰던 아이디의 기록을 이어받는 가입입니다. 관리자 화면 「이용자」에서 승인해 주세요.`
+            ? `가입 승인 요청: ${id} (${name}) — 예전에 쓰던 아이디의 기록을 이어받는 가입입니다. 운영실 「이용자」에서 승인해 주세요.`
             : `새 가입: ${id} (${name})`,
         }).catch(() => {}));
       }
