@@ -11,6 +11,7 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
+import { handleAuth, handleDb, acctCors, adminView, adminUserPatch } from './account.js';
 
 // 앱이 배포된 곳. 여기서 온 요청만 받는다.
 const ALLOWED_ORIGINS = [
@@ -462,9 +463,10 @@ async function handleFeedback(request, env, origin, waitUntil) {
   // ── 아래부터는 관리자만 ──
   if (request.method !== 'GET' && request.method !== 'PATCH') return fail(405, '지원하지 않는 방식');
   if (!env.FEEDBACK_ADMIN_KEY) return fail(503, '관리자 열쇠가 아직 설정되지 않았다 (wrangler secret put FEEDBACK_ADMIN_KEY)');
-  if (env.GRADE_LIMIT) {
-    // 열쇠를 마구 찍어 보는 것을 늦춘다
-    const { success } = await env.GRADE_LIMIT.limit({ key: `fba:${ip}` });
+  const adminLimit = env.ADMIN_LIMIT || env.GRADE_LIMIT;
+  if (adminLimit) {
+    // 열쇠를 마구 찍어 보는 것을 늦춘다 (이용자 탭이 잇달아 부르므로 채점 제한보다 넉넉한 통을 쓴다)
+    const { success } = await adminLimit.limit({ key: `fba:${ip}` });
     if (!success) return fail(429, '잠시 후 다시 시도해 주세요');
   }
   const given = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
@@ -500,6 +502,10 @@ async function handleFeedback(request, env, origin, waitUntil) {
         return fbJson({ month: month.results || [], recent: recent.results || [], today,
           cap: { daily: Number(env.DAILY_USD) || null, monthly: Number(env.MONTHLY_USD) || null } }, origin);
       }
+      if (view === 'users' || view === 'user' || view === 'userdata') {
+        // 이용자 탭 — 가입한 사람·이용 기록 (account.js)
+        return fbJson(await adminView(env.USAGE_DB, q), origin);
+      }
       const status = q.get('status');
       const limit = Math.min(Math.max(Number(q.get('limit')) || 100, 1), 300);
       const where = FB_STATUS.includes(status) ? 'WHERE status = ?' : '';
@@ -517,6 +523,11 @@ async function handleFeedback(request, env, origin, waitUntil) {
     // PATCH
     let b;
     try { b = await request.json(); } catch { return fail(400, '잘못된 요청 형식'); }
+    // 이용자 승인·중지·비밀번호 다시 정하기·삭제 (account.js)
+    if (b?.user) {
+      const err = await adminUserPatch(env.USAGE_DB, b.user);
+      return err ? fail(400, err) : fbJson({ ok: true }, origin);
+    }
     // 알림 받을 기기 승인·해제·삭제 — 전에는 노트북 스크립트(push-ok)로만 됐다
     if (b?.push) {
       const pid = Number(b.push.id);
@@ -1039,6 +1050,15 @@ export default {
     // 의견함은 채점과 길이 다르다 — 받는 방식(GET·PATCH)도, 필요한 것(API 키 없음)도 다르다.
     const fbPath = new URL(request.url).pathname.replace(/\/+$/, '');
     const isFeedback = fbPath === '/feedback' || fbPath === '/feedback/push' || fbPath === '/feedback/inbox';
+
+    // 계정·이용자 기록 (account.js) — 앱들이 옛 Firebase 대신 이 창구를 쓴다
+    const isAcct = fbPath.startsWith('/auth/') || fbPath === '/db' || fbPath.startsWith('/db/');
+    if (isAcct) {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: acctCors(origin, ALLOWED_ORIGINS) });
+      return fbPath.startsWith('/auth/')
+        ? handleAuth(request, env, origin, ALLOWED_ORIGINS, ctx, (f) => notifyPhone(env, f))
+        : handleDb(request, env, origin, ALLOWED_ORIGINS, ctx);
+    }
 
     if (request.method === 'OPTIONS') {
       return new Response(null, {

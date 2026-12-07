@@ -107,3 +107,23 @@ npx wrangler tail       # 실시간 로그
 | 500 `ANTHROPIC_API_KEY가 설정되지 않았다` | `wrangler secret put`을 안 했다 |
 | 404 `시험 데이터를 찾지 못했다` | `DATA_BASE` 경로가 틀렸거나 해당 회차 JSON이 배포 안 됨 |
 | 429 | 분당 10회 제한. `wrangler.toml`에서 조절 |
+
+## 계정과 이용자 기록 (2026-12-07)
+
+통합사이트 다섯 앱은 아이디·비밀번호로 로그인한다. 전에는 아이디만 치면 들어왔고 기록은 암호 없는 Firebase 에 있었다.
+
+- 화면 쪽은 허브 저장소의 `/auth.js` 하나다. 모든 앱 문서가 맨 먼저 읽는다. 로그인 창을 띄우고,
+  앱이 옛 Firebase 주소로 보내는 요청을 가로채 이 워커의 `/db/…` 로 돌린다(앱 코드는 그대로).
+- 워커 쪽은 `src/account.js`. `POST /auth/signup · login · logout · password`, `GET /auth/me`,
+  `GET|PUT|PATCH|DELETE /db/<길>.json`. 표는 `migrations/0005_accounts.sql`
+  (accounts · sessions · udata · activity). 비밀번호는 PBKDF2 해시만 둔다.
+- 가입하면 바로 쓴다. 다만 **가입 전부터 그 아이디로 쌓인 기록이 있으면 「승인 대기」** 가 되고,
+  관리자 화면(`/feedback-admin.html` → 이용자)에서 승인해야 들어온다 — 남의 옛 아이디를 먼저 차지하는 것을 막는다.
+- 관리자 화면의 「이용자」 탭: 실명·상태·접속 기록·로그인한 기기·학습 기록 보기, 승인·중지·임시 비밀번호·삭제.
+  선택형 앱 안의 관리자 탭은 `accounts.admin = 1` 인 계정만 남의 기록을 읽는다(이용자 탭에서 「관리자 권한 주기」).
+- 관리자 창구는 `ADMIN_LIMIT`(분당 120회), 비밀번호 창구는 `GRADE_LIMIT`(분당 10회)로 늦춘다.
+- 내 PC 에서 통째로 띄워 보기: `npx wrangler dev --port 8799 --local --var FEEDBACK_ADMIN_KEY:localtest` +
+  `node scripts/devsite.js` → http://localhost:8920/
+- 옛 Firebase 기록 옮기기: `scripts/fb_migrate.js` (fetch → sql → d1 execute --file → check → wipe).
+- 0003~0005 는 `wrangler d1 execute --remote --file` 로 넣었다. `d1 migrations apply` 는 쓰지 않는다
+  (0003·0004 가 「안 넣은 것」으로 떠서 다시 돌리려 든다).

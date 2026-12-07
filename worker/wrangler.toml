@@ -33,6 +33,14 @@ type = "ratelimit"
 namespace_id = "1001"
 simple = { limit = 10, period = 60 }
 
+# 관리자 창구(/feedback 의 관리자 쪽)용. 이용자 탭에서는 목록·상세·기록 펼침을 잇달아 부르므로
+# 분당 10회로는 정상 사용도 막힌다. 열쇠 찍어 보기를 늦추는 목적은 그대로다.
+[[unsafe.bindings]]
+name = "ADMIN_LIMIT"
+type = "ratelimit"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }
+
 # API 키는 여기 적지 않는다. 배포 후 아래로 넣는다:
 #   npx wrangler secret put ANTHROPIC_API_KEY
 
