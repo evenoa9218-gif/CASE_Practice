@@ -61,7 +61,7 @@ function sameStr(a, b) {
   for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
 }
-const pwOk = (pw) => typeof pw === 'string' && pw.length >= 6 && pw.length <= 72;
+const pwOk = (pw) => typeof pw === 'string' && pw.length >= 4 && pw.length <= 72;
 const kstDay = (t = Date.now()) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
 
 async function newSession(db, uid, request) {
@@ -119,7 +119,7 @@ export async function handleAuth(request, env, origin, origins, ctx, notify) {
       const id = typeof b?.id === 'string' ? b.id.trim() : '';
       const name = typeof b?.name === 'string' ? b.name.trim().replace(/\s+/g, ' ') : '';
       if (!ID_RE.test(id)) return fail(400, '아이디는 한글·영문·숫자·_·- 로 2~20자여야 합니다');
-      if (!pwOk(b?.pw)) return fail(400, '비밀번호는 6자 이상이어야 합니다');
+      if (!pwOk(b?.pw)) return fail(400, '비밀번호는 4자 이상이어야 합니다');
       if (name.length < 2 || name.length > 20) return fail(400, '실명을 적어 주세요');
       if (b?.agree !== true) return fail(400, '개인정보 수집·이용에 동의해 주세요');
       const today = await db.prepare(`SELECT count(*) AS n FROM accounts WHERE created >= date('now')`).first();
@@ -175,7 +175,7 @@ export async function handleAuth(request, env, origin, origins, ctx, notify) {
     if (path === '/auth/password') {
       const s = await sessionOf(request, db);
       if (!s || s.status !== 'active') return fail(401, '다시 로그인해 주세요');
-      if (!pwOk(b?.pw)) return fail(400, '새 비밀번호는 6자 이상이어야 합니다');
+      if (!pwOk(b?.pw)) return fail(400, '새 비밀번호는 4자 이상이어야 합니다');
       const a = await db.prepare(`SELECT salt, hash FROM accounts WHERE id = ?`).bind(s.uid).first();
       const { hash: oldHash } = await hashPw(typeof b?.old === 'string' ? b.old : '', a.salt);
       if (!sameStr(oldHash, a.hash)) return fail(401, '지금 비밀번호가 맞지 않습니다');
@@ -458,7 +458,7 @@ export async function adminUserPatch(db, u) {
   if (typeof u.memo === 'string') stmts.push(db.prepare(`UPDATE accounts SET memo = ? WHERE id = ?`).bind(u.memo.trim().slice(0, 500) || null, id));
   if (typeof u.name === 'string' && u.name.trim().length >= 2) stmts.push(db.prepare(`UPDATE accounts SET name = ? WHERE id = ?`).bind(u.name.trim().slice(0, 20), id));
   if (u.pw !== undefined) {             // 비밀번호를 잊은 사람 — 관리자가 임시 비밀번호를 정해 알려 준다
-    if (!pwOk(u.pw)) return '비밀번호는 6자 이상이어야 합니다';
+    if (!pwOk(u.pw)) return '비밀번호는 4자 이상이어야 합니다';
     const { salt, hash } = await hashPw(u.pw);
     stmts.push(db.prepare(`UPDATE accounts SET salt = ?, hash = ?, fails = 0, lock_until = 0 WHERE id = ?`).bind(salt, hash, id));
     stmts.push(db.prepare(`DELETE FROM sessions WHERE uid = ?`).bind(id));
