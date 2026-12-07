@@ -8115,7 +8115,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 36800
   },
   {
    "id": "민사법_변시_14회_사례",
@@ -8452,7 +8453,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 34953
   },
   {
    "id": "민사법_변시_13회_사례",
@@ -8793,7 +8795,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 31118
   },
   {
    "id": "민사법_변시_12회_사례",
@@ -9148,7 +9151,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 33750
   },
   {
    "id": "민사법_변시_11회_사례",
@@ -9444,7 +9448,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 28414
   },
   {
    "id": "민사법_변시_10회_사례",
@@ -9780,7 +9785,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 30751
   },
   {
    "id": "민사법_변시_9회_사례",
@@ -10113,7 +10119,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 23818
   },
   {
    "id": "민사법_변시_8회_사례",
@@ -10395,7 +10402,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 23233
   },
   {
    "id": "민사법_변시_7회_사례",
@@ -10667,7 +10675,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 16576
   },
   {
    "id": "민사법_변시_6회_사례",
@@ -10984,7 +10993,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 23412
   },
   {
    "id": "민사법_변시_5회_사례",
@@ -11347,7 +11357,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 28510
   },
   {
    "id": "민사법_변시_4회_사례",
@@ -11668,7 +11679,8 @@
    "hasRubric": false,
    "hasCasebook": true,
    "unmappedKeywords": [],
-   "groupSource": "시험지"
+   "groupSource": "시험지",
+   "casebookChars": 23577
   },
   {
    "id": "민사법_변시_3회_사례",
@@ -11980,7 +11992,7 @@
    "hasCasebook": true,
    "unmappedKeywords": [],
    "groupSource": "시험지",
-   "casebookChars": 15901
+   "casebookChars": 20651
   },
   {
    "id": "민사법_변시_2회_사례",
@@ -12250,7 +12262,7 @@
    "hasCasebook": true,
    "unmappedKeywords": [],
    "groupSource": "시험지",
-   "casebookChars": 15111
+   "casebookChars": 17981
   },
   {
    "id": "민사법_변시_1회_사례",
