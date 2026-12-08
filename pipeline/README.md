@@ -212,3 +212,37 @@ set HWP5TXT=C:\Python312\Scripts\hwp5txt.exe
 - **선택과목 지문 공백 5건**: 국제법 2014년 3차, 국제거래법 2013년 1·2차·2016년 1·3차는 지문이 없다. 원본이 과목별로 분리되지 않은 "선택과목 사례형" 통합 파일에만 있기 때문이다. 설문·채점기준표는 있어서 앱에는 넣되 목록과 풀이 화면에 「지문 없음」으로 표시한다.
 
 전체 이슈 목록은 [`../HANDOFF.md`](../HANDOFF.md)의 "미해결 이슈" 참고.
+
+---
+
+## 박승수 「민법 기본사례」 답안 다시 세우기 — `parkbook/`
+
+286사례의 사례집 모범답안(`민사법_박승수_NNN_사례.json`)은 `build_parkss_민사법.py` 가 아니라
+쪽 그림 대조 도구 `parkbook/parkbook.py` 가 만든 것이다. 2026-12-08 까지 PC 작업 폴더
+(`C:\Users\82109\_civil\tools`)에만 있던 것을 손 교정 표와 함께 저장소로 옮겼다.
+
+```bash
+cd pipeline/parkbook
+python -X utf8 parkbook.py all --check    # 세운 답안 = 사이트 데이터인지(다르면 종료 코드 1)
+python -X utf8 parkbook.py all --write    # 답안·casebook_cases.json 갈아 끼움
+python -X utf8 parkbook.py 183            # 사례 하나를 화면에
+```
+
+| 파일 | 내용 |
+|---|---|
+| `keep/park_pre.json` | **엮어 둔 글** — 쪽을 읽어 엮은 답안(손 교정 전). 재빌드의 출발점 |
+| `park_fix.py` · `park_bodyfix.py` · `park_memofix.py` · `park_tabfix.py` | 쪽 그림 대조 손 교정 표(「지금 글 → 바른 글」) |
+| `park_sealfix.py` | 2026-12-07 에 자리를 잃은 교정 79건(`RETIRED`)과, 확정 본문에 맞추는 줄 교정 48사례 131묶음(`SEAL`). `park_seal.py` 가 만든다 |
+| `keep/park_sym_51.json` · `keep/park_tags_v1.json` | 쪽 뼈대(사례 첫 쪽) · 제목 옆 작은 글씨 자리 |
+
+**쪽을 다시 읽지 않는다.** 쪽 읽기는 낱말을 고를 때 그때의 사이트 데이터(낱말집·아는 판례번호)에
+기대므로 읽을 때마다 글이 조금 달라지고, 그러면 「지금 글 → 바른 글」 짝인 손 교정이 자리를 잃는다.
+2026-12-07 에 전체를 다시 읽어 엮어 둔 글이 덮였고, 그 상태로 `all --write` 를 하면 49사례가 옛 오독으로
+돌아갔다(경고 79건). 지금은 엮어 둔 글을 저장소에 묶어 두고 기본으로 거기서 세운다(옛 `--post`).
+`--reread`(스캔·OCR 이 있는 PC 에서만)는 다시 읽은 글을 `work/parkbook/park_reread.json` 에만 남기고
+사이트 데이터는 쓰지 않는다.
+
+본문을 고칠 때는 `park_bodyfix.py`(본문 `BODY`·문제 글 `PROB`) 따위 손 교정 표에 적고
+`all --write` → `all --check` 로 경고 0건·다른 사례 0개를 확인한다. 새 교정이 `SEAL` 의 줄과 겹치면
+「맞춤 교정 자리가 0곳」 경고가 난다 — 그때는 `park_sealfix.SEAL` 의 바른 줄(둘째 칸)을 고친다.
+고친 뒤에는 `slice_basis.js --write` 도 돌린다.
