@@ -1,0 +1,32 @@
+{
+  "name": "사례형 대비",
+  "short_name": "사례형",
+  "description": "변시·모의 기출 사례형 답안 작성",
+  "lang": "ko",
+  "id": "/CASE_Practice/",
+  "start_url": "/CASE_Practice/",
+  "scope": "/CASE_Practice/",
+  "display": "standalone",
+  "theme_color": "#ecf4fb",
+  "background_color": "#ecf4fb",
+  "icons": [
+    {
+      "src": "/CASE_Practice/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/CASE_Practice/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/CASE_Practice/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
