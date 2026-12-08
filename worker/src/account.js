@@ -126,7 +126,7 @@ export async function handleAuth(request, env, origin, origins, ctx, notify) {
       if (Number(today?.n || 0) >= SIGNUP_DAILY) return fail(429, '오늘은 가입을 더 받지 못합니다. 내일 다시 시도해 주세요');
       if (await db.prepare(`SELECT 1 AS x FROM accounts WHERE id = ?`).bind(id).first()) return fail(409, '이미 있는 아이디입니다');
       // 가입 전부터 그 아이디로 쌓인 기록이 있으면 표시(legacy)만 해 두고 바로 이어받게 한다.
-      // 남이 옛 아이디를 차지한 것이면 관리자가 알림·운영실 「이용자」에서 보고 나중에 중지한다(2026-12-07 승인제에서 바꿈).
+      // 남이 옛 아이디를 차지한 것이면 관리자가 알림·관리실 「이용자」에서 보고 나중에 중지한다(2026-12-07 승인제에서 바꿈).
       const legacy = !!(await db.prepare(`SELECT 1 AS x FROM udata WHERE uid = ? LIMIT 1`).bind(id).first());
       const { salt, hash } = await hashPw(b.pw);
       const status = 'active';
@@ -136,7 +136,7 @@ export async function handleAuth(request, env, origin, origins, ctx, notify) {
         ctx.waitUntil(notify({
           id: null, app: 'HUB', kind: '가입',
           text: legacy
-            ? `새 가입(옛 아이디 이어받음): ${id} (${name}) — 예전 기록을 이어받았습니다. 본인이 아니면 운영실 「이용자」에서 중지해 주세요.`
+            ? `새 가입(옛 아이디 이어받음): ${id} (${name}) — 예전 기록을 이어받았습니다. 본인이 아니면 관리실 「이용자」에서 중지해 주세요.`
             : `새 가입: ${id} (${name})`,
         }).catch(() => {}));
       }
