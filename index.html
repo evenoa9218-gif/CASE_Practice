@@ -193,6 +193,15 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .empty{text-align:center;color:var(--tx3);padding:44px 16px}
 .kv{display:flex;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd2)}
 .kv b{color:var(--tx2);font-weight:500;min-width:74px}
+.kv.sq b{min-width:22px}
+/* 폰: 답안 아래 단추 — 제출은 한 줄 전체, 나머지는 같은 폭 두 칸씩(전에는 폭이 제각각이라 들쭉날쭉 접혔다) */
+@media(max-width:560px){
+  .act-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:7px}
+  .act-grid>.btn{width:100%;justify-content:center;text-align:center}
+  .act-grid>.btn.pri,.act-grid>.tag{grid-column:1/-1}
+  .act-grid>.tag{justify-self:start}
+}   /* 설문 번호 칸은 좁게 */
+.kv.sq .muted{white-space:nowrap}
 .banner{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;
   padding:11px 14px;margin-bottom:12px;font-size:13px}
 
@@ -226,9 +235,13 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
   box-shadow:var(--shadow)}
 .pagedots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
 /* 좁은 폰: 이전·다음 사이 칸이 좁아 문항 단추가 세로로 쌓였다 → 문항 단추를 아랫줄 전체 폭으로 내린다 */
-@media(max-width:350px){
-  .pager{flex-wrap:wrap}
-  .pagedots{order:3;flex:0 0 100%}
+/* 폰: 문항 단추를 윗줄 한 줄(넘치면 옆으로 밀기)에, 이전·다음은 아랫줄에 반씩 — 전에는 가운데 칸이 좁아 두 줄로 꺾였다 */
+@media(max-width:560px){
+  .pager{flex-wrap:wrap;gap:8px;padding:9px 10px}
+  .pagedots{order:-1;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .pagedots::-webkit-scrollbar{display:none}
+  .pagedots .dot{flex:1 0 auto;white-space:nowrap}
+  .pager>.btn{flex:1 1 0;padding-top:7px;padding-bottom:7px}
 }
 .dot{min-width:34px;text-align:center;font-size:12px;padding:5px 9px;border-radius:7px;
   border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);cursor:pointer}
@@ -2029,7 +2042,7 @@ function Solve({
     className: "tag"
   }, g.points, "점")), g.questions.map((q, i) => /*#__PURE__*/React.createElement("div", {
     key: i,
-    className: "kv"
+    className: "kv sq"
   }, /*#__PURE__*/React.createElement("b", null, q.no), /*#__PURE__*/React.createElement("span", {
     style: {
       flex: 1
@@ -2222,7 +2235,7 @@ function Solve({
     className: "btn",
     onClick: () => setPage(p => p + 1)
   }, "다음 문제 →")))), /*#__PURE__*/React.createElement("div", {
-    className: "row",
+    className: "row act-grid",
     style: drill ? {
       display: 'none'
     } : null
