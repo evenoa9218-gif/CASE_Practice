@@ -2,7 +2,7 @@ import cv2,numpy as np,glob,json,sys,os,re,collections,difflib,statistics,html
 from multiprocessing import Pool
 BK=os.environ['BK']; DIR=f'/tmp/bk/{BK}'
 CFG={'mb':('민사법','mb'),'mc':('민사법','mc'),'me':('민사법','me'),'a':('형사법','a'),'b':('형사법','b'),'c':('형사법','c'),'pa':('공법','pa')}
-SUB,PRE=CFG[BK]; DPATH=f'/home/user/CASE_Practice/data/{SUB}/casebook_cases.json'
+SUB,PRE=CFG[BK]; DPATH=os.environ.get('DPATH') or f'/home/user/CASE_Practice/data/{SUB}/casebook_cases.json'
 DPI=float(os.environ.get('DPI','150')); S=DPI/72
 SMIN=int(os.environ.get('SMIN','15')); SMAX=int(os.environ.get('SMAX','30')); TH=int(os.environ.get('TH','205'))
 KEEP=re.compile(r'[0-9A-Za-z가-힣一-龥]')
