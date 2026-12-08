@@ -43,6 +43,10 @@ def main():
     for c in json.loads(SRC.read_text("utf-8")):
         by_exam[c["examId"]].append(c)
 
+    # 이 책에 없는 설문을 메운 다른 책(add_commercial_insight_bar_answers.py)이 있는 회차
+    ins = ROOT / "pipeline" / "casebook" / "commercial_insight_bar.json"
+    insight = {c["examId"] for c in json.loads(ins.read_text("utf-8"))} if ins.exists() else set()
+
     ipath = ROOT / "data" / SUBJECT / "index.json"
     index = json.loads(ipath.read_text(encoding="utf-8"))
     by_id = {e["id"]: e for e in index["exams"]}
@@ -60,8 +64,9 @@ def main():
                      f"사례 {c['caseNo']} ({pts}) — {c['title']}",
                      f"〔장원석 「상법 작은 변사기」(2026. 2.) p.{c['bookPage']} 해설 정리본〕"]
             if n == 0 and covered < total:
-                lines.append(f"※ 이 회차 제3문 {total}점 중 이 책에 실린 설문은 {covered}점분이다. "
-                             f"나머지 설문은 모범답안이 없다.")
+                rest = ("나머지 설문은 「인사이트 상법 사례형 해설편」 답안에 있다."
+                        if eid in insight else "나머지 설문은 모범답안이 없다.")
+                lines.append(f"※ 이 회차 제3문 {total}점 중 이 책에 실린 설문은 {covered}점분이다. " + rest)
             added.append({
                 "author": "장원석", "area": "상법", "book": BOOK,
                 "caseNo": c["caseNo"], "header": head,
