@@ -740,9 +740,10 @@
    "label": "간접손해",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0083",
@@ -848,18 +849,20 @@
    "label": "고문금지",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0095",
    "label": "고문방지",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0096",
@@ -875,18 +878,20 @@
    "label": "공권력의흠결시행위",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0098",
    "label": "공정및생산방법(PPM)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제경제법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0099",
@@ -911,9 +916,10 @@
    "label": "구속받겠다는의사표시(서명)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0102",
@@ -1136,9 +1142,10 @@
    "label": "국내법원용금지(VCLT제27조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0127",
@@ -1154,36 +1161,40 @@
    "label": "국영기업의행위",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0129",
    "label": "국제관습법",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0130",
    "label": "국제관습법으로의전환",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0131",
    "label": "국제관습법의제3국효력",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0132",
@@ -1199,18 +1210,20 @@
    "label": "국제위법행위",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0134",
    "label": "국제위법행위에대한지원(초안제16조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0135",
@@ -1235,45 +1248,50 @@
    "label": "권리불행사로인한상실(제45조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0138",
    "label": "권리상실(묵인)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0139",
    "label": "권한밖의행위(제7조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0140",
    "label": "권한없이수행한행위의추인",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0141",
    "label": "권한유월행위(ultravires)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0142",
@@ -1289,9 +1307,10 @@
    "label": "기속적동의표시방법(서명)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0144",
@@ -1316,9 +1335,10 @@
    "label": "노예제도금지",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0147",
@@ -1388,9 +1408,10 @@
    "label": "동의(Consent)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0155",
@@ -1451,18 +1472,20 @@
    "label": "무권한자행위의추인",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0162",
    "label": "무력복구",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0163",
@@ -1505,9 +1528,10 @@
    "label": "묵시적추인",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0168",
@@ -1523,9 +1547,10 @@
    "label": "방조책임",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0170",
@@ -1559,9 +1584,10 @@
    "label": "부당이득",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0174",
@@ -1577,9 +1603,10 @@
    "label": "분리이론",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0176",
@@ -1613,9 +1640,10 @@
    "label": "비준",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0180",
@@ -1631,9 +1659,10 @@
    "label": "사인의행위",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0182",
@@ -1667,9 +1696,10 @@
    "label": "사전주의원칙",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제경제법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0186",
@@ -1694,9 +1724,10 @@
    "label": "서명국의지위",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0189",
@@ -1748,18 +1779,20 @@
    "label": "양립성접근(compatibilitytest)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0195",
    "label": "양해(Understanding)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0196",
@@ -1793,9 +1826,10 @@
    "label": "온실가스배출총량규제",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0200",
@@ -1820,9 +1854,10 @@
    "label": "원조또는지원",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0203",
@@ -1865,9 +1900,10 @@
    "label": "위법행위에대한원조및지원(제16조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0208",
@@ -1982,9 +2018,10 @@
    "label": "의사표시의철회",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0221",
@@ -2000,9 +2037,10 @@
    "label": "인정및채택(제11조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0223",
@@ -2018,9 +2056,10 @@
    "label": "자기완비적체제(self-containedregime)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0225",
@@ -2045,9 +2084,10 @@
    "label": "재정조치·비재정조치",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제경제법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0228",
@@ -2072,9 +2112,10 @@
    "label": "정부공백시사인의행위(제9조)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0231",
@@ -2108,9 +2149,10 @@
    "label": "제3국의권리",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0235",
@@ -2585,45 +2627,50 @@
    "label": "주권침해",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0288",
    "label": "지원또는원조국의책임",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0289",
    "label": "직무행위와사인의행위",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0290",
    "label": "직접경쟁대체상품(DCSP)",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제경제법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0291",
    "label": "최소제한조치",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제경제법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0292",
@@ -2639,18 +2686,20 @@
    "label": "타국의위법행위에대한원조·지원",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0294",
    "label": "통상적의미",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0295",
@@ -2666,9 +2715,10 @@
    "label": "피해국의권리제한",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0297",
@@ -2684,9 +2734,10 @@
    "label": "필요성",
    "path": [
     "국제법",
-    "국제법일반"
+    "국제공법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "INT-0299",

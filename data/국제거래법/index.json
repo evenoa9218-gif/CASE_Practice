@@ -479,9 +479,10 @@
    "label": "불가항력",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0054",
@@ -578,9 +579,10 @@
    "label": "행동지·결과발생지",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0065",
@@ -794,18 +796,20 @@
    "label": "국제적소송경합",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0089",
    "label": "권리부적합(제3자권리주장)",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0090",
@@ -857,9 +861,10 @@
    "label": "내국거래보호조항",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0096",
@@ -884,27 +889,30 @@
    "label": "대체거래",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0099",
    "label": "대체적구제수단",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0100",
    "label": "도메인이름이전등록",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0101",
@@ -974,9 +982,10 @@
    "label": "명예훼손",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0109",
@@ -1109,9 +1118,10 @@
    "label": "법률관계의성질결정",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0124",
@@ -1136,9 +1146,10 @@
    "label": "법정대위",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0127",
@@ -1163,9 +1174,10 @@
    "label": "보험자대위",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0130",
@@ -1181,9 +1193,10 @@
    "label": "보호국법주의",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0132",
@@ -1343,9 +1356,10 @@
    "label": "불통일법국",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0150",
@@ -1361,9 +1375,10 @@
    "label": "상거소인정기준",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0152",
@@ -1379,18 +1394,20 @@
    "label": "상거소지법",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 3
+   "examCount": 3,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0154",
    "label": "상대방의귀책사유(제80조)",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0155",
@@ -1424,9 +1441,10 @@
    "label": "상충하는정형조항(서식전쟁)",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0159",
@@ -1451,9 +1469,10 @@
    "label": "서면요건유보(제96조)",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0162",
@@ -1469,18 +1488,20 @@
    "label": "선박우선특권",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0164",
    "label": "선박충돌",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0165",
@@ -1523,9 +1544,10 @@
    "label": "소비자상거소지법",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0170",
@@ -1622,18 +1644,20 @@
    "label": "신용장개설의무",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0181",
    "label": "신용장개설정지",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0182",
@@ -1649,18 +1673,20 @@
    "label": "실종선고",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0184",
    "label": "약관규제법",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0185",
@@ -1676,45 +1702,50 @@
    "label": "업무상저작물",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0187",
    "label": "연방국가선언(제93조)",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0188",
    "label": "영국법준거약관",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0189",
    "label": "예견가능성",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0190",
    "label": "외국적요소",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0191",
@@ -1748,9 +1779,10 @@
    "label": "원상회복",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0195",
@@ -1766,9 +1798,10 @@
    "label": "위자료청구의성질결정",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0197",
@@ -1820,9 +1853,10 @@
    "label": "유언의방식",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0203",
@@ -1919,18 +1953,20 @@
    "label": "일상적노무제공지",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0214",
    "label": "임의대위",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0215",
@@ -1973,9 +2009,10 @@
    "label": "재산분할",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 2
+   "examCount": 2,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0220",
@@ -2063,27 +2100,30 @@
    "label": "제3자보호",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0230",
    "label": "제95조유보선언",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0231",
    "label": "제조물책임",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0232",
@@ -2171,9 +2211,10 @@
    "label": "지향지",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0242",
@@ -2198,9 +2239,10 @@
    "label": "채권양도금지특약",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0245",
@@ -2234,9 +2276,10 @@
    "label": "채권질권",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0249",
@@ -2252,9 +2295,10 @@
    "label": "책임보험직접청구권",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0251",
@@ -2288,18 +2332,20 @@
    "label": "최밀접관련국법추정",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0255",
    "label": "친권·법정대리",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0256",
@@ -2315,9 +2361,10 @@
    "label": "친생부인",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0258",
@@ -2333,9 +2380,10 @@
    "label": "침해지법",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0260",
@@ -2369,36 +2417,40 @@
    "label": "특허권유효성판단권한",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0264",
    "label": "편의치적",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "국제사법"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0265",
    "label": "표준약관의편입",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0266",
    "label": "하자보완청구",
    "path": [
     "국제거래법",
-    "국제거래법일반"
+    "CISG"
    ],
-   "examCount": 1
+   "examCount": 1,
+   "pathSource": "확정표"
   },
   {
    "id": "ITL-0267",
