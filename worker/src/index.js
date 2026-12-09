@@ -11,7 +11,7 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { handleAuth, handleDb, acctCors, adminView, adminUserPatch } from './account.js';
+import { handleAuth, handleDb, acctCors, adminView, adminUserPatch, isAdminSession } from './account.js';
 
 // 앱이 배포된 곳. 여기서 온 요청만 받는다.
 const ALLOWED_ORIGINS = [
@@ -462,7 +462,6 @@ async function handleFeedback(request, env, origin, waitUntil) {
 
   // ── 아래부터는 관리자만 ──
   if (request.method !== 'GET' && request.method !== 'PATCH') return fail(405, '지원하지 않는 방식');
-  if (!env.FEEDBACK_ADMIN_KEY) return fail(503, '관리자 열쇠가 아직 설정되지 않았다 (wrangler secret put FEEDBACK_ADMIN_KEY)');
   const adminLimit = env.ADMIN_LIMIT || env.GRADE_LIMIT;
   if (adminLimit) {
     // 열쇠를 마구 찍어 보는 것을 늦춘다 (이용자 탭이 잇달아 부르므로 채점 제한보다 넉넉한 통을 쓴다)
@@ -470,7 +469,10 @@ async function handleFeedback(request, env, origin, waitUntil) {
     if (!success) return fail(429, '잠시 후 다시 시도해 주세요');
   }
   const given = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!given || !(await sameSecret(given, env.FEEDBACK_ADMIN_KEY))) return fail(401, '열쇠가 맞지 않는다');
+  // 열쇠(FEEDBACK_ADMIN_KEY) 또는 관리자 계정의 로그인 표(공통 로그인) 둘 중 하나면 연다.
+  const byKey = !!(given && env.FEEDBACK_ADMIN_KEY && (await sameSecret(given, env.FEEDBACK_ADMIN_KEY)));
+  const bySession = !byKey && /^[0-9a-f]{64}$/.test(given) && (await isAdminSession(request, env.USAGE_DB));
+  if (!byKey && !bySession) return fail(401, '열쇠가 맞지 않는다');
 
   try {
     if (request.method === 'GET') {
