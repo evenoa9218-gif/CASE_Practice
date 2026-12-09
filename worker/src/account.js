@@ -82,6 +82,13 @@ async function sessionOf(request, db) {
   return r || null;
 }
 
+// 의견함·관리실(/feedback 의 관리자 쪽)도 공통 로그인으로 열 수 있게 — 관리자 권한이 있는 활성 계정이면 참.
+// 폰 홈 화면의 관리실은 사파리와 저장소가 따로라, 열쇠를 다시 넣지 않고 아이디·비밀번호로 들어오게 한다(2026-12-09).
+export async function isAdminSession(request, db) {
+  const s = await sessionOf(request, db).catch(() => null);
+  return !!(s && s.status === 'active' && s.admin);
+}
+
 // ═══ 가입·로그인 ═════════════════════════════════════
 export async function handleAuth(request, env, origin, origins, ctx, notify) {
   const fail = (status, error, extra) => out({ error, ...(extra || {}) }, status, origin, origins);
