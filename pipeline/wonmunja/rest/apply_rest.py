@@ -5,7 +5,8 @@ words: [키, 옛 글, 새 글] — 그 사례 글에 꼭 한 번 나올 때만 �
 import json,sys,collections
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
-F=json.load(open(Path(__file__).with_name('fix_rest.json'),encoding='utf-8'))
+FN=next((a for a in sys.argv[1:] if a.endswith('.json')),'fix_rest.json')
+F=json.load(open(Path(__file__).with_name(FN),encoding='utf-8'))
 SUB={'m':'민사법','a':'형사법','b':'형사법','c':'형사법','p':'공법'}
 data={}; n=collections.Counter()
 def D(k):
