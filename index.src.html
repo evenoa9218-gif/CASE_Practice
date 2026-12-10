@@ -195,9 +195,10 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .kv{display:flex;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd2)}
 .kv b{color:var(--tx2);font-weight:500;min-width:74px}
 .kv.sq b{min-width:22px}
-/* 폰: 답안 아래 단추 — 제출은 한 줄 전체, 나머지는 같은 폭 두 칸씩(전에는 폭이 제각각이라 들쭉날쭉 접혔다) */
+/* 폰: 답안 아래 단추 — 제출은 한 줄 전체, 나머지 셋(모범답안·AI 채점·비우기)은 같은 폭 세 칸 한 줄(두 칸이면 2+1로 접혔다) */
 @media(max-width:560px){
-  .act-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:7px}
+  .act-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .act-grid>.btn{padding-left:4px;padding-right:4px;white-space:nowrap}
   .act-grid>.btn{width:100%;justify-content:center;text-align:center}
   .act-grid>.btn.pri,.act-grid>.tag{grid-column:1/-1}
   .act-grid>.tag{justify-self:start}
