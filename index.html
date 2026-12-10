@@ -274,6 +274,69 @@ const {
   useRef,
   useCallback
 } = React;
+/* ── 폰 「뒤로」(브라우저·안드로이드 뒤로 단추·아이폰 쓸어 넘기기)를 앱 안 「뒤로」로 잇기 (2026-12-10) ──
+   전에는 문제·목록 안쪽 화면에서 폰의 뒤로를 누르면 앱이 통째로 닫히고 허브(또는 이전 사이트)로 나갔다.
+   화면 한 층이 열릴 때마다 history 에 한 칸을 넣고, 뒤로를 누르면 그 층의 닫기(앱 안 「뒤로」와 같은 일)를 부른다.
+   앱 안 단추로 닫으면 넣어 둔 칸을 되감아 history 를 맞춘다. 맨 바깥 화면에서 뒤로는 원래대로 앱을 나간다. */
+const BackNav = (() => {
+  const stack = [];
+  let ignore = 0,
+    pend = 0;
+  try {
+    if (history.state && history.state.__bk) history.replaceState(null, '');
+  } catch (e) {}
+  window.addEventListener('popstate', () => {
+    if (ignore > 0) {
+      ignore--;
+      return;
+    }
+    const top = stack.pop();
+    if (top) {
+      top.popped = true;
+      top.fn();
+    }
+  });
+  const flush = () => {
+    const n = pend;
+    pend = 0;
+    if (n > 0) {
+      ignore++;
+      history.go(-n);
+    }
+  };
+  return {
+    push(fn) {
+      const e = {
+        fn,
+        popped: false
+      };
+      stack.push(e);
+      try {
+        history.pushState({
+          __bk: stack.length
+        }, '');
+      } catch (er) {}
+      return () => {
+        const i = stack.indexOf(e);
+        if (i < 0) return;
+        stack.splice(i, 1);
+        if (!e.popped) {
+          if (!pend) setTimeout(flush, 0);
+          pend++;
+        }
+      };
+    }
+  };
+})();
+// active 인 동안 history 한 칸을 차지하고, 폰의 뒤로가 눌리면 onBack 을 부른다. 바깥 층부터 차례로 부를 것.
+function useBack(active, onBack) {
+  const r = useRef(onBack);
+  r.current = onBack;
+  useEffect(() => {
+    if (!active) return;
+    return BackNav.push(() => r.current());
+  }, [!!active]);
+}
 const SUBJECTS = [{
   id: "공법",
   label: "공법"
@@ -818,6 +881,12 @@ function App() {
   const [fType, setFType] = useState("all");
   const [fIssue, setFIssue] = useState(INCOMING_ISSUE);
   const [fDone, setFDone] = useState("all");
+  // 폰 뒤로: 문제 풀기 목록 밖(풀이·답안 이력·진도) → 목록. 앱 안 「← 목록」과 같은 길.
+  useBack(view !== "list", () => {
+    setView("list");
+    setCurId(null);
+    setFocusGroupKey(null);
+  });
   const changeSubject = s => {
     localStorage.setItem('cp_subject', s);
     setSubject(s);
@@ -1048,7 +1117,17 @@ function App() {
       setFocusGroupKey(groupKey || null);
       setView("solve");
     }
-  }), view === "history" && /*#__PURE__*/React.createElement(History, {
+  }), (view === "history" || view === "stats") && /*#__PURE__*/React.createElement("div", {
+    style: {
+      margin: '2px 0 10px'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => {
+      setView("list");
+      setCurId(null);
+    }
+  }, "← 목록")), view === "history" && /*#__PURE__*/React.createElement(History, {
     records: records,
     issueMap: issueMap,
     onOpen: id => {
@@ -1108,6 +1187,7 @@ function ExamList({
   // 사례집 본문은 2MB가 넘어서 목록에서 하나를 고를 때만 받는다.
   const [caseTexts, setCaseTexts] = useState(null);
   const [viewUid, setViewUid] = useState(null);
+  useBack(!!viewUid, () => setViewUid(null)); // 폰 뒤로로 사례 보기 창 닫기
   const openCase = async uid => {
     let m = caseTexts;
     if (!m) {
@@ -1564,6 +1644,7 @@ function Solve({
   const [cbIdx, setCbIdx] = useState(0);
   const [grade, setGrade] = useState(null); // {running, text, score, error}
   const [wideGrade, setWideGrade] = useState(false); // 채점 결과 크게 보기
+  useBack(!!(grade && wideGrade), () => setWideGrade(false)); // 폰 뒤로로 크게 보기 닫기
   const [elapsed, setElapsed] = useState(0);
   const [saved, setSaved] = useState(false);
   const [showProblem, setShowProblem] = useState(true);
@@ -2579,7 +2660,7 @@ function Stats({
     }
   }))))));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
+ReactDOM.createRoot(document.getElementById("root")).render( /*#__PURE__*/React.createElement(App, null));
 </script>
 <script>
 // 오프라인 대응. 답안 초안은 IndexedDB 에 있으니 껍데기와 문제 데이터만 살려 두면
