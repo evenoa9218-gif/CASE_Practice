@@ -18,6 +18,7 @@
 <title>사례형 연습 — 변호사시험</title>
 <!-- 로그인(아이디·비밀번호) — 다른 스크립트보다 먼저. 옛 Firebase 로 가는 요청도 이것이 계정 서버로 돌린다 -->
 <script src="/auth.js?v=4"></script>
+<script src="/prefs.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="core/store.js?v=3"></script>
@@ -50,7 +51,7 @@ body{margin:0;background:var(--bg);color:var(--tx);
   line-height:1.7;-webkit-text-size-adjust:100%}
 #root{min-height:100vh}
 .loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--gold)}
-.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px;zoom:var(--law-fs,1)}   /* 글자 크기: /prefs.js 화면 설정. 안쪽의 100vh 계산은 같은 값으로 나눠 되돌린다 */
 .wrap.wide{max-width:1840px;padding:16px 20px}
 
 .hd{background:var(--hd);color:#e8f2fb;padding:13px 18px;
@@ -170,7 +171,7 @@ textarea:focus{outline:none;border-color:var(--gold)}
 /* 답안 작성칸: 실제 답안지처럼 줄 표시 */
 textarea.answer-sheet{
   line-height:28px;
-  min-height:max(300px, calc(100vh - 330px));
+  min-height:max(300px, calc((100vh - 330px) / var(--law-fs,1)));
   padding:14px 14px 14px 14px;
   background-image:repeating-linear-gradient(to bottom,
     transparent 0, transparent 27px, var(--bd2) 27px, var(--bd2) 28px);
@@ -209,11 +210,11 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 /* 문제 풀이 화면: 왼쪽 문제 · 오른쪽 답안 2단 (스크롤 분리, 가운데 분할선으로 폭 조절) */
 .solve-grid{display:grid;grid-template-columns:1fr 12px 1fr;gap:5px;align-items:start}
 .solve-col{display:flex;flex-direction:column;gap:11px;min-width:0;
-  max-height:calc(100vh - 90px);overflow-y:auto;padding:2px 4px 2px 2px}
+  max-height:calc((100vh - 90px) / var(--law-fs,1));overflow-y:auto;padding:2px 4px 2px 2px}
 .solve-col .card,.solve-col .pager{margin-bottom:0}
 
 /* 가운데 드래그 분할선 */
-.splitter{align-self:stretch;height:calc(100vh - 90px);cursor:col-resize;
+.splitter{align-self:stretch;height:calc((100vh - 90px) / var(--law-fs,1));cursor:col-resize;
   display:flex;align-items:center;justify-content:center;
   touch-action:none;user-select:none;border-radius:6px}
 .splitter::before{content:"";width:3px;height:52px;border-radius:3px;
@@ -910,6 +911,12 @@ function useTheme() {
     document.documentElement.setAttribute('data-theme', n);
     localStorage.setItem('cp_theme', n);
   };
+  // 화면 설정 창(/prefs.js)에서 화면을 바꾸면 따라간다
+  useEffect(() => {
+    const h = e => setTheme(e.detail === 'dark' ? 'dark' : 'light');
+    window.addEventListener('law-theme', h);
+    return () => window.removeEventListener('law-theme', h);
+  }, []);
   return [theme, toggle];
 }
 
@@ -1113,6 +1120,13 @@ function App() {
     key: s.id,
     value: s.id
   }, s.label))), /*#__PURE__*/React.createElement("button", {
+    className: "btn ghost",
+    title: "화면 설정 · 글자 크기·화면·자료 미리 받기",
+    style: {
+      fontWeight: 700
+    },
+    onClick: () => window.LawPrefs && window.LawPrefs.open()
+  }, "가"), /*#__PURE__*/React.createElement("button", {
     className: "btn ghost",
     onClick: toggleTheme,
     title: "테마 전환"
