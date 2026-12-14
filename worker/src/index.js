@@ -12,6 +12,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { handleAuth, handleDb, acctCors, adminView, adminUserPatch, isAdminSession } from './account.js';
+import { handleLaw } from './law.js';
 
 // 앱이 배포된 곳. 여기서 온 요청만 받는다.
 const ALLOWED_ORIGINS = [
@@ -1068,6 +1069,8 @@ export default {
         headers: cors(origin, isFeedback ? FEEDBACK_ORIGINS : ALLOWED_ORIGINS),
       });
     }
+    // 법제처 법령·판례 조회(law.js) — 모델을 부르지 않는다. 채점 한도·API 키와 무관하다.
+    if (fbPath === '/law') return handleLaw(request, env, ctx, origin, ALLOWED_ORIGINS, cors);
     if (fbPath === '/feedback/push') return handlePushSubscribe(request, env, origin);
     if (fbPath === '/feedback/inbox') return handleFeedbackInbox(request, env, origin);
     if (isFeedback) return handleFeedback(request, env, origin, (p) => ctx.waitUntil(p));
