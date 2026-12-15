@@ -349,6 +349,31 @@ async function handlePushSubscribe(request, env, origin) {
   try { const u = new URL(endpoint); host = u.protocol === 'https:' ? u.hostname : ''; } catch { host = ''; }
   if (!PUSH_HOSTS.test(host)) return fail(400, '알 수 없는 푸시 서비스');
   if (b64u.dec(p256dh).length !== 65 || b64u.dec(auth).length !== 16) return fail(400, '구독 열쇠 형식이 틀렸다');
+  // 의견을 보낸 사람이 「답장 오면 알림 받기」를 켠 것 — 관리자 알림과 다른 표에 둔다(승인 없음: 제 의견의 답장만 받는다).
+  if (b?.role === 'reply' || b?.role === 'reply-off') {
+    try {
+      await replySubsReady(env);
+      if (b.role === 'reply-off') {
+        await env.USAGE_DB.prepare(`DELETE FROM fb_reply_subs WHERE endpoint = ?`).bind(endpoint).run();
+        return fbJson({ ok: true, status: 'off' }, origin);
+      }
+      const cid = fbCid(b?.cid), uid = clip(b?.uid, 60) || null;
+      if (!cid && !uid) return fail(400, '의견을 보낸 적이 없는 기기');
+      const n = await env.USAGE_DB.prepare(`SELECT count(*) AS n FROM fb_reply_subs`).first();
+      if (Number(n?.n || 0) >= REPLY_SUBS_MAX) {
+        const had = await env.USAGE_DB.prepare(`SELECT id FROM fb_reply_subs WHERE endpoint = ?`).bind(endpoint).first();
+        if (!had) return fail(429, '알림을 켠 기기가 너무 많습니다');
+      }
+      await env.USAGE_DB.prepare(
+        `INSERT INTO fb_reply_subs (endpoint, p256dh, auth, cid, uid) VALUES (?1, ?2, ?3, ?4, ?5)
+         ON CONFLICT(endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, cid = COALESCE(?4, cid), uid = ?5`,
+      ).bind(endpoint, p256dh, auth, cid, uid).run();
+      return fbJson({ ok: true, status: 'active' }, origin);
+    } catch (e) {
+      console.error('reply subscribe failed', e?.message);
+      return fail(500, '알림을 켜지 못했습니다');
+    }
+  }
   try {
     const had = await env.USAGE_DB.prepare(`SELECT id, status FROM push_subs WHERE endpoint = ?`).bind(endpoint).first();
     if (had) return fbJson({ ok: true, id: had.id, status: had.status }, origin);
@@ -364,12 +389,64 @@ async function handlePushSubscribe(request, env, origin) {
   }
 }
 
+// ── 답장 알림 — 의견을 보낸 사람의 기기로 ─────────────────
+// 관리자가 답장을 쓰면, 그 의견을 보낸 브라우저(cid)가 「답장 오면 알림 받기」를 켜 둔 경우 웹 푸시를 보낸다.
+// 앱을 닫아 두어도 온다. 받는 조건은 답장함(/feedback/inbox)과 같다: cid 가 맞거나, cid 없는 옛 의견은 로그인 ID.
+// 표는 처음 쓸 때 만든다(migrations/0006 과 같은 글) — 노트북에서 마이그레이션을 따로 돌리지 않아도 되게.
+const REPLY_SUBS_MAX = 3000;
+let replySubsOnce = null;
+function replySubsReady(env) {
+  if (!replySubsOnce) {
+    replySubsOnce = env.USAGE_DB.prepare(
+      `CREATE TABLE IF NOT EXISTS fb_reply_subs (
+         id INTEGER PRIMARY KEY AUTOINCREMENT,
+         ts TEXT NOT NULL DEFAULT (datetime('now')),
+         endpoint TEXT NOT NULL UNIQUE, p256dh TEXT NOT NULL, auth TEXT NOT NULL,
+         cid TEXT, uid TEXT, last_ok TEXT, last_err TEXT)`,
+    ).run().catch((e) => { replySubsOnce = null; throw e; });
+  }
+  return replySubsOnce;
+}
+async function notifyReply(env, id, reply) {
+  if (!env.VAPID_PRIVATE_JWK || !env.USAGE_DB) return;
+  try {
+    await replySubsReady(env);
+    const f = await env.USAGE_DB.prepare(`SELECT cid, user, kind, substr(text, 1, 80) AS text FROM feedback WHERE id = ?`).bind(id).first();
+    if (!f) return;
+    const subs = (await env.USAGE_DB.prepare(
+      `SELECT id, endpoint, p256dh, auth FROM fb_reply_subs
+       WHERE (?1 != '' AND cid = ?1) OR (?1 = '' AND ?2 != '' AND uid = ?2) LIMIT 20`,
+    ).bind(f.cid || '', f.user || '').all()).results || [];
+    const payload = {
+      reply: true, id, kind: f.kind || '', mine: f.text || '', ts: new Date().toISOString(),
+      text: reply.length > 600 ? reply.slice(0, 600) + ' …' : reply,
+    };
+    await Promise.all(subs.map(async (s) => {
+      let note = null, ok = false;
+      try {
+        const r = await sendPush(env, s, payload);
+        ok = r.ok;
+        if (!r.ok) note = `${r.status} ${(await r.text()).slice(0, 150)}`;
+        if (r.status === 404 || r.status === 410) {      // 기기가 구독을 끊었다
+          await env.USAGE_DB.prepare(`DELETE FROM fb_reply_subs WHERE id = ?`).bind(s.id).run();
+          return;
+        }
+      } catch (e) { note = String(e?.message || e).slice(0, 150); }
+      if (note) console.error('reply push failed', s.id, note);
+      await env.USAGE_DB.prepare(ok
+        ? `UPDATE fb_reply_subs SET last_ok = datetime('now'), last_err = NULL WHERE id = ?`
+        : `UPDATE fb_reply_subs SET last_err = ? WHERE id = ?`).bind(...(ok ? [s.id] : [note, s.id])).run().catch(() => {});
+    }));
+  } catch (e) { console.error('reply notify failed', e?.message); }
+}
+
 // ── 답장 ──────────────────────────────────────────────
 // 의견을 보낸 브라우저의 표식(cid). 아무 글이나 받지 않는다 — 영숫자 16~40자만.
 const fbCid = (v) => (typeof v === 'string' && /^[a-z0-9]{16,40}$/.test(v) ? v : null);
 
 // 보낸 사람이 사이트에 들어왔을 때 feedback.js 가 묻는다: 「내 의견에 온 답장이 있나?」
 //   GET  /feedback/inbox?cid=…&uid=…   아직 확인 안 한 답장
+//   GET  /feedback/inbox?…&all=1       받은 답장 모두(확인한 것 포함, 최근 30개) — 「받은 답장」 창
 //   POST /feedback/inbox {id,cid,uid}  「확인」 — 다시 띄우지 않는다
 // cid 가 맞는 답장, 또는 cid 가 없는 옛 의견(표식을 만들기 전 #1~)은 로그인 ID 가 맞는 답장만 준다.
 // ⚠ 로그인 ID 는 누구나 칠 수 있는 이름이다. 그래서 cid 가 있는 의견은 ID 로는 내주지 않는다.
@@ -392,9 +469,11 @@ async function handleFeedbackInbox(request, env, origin) {
   const mine = `(cid = ?1 OR (cid IS NULL AND ?2 != '' AND user = ?2))`;
   try {
     if (request.method === 'GET') {
-      const rows = await env.USAGE_DB.prepare(
-        `SELECT id, ts, kind, substr(text, 1, 300) AS text, reply, reply_ts FROM feedback
-         WHERE reply IS NOT NULL AND reply_seen IS NULL AND ${mine} ORDER BY id LIMIT 10`,
+      const rows = await env.USAGE_DB.prepare(p?.all
+        ? `SELECT id, ts, kind, substr(text, 1, 300) AS text, reply, reply_ts, reply_seen IS NOT NULL AS seen FROM feedback
+           WHERE reply IS NOT NULL AND ${mine} ORDER BY reply_ts DESC, id DESC LIMIT 30`
+        : `SELECT id, ts, kind, substr(text, 1, 300) AS text, reply, reply_ts FROM feedback
+           WHERE reply IS NOT NULL AND reply_seen IS NULL AND ${mine} ORDER BY id LIMIT 10`,
       ).bind(cid, uid).all();
       return fbJson({ replies: rows.results || [] }, origin);
     }
@@ -550,6 +629,7 @@ async function handleFeedback(request, env, origin, waitUntil) {
         ? `UPDATE feedback SET reply = ?, reply_ts = datetime('now'), reply_seen = NULL WHERE id = ?`
         : `UPDATE feedback SET reply = NULL, reply_ts = NULL, reply_seen = NULL WHERE id = ?`,
       ).bind(...(reply ? [reply, id] : [id])).run();
+      if (reply) waitUntil(notifyReply(env, id, reply));      // 보낸 사람 기기로 알림(켜 둔 경우)
       if (b?.status === undefined) return fbJson({ ok: true }, origin);
     }
     if (!FB_STATUS.includes(b?.status)) return fail(400, '알 수 없는 상태');
