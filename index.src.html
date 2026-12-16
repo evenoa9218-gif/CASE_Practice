@@ -94,6 +94,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;
   padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
 .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.frow{display:grid;grid-template-columns:44px 1fr;align-items:start;gap:7px}
+.frow>.muted{padding-top:4px}
+@media (pointer:coarse){.frow>.muted{padding-top:9px}}
 .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;
   background:var(--sf2);color:var(--tx2);border:1px solid var(--bd2)}
 .tag.on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
@@ -1041,15 +1044,20 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
     <div>
       <ModeSwitch mode={mode} setMode={setMode} />
       <div className="card">
-        <div className="row" style={{marginBottom:9}}>
-          <span className="muted" style={{minWidth:44}}>구분</span>
-          {[["all","전체"],["실제기출","변호사시험"],["모의고사","모의고사"],["창작문제","창작문제"]].map(([k,l])=>
+        {/* 칩이 넘쳐 다음 줄로 갈 때도 「구분」 글씨 밑이 아니라 칩 열에 맞춰 줄을 선다. */}
+        <div className="frow" style={{marginBottom:9}}>
+          <span className="muted">구분</span>
+          <div className="row">
+          {[["all","전체"],...Object.entries(TYPE_LABEL).filter(([k])=>exams.some(e=>e.examType===k))].map(([k,l])=>
             <span key={k} className={"tag click"+(fType===k?" on":"")} onClick={()=>setFType(k)}>{l}</span>)}
+          </div>
         </div>
-        <div className="row">
-          <span className="muted" style={{minWidth:44}}>진행</span>
+        <div className="frow">
+          <span className="muted">진행</span>
+          <div className="row">
           {[["all","전체"],["todo","안 푼 것"],["done","푼 것"]].map(([k,l])=>
             <span key={k} className={"tag click"+(fDone===k?" on":"")} onClick={()=>setFDone(k)}>{l}</span>)}
+          </div>
         </div>
       </div>
       <div className="muted" style={{margin:'13px 2px 8px'}}>{list.length}건</div>
@@ -1133,8 +1141,16 @@ function ModeSwitch({mode,setMode}){
   );
 }
 
-// 시험 구분 배지. 기출(변시/모의)과 창작문제(사례집 신작)를 한눈에 가른다.
-const TYPE_LABEL={"실제기출":"변호사시험","모의고사":"모의고사","창작문제":"창작문제"};
+// 시험 구분 배지. 기출(변시/모의)과 사례집 수록 사례를 한눈에 가른다.
+// 데이터 키 「창작문제」는 책(정연석 로사정·박승수 민법 기본사례)에 실린 사례로,
+// 사시 기출 변형·저자 신작이 섞여 있어 화면에는 「사례집」으로 쓰고 출처를 따로 밝힌다.
+const TYPE_LABEL={"실제기출":"변호사시험","모의고사":"모의고사","창작문제":"사례집"};
+// 사례집 사례의 출처 한 줄: 책 이름(저자) + 책이 붙인 꼬리(사시 기출·신작문제 등).
+function srcLine(e){
+  if(e.examType!=="창작문제"||!e.source) return "";
+  const BOOK={"정연석 로사정":"정연석, 「로스쿨 사례의 정석」(로사정)","박승수 민법 기본사례":"박승수, 「민법 기본사례」"};
+  return "출처: "+(BOOK[e.source]||e.source)+(e.tag?" — "+e.tag:"");
+}
 function TypeTag({t}){
   return <span className={"tag"+(t==="실제기출"?" gold":t==="창작문제"?" ok":"")}>
     {TYPE_LABEL[t]||t}</span>;
@@ -1156,6 +1172,7 @@ function ExamCard({e,prog,issueMap,highlight,onPick}){
             title="과목별로 분리되지 않은 통합 파일만 남아 지문을 확보하지 못했습니다">지문 없음</span>}
         </div>
       </div>
+      {srcLine(e) && <div className="muted" style={{fontSize:12.5,marginBottom:4}}>{srcLine(e)}</div>}
       {e.factSummary &&
         <div className="muted" style={{fontSize:13,lineHeight:1.7,margin:'5px 0 9px'}}>{e.factSummary}</div>}
       <div className="row">
@@ -1466,6 +1483,7 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
               <TypeTag t={exam.examType}/>
               <b style={{fontSize:16}}>{exam.label}</b>
             </div>
+            {srcLine(exam) && <div className="muted" style={{fontSize:12.5,margin:'-2px 0 7px'}}>{srcLine(exam)}</div>}
             {(drill && !drill.res) || (timedAns && !drill && !grade && !reveal)
               ? <div className="muted">쟁점은 채점한 뒤에 보입니다.</div>
               : <div className="row">{exam.issueIds.map(i=>
