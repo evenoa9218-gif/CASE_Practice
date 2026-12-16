@@ -102,7 +102,7 @@
       "uid": "a011",
       "caseNo": "11",
       "source": "출처 미표기",
-      "label": "기피신청에 대해 소송신행을 정지하지 않고 한 기각결정의 적법성",
+      "label": "기피신청에 대해 소송진행을 정지하지 않고 한 기각결정의 적법성",
       "examId": null,
       "groupKey": null,
       "kind": "unlabeled"
@@ -593,7 +593,7 @@
       "uid": "a065",
       "caseNo": "65",
       "source": "출처 미표기",
-      "label": "현행범인제포의 요건으로서의 범죄의 명백성",
+      "label": "현행범인체포의 요건으로서의 범죄의 명백성",
       "examId": null,
       "groupKey": null,
       "kind": "unlabeled"
@@ -620,7 +620,7 @@
       "uid": "a068",
       "caseNo": "68",
       "source": "출처 미표기",
-      "label": "구속영장 신정에 대한 검사의 조치와 구속영장 기각에 대한 사법경살관의",
+      "label": "구속영장 신정에 대한 검사의 조치와 구속영장 기각에 대한 사법경찰관의",
       "examId": null,
       "groupKey": null,
       "kind": "unlabeled"
