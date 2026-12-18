@@ -275,6 +275,14 @@ details.prob>summary:hover{color:var(--gold)}
 .lenm-set button{width:26px;height:26px;border-radius:8px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);font:inherit;font-size:14px;line-height:1;cursor:pointer;padding:0}
 .lenm-bar{height:5px;border-radius:3px;background:var(--bd2);margin-top:6px;overflow:hidden}
 .lenm-bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+/* 손가락 기기: 문항 번호 단추(.dot, 약 32px)·분량 −/+ 단추(26px)가 손끝으로 집기 작았다(2026-12-18 점검) */
+@media (pointer:coarse){
+  .dot{min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+  .lenm-set button{width:36px;height:36px}
+}
+/* 폰·좁은 화면: 오른쪽 아래에 늘 떠 있는 의견·「법」 단추(바닥에서 14~102px)가 맨 끝 줄(답안 아래 단추 등)을 덮어
+   더 내려 비킬 수 없었다 — 끝 여백을 둔다(2026-12-18). 넓은 화면은 칸마다 따로 굴러서 여기 해당 없음 */
+@media(max-width:860px){ .wrap,.wrap.wide{padding-bottom:112px} }
 </style>
 </head>
 <body>
@@ -1329,7 +1337,9 @@ function ExamList({
           justifyContent: 'center',
           padding: 16
         },
-        onClick: () => setViewUid(null)
+        onClick: e => {
+          if (e.target === e.currentTarget) setViewUid(null);
+        }
       }, /*#__PURE__*/React.createElement("div", {
         className: "card",
         style: {
@@ -1338,8 +1348,7 @@ function ExamList({
           maxHeight: '88vh',
           overflowY: 'auto',
           margin: 0
-        },
-        onClick: e => e.stopPropagation()
+        }
       }, /*#__PURE__*/React.createElement("div", {
         className: "row",
         style: {
@@ -1713,6 +1722,7 @@ function ExamCard({
 
 // ══════════════════════════════════════════════
 // 긴 글(기록·사례 지문)에서 맨 위로 — 두 화면 넘게 내려가면 오른쪽 아래(의견 단추 위)에 뜬다(2026-12-10 점검: 기록 하나가 폰에서 2만 8천px)
+// 「법」 단추(/lawgo.js, 바닥에서 62~102px)와 겹쳐 그 밑에 가려졌다 — 그 위(124px)로 올린다(2026-12-18). 글자 크기(zoom 0.9~1.3)를 곱해도 겹치지 않는 값
 function ToTop() {
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -1735,7 +1745,7 @@ function ToTop() {
     style: {
       position: 'fixed',
       right: 12,
-      bottom: 66,
+      bottom: 124,
       zIndex: 50,
       width: 40,
       height: 40,
@@ -1939,11 +1949,13 @@ function Solve({
   // 마지막 타이핑이 통째로 날아간다 — 긴 답안에서 제일 아픈 사고라 이탈 신호에
   // 즉시 한 번 더 저장한다. (모바일에서는 visibilitychange 가 유일하게 믿을 만하다)
   const pending = React.useRef(null);
+  // 저장 타이머는 ref 에 둔다 — 전에는 setAnswer._t(함수 속성)에 두어 렌더마다 새 함수라 앞 타이머를 못 지워, 글자마다 저장했다
+  const saveT = React.useRef(0);
   const flushDraft = React.useCallback(() => {
     const p = pending.current;
     if (!p) return;
     pending.current = null;
-    clearTimeout(setAnswer._t);
+    clearTimeout(saveT.current);
     Store.setDraft(p.k, p.v);
   }, []);
   React.useEffect(() => {
@@ -1963,14 +1975,17 @@ function Solve({
       [key]: val
     }));
     setSaved(false);
+    const k = `${exam.id}::${key}`;
+    // 다른 문항으로 옮겨 곧바로 쓰면 앞 문항의 마지막 글이 저장 전에 밀려난다 — 먼저 저장한다
+    if (pending.current && pending.current.k !== k) Store.setDraft(pending.current.k, pending.current.v);
     pending.current = {
-      k: `${exam.id}::${key}`,
+      k,
       v: val
     };
-    clearTimeout(setAnswer._t);
-    setAnswer._t = setTimeout(() => {
+    clearTimeout(saveT.current);
+    saveT.current = setTimeout(() => {
       pending.current = null;
-      Store.setDraft(`${exam.id}::${key}`, val);
+      Store.setDraft(k, val);
     }, 600);
   };
   if (err) return /*#__PURE__*/React.createElement("div", {
@@ -2024,7 +2039,12 @@ function Solve({
   const runGrade = async () => {
     const text = (answers[g.key] || "").trim();
     if (!text || !GRADER_URL) return;
+    // 채점한 문항의 배점·이름을 결과에 붙인다 — 다른 문항으로 넘기면 「45 / (그 문항 배점)점」으로 보였다
+    const gmax = maxPts,
+      glabel = g.label;
     setGrade({
+      max: gmax,
+      label: glabel,
       running: true,
       text: "",
       score: null,
@@ -2048,6 +2068,8 @@ function Solve({
           error: `서버 오류 ${res.status}`
         }));
         setGrade({
+          max: gmax,
+          label: glabel,
           running: false,
           text: "",
           score: null,
@@ -2096,6 +2118,8 @@ function Solve({
       const score = m ? Math.min(Number(m[1]), maxPts) : null;
       const body = acc.replace(/\[\[SCORE:[^\]]*\]\]/g, "").trim();
       setGrade({
+        max: gmax,
+        label: glabel,
         running: false,
         text: body,
         score,
@@ -2118,7 +2142,7 @@ function Solve({
         // 시간을 재고 쓴 답안이면 허브 점수판에 남긴다
         if (timedAns) pushScore({
           k: 'case',
-          set: INCOMING_SET || null,
+          set: exam.id === INCOMING_EXAM && INCOMING_SET || null,
           area: subject,
           label: `${exam.label} ${g.label}`,
           score,
@@ -2161,6 +2185,8 @@ function Solve({
       }
     } catch (e) {
       setGrade({
+        max: gmax,
+        label: glabel,
         running: false,
         text: "",
         score: null,
@@ -2520,9 +2546,9 @@ function Solve({
     }
   }, /*#__PURE__*/React.createElement("div", {
     className: "row"
-  }, /*#__PURE__*/React.createElement("strong", null, "AI 채점"), grade.score !== null && grade.score !== undefined && /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("strong", null, "AI 채점", groups.length > 1 && grade.label ? ` · ${grade.label}` : ""), grade.score !== null && grade.score !== undefined && /*#__PURE__*/React.createElement("span", {
     className: "tag gold"
-  }, grade.score, " / ", maxPts, "점"), grade.running && /*#__PURE__*/React.createElement("span", {
+  }, grade.score, " / ", grade.max || maxPts, "점"), grade.running && /*#__PURE__*/React.createElement("span", {
     className: "muted"
   }, "답안을 읽는 중…")), /*#__PURE__*/React.createElement("div", {
     className: "row"
