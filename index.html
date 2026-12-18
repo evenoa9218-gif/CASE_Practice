@@ -1394,6 +1394,8 @@ function Solve({ exam, subject, issueMap, round, focusIssue, focusGroupKey, onBa
     // 쟁점만 뽑기(drill: {text,res}) · 제한시간 답안(timedAns). 주소로 들어온 모드는 처음 연 문제에만 건다.
     const [drill, setDrill] = useState(() => INCOMING_DRILL && !incomingModeUsed ? { text: "", res: null } : null);
     const [timedAns, setTimedAns] = useState(() => INCOMING_TIMED && !INCOMING_DRILL && !incomingModeUsed);
+    // 시간 재는 범위 — null 이면 회차 전체, 문 키(예: 제1문의1)면 그 문 하나만 그 문 배점대로(2026-12-18 SOL 요청)
+    const [timedKey, setTimedKey] = useState(() => INCOMING_TIMED && !INCOMING_DRILL && !incomingModeUsed && INCOMING_GROUP ? INCOMING_GROUP : null);
     useEffect(() => { incomingModeUsed = true; }, []);
     // 좌우 폭 비율(%) — 가운데 분할선을 끌어서 조절, localStorage에 유지
     const [split, setSplit] = useState(() => {
@@ -1507,9 +1509,22 @@ function Solve({ exam, subject, issueMap, round, focusIssue, focusGroupKey, onBa
     // 답안 제한시간은 회차 전체 배점으로 한 번만 잡는다(실전은 한 과목 사례형 전체에 시간이 걸린다).
     // 전에는 지금 보는 문항의 배점으로 계산해, 문항을 넘길 때마다 남은 시간이 튀었다(2026-12-18).
     const totPts = groups.reduce((t, x) => t + (x.points > 0 ? x.points : 0), 0) || (exam.totalPoints > 0 ? exam.totalPoints : 0) || 100 * Math.max(1, groups.length);
-    // 제한시간(초). 쟁점만 뽑기는 그 문항 답안 시간의 5분의 1(적어도 3분), 답안은 회차 전체 배점대로(100점에 60분).
+    // 한 문만 잴 때는 그 문의 배점(없으면 100점)으로. 시작한 뒤 다른 문으로 넘겨도 그 문 기준 시간이 그대로 간다.
+    // 「제1문」처럼 문 묶음(제1문의1·의2·…)을 통째로 잴 수도 있다 — 키는 「문:제1문」
+    const munOf = x => { const m = String(x && x.label || "").match(/^제\s*(\d+)\s*문/); return m ? `제${m[1]}문` : null; };
+    const munGs = mn => groups.filter(x => munOf(x) === mn);
+    const ptsOf = x => x && x.points > 0 ? x.points : 100;
+    const timedGs = !timedKey ? null
+        : timedKey.startsWith("문:") ? munGs(timedKey.slice(2))
+            : groups.filter(x => x.key === timedKey);
+    const timedG = timedGs && timedGs.length ? { key: timedKey, label: timedKey.startsWith("문:") ? timedKey.slice(2) : timedGs[0].label } : null;
+    const inTimed = x => !timedG || timedGs.some(y => y.key === x.key);
+    const timedPts = timedG ? timedGs.reduce((t, x) => t + ptsOf(x), 0) : totPts;
+    const curMun = munOf(g), curMunGs = curMun ? munGs(curMun) : [];
+    const minOf = p => Math.round(p * SEC_PER_POINT / 60);
+    // 제한시간(초). 쟁점만 뽑기는 그 문항 답안 시간의 5분의 1(적어도 3분), 답안은 회차 전체 또는 고른 문 하나의 배점대로(100점에 60분).
     const limit = drill && !drill.res ? Math.max(180, Math.round(maxPts * SEC_PER_POINT * 0.2))
-        : timedAns && !drill ? totPts * SEC_PER_POINT : null;
+        : timedAns && !drill ? timedPts * SEC_PER_POINT : null;
     const left = limit != null ? limit - elapsed : null;
     const over = left != null && left <= 0;
     const restart = () => { startRef.current = Date.now(); setElapsed(0); };
@@ -1724,16 +1739,35 @@ function Solve({ exam, subject, issueMap, round, focusIssue, focusGroupKey, onBa
             React.createElement("button", { className: "btn", onClick: onBack }, "\u2190 \uBAA9\uB85D"),
             React.createElement("div", { className: "row" },
                 limit != null
-                    ? React.createElement("span", { className: "tag" + (left <= 60 ? " warn" : "") }, over ? "제한시간 종료" : "남은 시간 " + mmss(left))
+                    ? React.createElement("span", { className: "tag" + (left <= 60 ? " warn" : "") },
+                        timedG && timedAns && !drill ? timedG.label + " " : "",
+                        over ? "제한시간 종료" : "남은 시간 " + mmss(left))
                     : React.createElement("span", { className: "muted" },
                         "\uACBD\uACFC ",
                         mmss(elapsed)),
                 !drill && !grade && !reveal && (timedAns
-                    ? React.createElement("button", { className: "btn", style: { padding: '4px 10px', fontSize: 12.5 }, onClick: () => setTimedAns(false) }, "\uC2DC\uAC04 \uC81C\uD55C \uB044\uAE30")
-                    : React.createElement("button", { className: "btn", style: { padding: '4px 10px', fontSize: 12.5 }, onClick: () => { setTimedAns(true); restart(); } },
-                        "\u23F1 \uC2DC\uAC04 \uC7AC\uACE0 \uC4F0\uAE30 (",
-                        Math.round(totPts * SEC_PER_POINT / 60),
-                        "\uBD84)")),
+                    ? React.createElement("button", { className: "btn", style: { padding: '4px 10px', fontSize: 12.5 }, onClick: () => { setTimedAns(false); setTimedKey(null); } }, "\uC2DC\uAC04 \uC81C\uD55C \uB044\uAE30")
+                    : React.createElement(React.Fragment, null,
+                        React.createElement("button", { className: "btn", style: { padding: '4px 10px', fontSize: 12.5 }, onClick: () => { setTimedKey(null); setTimedAns(true); restart(); } },
+                            "\u23F1 ",
+                            groups.length > 1 ? "회차 전체" : "시간 재고 쓰기",
+                            " (",
+                            minOf(totPts),
+                            "\uBD84)"),
+                        groups.length > 1 && g &&
+                            React.createElement("button", { className: "btn", style: { padding: '4px 10px', fontSize: 12.5 }, onClick: () => { setTimedKey(g.key); setTimedAns(true); restart(); } },
+                                "\u23F1 ",
+                                g.label,
+                                "\uB9CC (",
+                                minOf(ptsOf(g)),
+                                "\uBD84)"),
+                        curMunGs.length > 1 && curMunGs.length < groups.length &&
+                            React.createElement("button", { className: "btn", style: { padding: '4px 10px', fontSize: 12.5 }, onClick: () => { setTimedKey("문:" + curMun); setTimedAns(true); restart(); } },
+                                "\u23F1 ",
+                                curMun,
+                                " \uC804\uCCB4 (",
+                                minOf(curMunGs.reduce((t, x) => t + ptsOf(x), 0)),
+                                "\uBD84)"))),
                 React.createElement("span", { className: "muted" },
                     "\u00B7 \uC791\uC131 ",
                     filled,
@@ -1862,9 +1896,9 @@ function Solve({ exam, subject, issueMap, round, focusIssue, focusGroupKey, onBa
                             "\uC5B4\uB290 \uBB38\uD56D\uC758 \uC7C1\uC810\uC778\uC9C0 \uAC00\uB9AC\uC9C0 \uBABB\uD574 \uCC44\uC810\uC5D0\uC11C \uBE80 \uC7C1\uC810: ",
                             drill.res.rest.map(i => issueMap[i].label).join(" · ")),
                         React.createElement("div", { className: "row" },
-                            React.createElement("button", { className: "btn pri", onClick: () => { setDrill(null); setTimedAns(true); restart(); } },
+                            React.createElement("button", { className: "btn pri", onClick: () => { setDrill(null); setTimedKey(groups.length > 1 && g ? g.key : null); setTimedAns(true); restart(); } },
                                 "\uC2DC\uAC04 \uC7AC\uACE0 \uB2F5\uC548 \uC4F0\uAE30 (",
-                                Math.round(totPts * SEC_PER_POINT / 60),
+                                minOf(groups.length > 1 ? ptsOf(g) : totPts),
                                 "\uBD84) \u2192"),
                             React.createElement("button", { className: "btn", onClick: () => { setDrill(null); restart(); } }, "\uC2DC\uAC04 \uC5C6\uC774 \uB2F5\uC548 \uC4F0\uAE30"))),
                 React.createElement("div", { className: "card", style: drill ? { display: 'none' } : null },
@@ -1872,8 +1906,8 @@ function Solve({ exam, subject, issueMap, round, focusIssue, focusGroupKey, onBa
                         g.label,
                         " \uB2F5\uC548 \uC791\uC131 ",
                         saved && React.createElement("span", { className: "tag ok" }, "\uAE30\uB85D\uB428")),
-                    timedAns && over && React.createElement("div", { className: "banner" }, "\uC81C\uD55C\uC2DC\uAC04\uC774 \uB05D\uB0AC\uC2B5\uB2C8\uB2E4. \uC9C0\uAE08\uAE4C\uC9C0 \uC4F4 \uB2F5\uC548\uC73C\uB85C \uCC44\uC810\uD558\uC2ED\uC2DC\uC624."),
-                    React.createElement("textarea", { className: "answer-sheet", readOnly: timedAns && over, value: answers[g.key] || "", onChange: e => setAnswer(g.key, e.target.value), placeholder: `${g.label}에 대한 답안을 작성하세요. 자동 임시저장됩니다.` }),
+                    timedAns && over && inTimed(g) && React.createElement("div", { className: "banner" }, "\uC81C\uD55C\uC2DC\uAC04\uC774 \uB05D\uB0AC\uC2B5\uB2C8\uB2E4. \uC9C0\uAE08\uAE4C\uC9C0 \uC4F4 \uB2F5\uC548\uC73C\uB85C \uCC44\uC810\uD558\uC2ED\uC2DC\uC624."),
+                    React.createElement("textarea", { className: "answer-sheet", readOnly: timedAns && over && inTimed(g), value: answers[g.key] || "", onChange: e => setAnswer(g.key, e.target.value), placeholder: `${g.label}에 대한 답안을 작성하세요. 자동 임시저장됩니다.` }),
                     React.createElement("div", { className: "row", style: { marginTop: 9, justifyContent: 'space-between' } },
                         React.createElement(LenMeter, { text: answers[g.key], pts: maxPts, sec: elapsed })),
                     React.createElement("div", { className: "row", style: { marginTop: 9, justifyContent: 'flex-end' } },

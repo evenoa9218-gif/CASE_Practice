@@ -1367,6 +1367,8 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   // 쟁점만 뽑기(drill: {text,res}) · 제한시간 답안(timedAns). 주소로 들어온 모드는 처음 연 문제에만 건다.
   const [drill,setDrill] = useState(()=> INCOMING_DRILL && !incomingModeUsed ? {text:"",res:null} : null);
   const [timedAns,setTimedAns] = useState(()=> INCOMING_TIMED && !INCOMING_DRILL && !incomingModeUsed);
+  // 시간 재는 범위 — null 이면 회차 전체, 문 키(예: 제1문의1)면 그 문 하나만 그 문 배점대로(2026-12-18 SOL 요청)
+  const [timedKey,setTimedKey] = useState(()=> INCOMING_TIMED && !INCOMING_DRILL && !incomingModeUsed && INCOMING_GROUP ? INCOMING_GROUP : null);
   useEffect(()=>{ incomingModeUsed = true; },[]);
 
   // 좌우 폭 비율(%) — 가운데 분할선을 끌어서 조절, localStorage에 유지
@@ -1466,9 +1468,22 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   // 전에는 지금 보는 문항의 배점으로 계산해, 문항을 넘길 때마다 남은 시간이 튀었다(2026-12-18).
   const totPts = groups.reduce((t,x)=>t+(x.points>0?x.points:0),0) || (exam.totalPoints>0?exam.totalPoints:0) || 100*Math.max(1,groups.length);
 
-  // 제한시간(초). 쟁점만 뽑기는 그 문항 답안 시간의 5분의 1(적어도 3분), 답안은 회차 전체 배점대로(100점에 60분).
+  // 한 문만 잴 때는 그 문의 배점(없으면 100점)으로. 시작한 뒤 다른 문으로 넘겨도 그 문 기준 시간이 그대로 간다.
+  // 「제1문」처럼 문 묶음(제1문의1·의2·…)을 통째로 잴 수도 있다 — 키는 「문:제1문」
+  const munOf = x => { const m = String(x&&x.label||"").match(/^제\s*(\d+)\s*문/); return m ? `제${m[1]}문` : null; };
+  const munGs = mn => groups.filter(x=>munOf(x)===mn);
+  const ptsOf = x => x && x.points>0 ? x.points : 100;
+  const timedGs = !timedKey ? null
+    : timedKey.startsWith("문:") ? munGs(timedKey.slice(2))
+    : groups.filter(x=>x.key===timedKey);
+  const timedG = timedGs && timedGs.length ? {key:timedKey, label: timedKey.startsWith("문:") ? timedKey.slice(2) : timedGs[0].label} : null;
+  const inTimed = x => !timedG || timedGs.some(y=>y.key===x.key);
+  const timedPts = timedG ? timedGs.reduce((t,x)=>t+ptsOf(x),0) : totPts;
+  const curMun = munOf(g), curMunGs = curMun ? munGs(curMun) : [];
+  const minOf = p => Math.round(p*SEC_PER_POINT/60);
+  // 제한시간(초). 쟁점만 뽑기는 그 문항 답안 시간의 5분의 1(적어도 3분), 답안은 회차 전체 또는 고른 문 하나의 배점대로(100점에 60분).
   const limit = drill && !drill.res ? Math.max(180, Math.round(maxPts*SEC_PER_POINT*0.2))
-              : timedAns && !drill ? totPts*SEC_PER_POINT : null;
+              : timedAns && !drill ? timedPts*SEC_PER_POINT : null;
   const left = limit!=null ? limit - elapsed : null;
   const over = left!=null && left<=0;
   const restart = ()=>{ startRef.current=Date.now(); setElapsed(0); };
@@ -1643,12 +1658,18 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
         <button className="btn" onClick={onBack}>← 목록</button>
         <div className="row">
           {limit!=null
-            ? <span className={"tag"+(left<=60?" warn":"")}>{over ? "제한시간 종료" : "남은 시간 "+mmss(left)}</span>
+            ? <span className={"tag"+(left<=60?" warn":"")}>{timedG && timedAns && !drill ? timedG.label+" " : ""}{over ? "제한시간 종료" : "남은 시간 "+mmss(left)}</span>
             : <span className="muted">경과 {mmss(elapsed)}</span>}
           {/* 실전처럼 — 배점대로 제한시간을 걸고 쓴다(100점에 60분). 쟁점은 채점 뒤에 보인다. 끄면 경과 시간만 잰다 */}
           {!drill && !grade && !reveal && (timedAns
-            ? <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>setTimedAns(false)}>시간 제한 끄기</button>
-            : <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedAns(true); restart(); }}>⏱ 시간 재고 쓰기 ({Math.round(totPts*SEC_PER_POINT/60)}분)</button>)}
+            ? <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedAns(false); setTimedKey(null); }}>시간 제한 끄기</button>
+            : <>
+                <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedKey(null); setTimedAns(true); restart(); }}>⏱ {groups.length>1?"회차 전체":"시간 재고 쓰기"} ({minOf(totPts)}분)</button>
+                {groups.length>1 && g &&
+                  <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedKey(g.key); setTimedAns(true); restart(); }}>⏱ {g.label}만 ({minOf(ptsOf(g))}분)</button>}
+                {curMunGs.length>1 && curMunGs.length<groups.length &&
+                  <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedKey("문:"+curMun); setTimedAns(true); restart(); }}>⏱ {curMun} 전체 ({minOf(curMunGs.reduce((t,x)=>t+ptsOf(x),0))}분)</button>}
+              </>)}
           <span className="muted">· 작성 {filled}/{groups.length}문 · {totalChars}자</span>
         </div>
       </div>
@@ -1796,8 +1817,9 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
             {drill.res.rest.length>0 && <div className="muted" style={{marginBottom:10,lineHeight:1.7}}>
               어느 문항의 쟁점인지 가리지 못해 채점에서 뺀 쟁점: {drill.res.rest.map(i=>issueMap[i].label).join(" · ")}</div>}
             <div className="row">
-              <button className="btn pri" onClick={()=>{ setDrill(null); setTimedAns(true); restart(); }}>
-                시간 재고 답안 쓰기 ({Math.round(totPts*SEC_PER_POINT/60)}분) →</button>
+              {/* 쟁점만 뽑기는 한 문항으로 하므로 이어서 쓰는 답안도 그 문 하나만 잰다 */}
+              <button className="btn pri" onClick={()=>{ setDrill(null); setTimedKey(groups.length>1 && g ? g.key : null); setTimedAns(true); restart(); }}>
+                시간 재고 답안 쓰기 ({minOf(groups.length>1 ? ptsOf(g) : totPts)}분) →</button>
               <button className="btn" onClick={()=>{ setDrill(null); restart(); }}>시간 없이 답안 쓰기</button>
             </div>
           </div>}
@@ -1805,8 +1827,8 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
             <div className="title">
               {g.label} 답안 작성 {saved && <span className="tag ok">기록됨</span>}
             </div>
-            {timedAns && over && <div className="banner">제한시간이 끝났습니다. 지금까지 쓴 답안으로 채점하십시오.</div>}
-            <textarea className="answer-sheet" readOnly={timedAns && over} value={answers[g.key]||""} onChange={e=>setAnswer(g.key,e.target.value)}
+            {timedAns && over && inTimed(g) && <div className="banner">제한시간이 끝났습니다. 지금까지 쓴 답안으로 채점하십시오.</div>}
+            <textarea className="answer-sheet" readOnly={timedAns && over && inTimed(g)} value={answers[g.key]||""} onChange={e=>setAnswer(g.key,e.target.value)}
               placeholder={`${g.label}에 대한 답안을 작성하세요. 자동 임시저장됩니다.`} />
             <div className="row" style={{marginTop:9,justifyContent:'space-between'}}>
               <LenMeter text={answers[g.key]} pts={maxPts} sec={elapsed}/>
