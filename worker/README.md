@@ -128,3 +128,13 @@ npx wrangler tail       # 실시간 로그
 - 옛 Firebase 기록 옮기기: `scripts/fb_migrate.js` (fetch → sql → d1 execute --file → check → wipe).
 - 0003~0005 는 `wrangler d1 execute --remote --file` 로 넣었다. `d1 migrations apply` 는 쓰지 않는다
   (0003·0004 가 「안 넣은 것」으로 떠서 다시 돌리려 든다).
+
+## 홈 화면 위젯 (2026-12-18)
+
+폰 홈 화면 위젯은 로그인을 못 하므로, 본인이 공개를 켠 사람만 요약을 누구나 읽게 한다(`src/widget.js`).
+
+- `GET /widget/<아이디>.json` — 공부 시간(오늘·7일·앱별)과 앱별 진도 한 줄, 시험일. 공개를 끄면(기본) 404. 2분간 간직, IP별 분당 60회(`WIDGET_LIMIT`).
+  실명·답안·첨삭·점수·문항별 정오는 싣지 않는다.
+- `POST /widget/ping` — 앱(`/studylog.js`)이 1분마다 보내는 공부 시간. text/plain 본문에 표를 싣는다(창을 닫을 때도 가게).
+- `GET|POST /widget/me` — 허브 「홈 화면 위젯」 칸의 공개 켜기·끄기, 목표·시험일 맞추기.
+- 표 넣기(한 번): `npx wrangler d1 execute grade-usage --remote --file migrations/0007_widget.sql` 후 `npx wrangler deploy`.
