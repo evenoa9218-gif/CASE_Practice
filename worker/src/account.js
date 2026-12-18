@@ -135,23 +135,23 @@ export async function handleAuth(request, env, origin, origins, ctx, notify) {
       const today = await db.prepare(`SELECT count(*) AS n FROM accounts WHERE created >= date('now')`).first();
       if (Number(today?.n || 0) >= SIGNUP_DAILY) return fail(429, '오늘은 가입을 더 받지 못합니다. 내일 다시 시도해 주세요');
       if (await db.prepare(`SELECT 1 AS x FROM accounts WHERE id = ?`).bind(id).first()) return fail(409, '이미 있는 아이디입니다');
-      // 가입 전부터 그 아이디로 쌓인 기록이 있으면 표시(legacy)만 해 두고 바로 이어받게 한다.
-      // 남이 옛 아이디를 차지한 것이면 관리자가 알림·관리실 「이용자」에서 보고 나중에 중지한다(2026-12-07 승인제에서 바꿈).
+      // 새 가입은 모두 「승인 대기」로 들어온다 — 관리자가 관리실 「이용자」에서 승인해야 로그인된다(2026-12-19 승인제로 되돌림).
+      // 가입 전부터 그 아이디로 쌓인 기록이 있으면 표시(legacy)해 두어 관리자가 본인인지 보고 승인한다.
       const legacy = !!(await db.prepare(`SELECT 1 AS x FROM udata WHERE uid = ? LIMIT 1`).bind(id).first());
       const { salt, hash } = await hashPw(b.pw);
-      const status = 'active';
+      const status = 'pending';
       await db.prepare(`INSERT INTO accounts (id, name, salt, hash, status, legacy) VALUES (?, ?, ?, ?, ?, ?)`)
         .bind(id, name, salt, hash, status, legacy ? 1 : 0).run();
       if (notify) {
         ctx.waitUntil(notify({
           id: null, app: 'HUB', kind: '가입',
           text: legacy
-            ? `새 가입(옛 아이디 이어받음): ${id} (${name}) — 예전 기록을 이어받았습니다. 본인이 아니면 관리실 「이용자」에서 중지해 주세요.`
-            : `새 가입: ${id} (${name})`,
+            ? `가입 승인 요청(옛 아이디 이어받음): ${id} (${name}) — 본인이 맞으면 관리실 「이용자」에서 승인해 주세요.`
+            : `가입 승인 요청: ${id} (${name}) — 관리실 「이용자」에서 승인해 주세요.`,
         }).catch(() => {}));
       }
-      const token = await newSession(db, id, request);
-      return out({ uid: id, name, admin: false, token }, 200, origin, origins);
+      // 표(token)를 주지 않는다 — 승인 전에는 아무것도 읽고 쓰지 못한다
+      return out({ uid: id, pending: true, legacy }, 200, origin, origins);
     }
 
     if (path === '/auth/login') {
