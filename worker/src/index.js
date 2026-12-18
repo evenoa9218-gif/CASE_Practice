@@ -11,7 +11,7 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
-import { handleAuth, handleDb, acctCors, adminView, adminUserPatch, isAdminSession } from './account.js';
+import { handleAuth, handleDb, acctCors, adminView, adminUserPatch, isAdminSession, sessionByToken } from './account.js';
 import { handleLaw } from './law.js';
 import { handleWidget } from './widget.js';
 
@@ -1161,6 +1161,16 @@ export default {
     if (request.method !== 'POST') return bad(405, 'POST만 받는다', origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return bad(403, '허용되지 않은 출처', origin);
     if (!env.ANTHROPIC_API_KEY) return bad(500, 'ANTHROPIC_API_KEY가 설정되지 않았다', origin);
+
+    // 채점은 로그인한 이용 중 계정만 받는다(2026-12-19). 전에는 출처만 보아서, 이용 중지된 사람이나
+    // 로그인하지 않은 사람도 이 주소를 직접 부르면 채점(= 돈)을 쓸 수 있었다.
+    // 표는 허브 /auth.js(?v=5)가 채점 요청에 붙인다.
+    {
+      const tok = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+      const s = env.USAGE_DB ? await sessionByToken(env.USAGE_DB, tok).catch(() => null) : null;
+      if (!s) return bad(401, '로그인이 풀렸습니다. 다시 로그인해 주세요', origin);
+      if (s.status !== 'active') return bad(403, '이용이 중지된 계정입니다', origin);
+    }
 
     // 분당 요청 수 제한. 바인딩을 안 붙였으면 이 단계는 건너뛴다.
     if (env.GRADE_LIMIT) {

@@ -66,7 +66,10 @@ export async function handleWidget(request, env, origin, origins, ctx) {
       const { success } = await env.WIDGET_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
       if (!success) return json({ error: '잠시 후 다시 시도해 주세요' }, 429, PUBLIC_CORS);
     }
-    const w = await db.prepare(`SELECT pub, goal, dday, notes, t FROM widget WHERE uid = ?`).bind(uid).first();
+    // 이용이 중지된(또는 지워진) 계정의 요약은 공개로 켜 두었어도 내보내지 않는다(2026-12-19)
+    const w = await db.prepare(
+      `SELECT w.pub, w.goal, w.dday, w.notes, w.t FROM widget w JOIN accounts a ON a.id = w.uid WHERE w.uid = ? AND a.status = 'active'`,
+    ).bind(uid).first();
     if (!w || !w.pub) return json({ error: '없음' }, 404, { ...PUBLIC_CORS, 'Cache-Control': 'no-store' });
     const body = await summary(db, uid, w);
     const res = json(body, 200, { ...PUBLIC_CORS, 'Cache-Control': 'public, max-age=' + CACHE_SEC });
