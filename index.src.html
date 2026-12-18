@@ -285,6 +285,22 @@ details.prob>summary:hover{color:var(--gold)}
 /* 폰·좁은 화면: 오른쪽 아래에 늘 떠 있는 의견·「법」 단추(바닥에서 14~102px)가 맨 끝 줄(답안 아래 단추 등)을 덮어
    더 내려 비킬 수 없었다 — 끝 여백을 둔다(2026-12-18). 넓은 화면은 칸마다 따로 굴러서 여기 해당 없음 */
 @media(max-width:860px){ .wrap,.wrap.wide{padding-bottom:112px} }
+/* 폰 풀이 화면의 「문제 / 답안」 판 바꾸기 줄 — 맨 위에 붙는다. 머리 줄은 이때 붙박지 않는다(두 줄이라 화면을 많이 먹는다)(2026-12-18) */
+.mswitch{position:sticky;top:0;z-index:25;display:flex;gap:6px;padding:6px;margin:0 0 10px;
+  background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--shadow)}
+.mswitch button{flex:1 1 0;min-height:40px;border-radius:8px;border:1px solid var(--bd2);background:var(--sf2);
+  color:var(--tx2);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.mswitch button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+@media(max-width:860px){
+  body.solving .hd{position:static}
+  body.solving .pager{top:60px}
+}
+/* 회차별 목록의 묶음 머리(변호사시험 · 2026년 모의고사 · 책) — 눌러서 펼치고 접는다 */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+  padding:10px 4px;margin:6px 0 8px;border-bottom:2px solid var(--bd2);font-size:14.5px}
+.sec-hd:hover b{color:var(--gold)}
+@media (pointer:coarse){ .sec-hd{min-height:44px} }
 </style>
 </head>
 <body>
@@ -354,6 +370,51 @@ const SUBJECTS = [
 ];
 const HAS_CASEBOOK = id => !SUBJECTS.find(s=>s.id===id)?.noCasebook;
 const ROUNDS = [1,2,3,4];
+
+/* ── 폰(한 칸 화면, ≤860px) 여부 — 풀이 화면을 「문제 / 답안」 두 판으로 나눌 때 쓴다(2026-12-18) ── */
+const NARROW_Q = '(max-width:860px)';
+function useNarrow(){
+  const [n,setN] = useState(()=>window.matchMedia(NARROW_Q).matches);
+  useEffect(()=>{ const m=window.matchMedia(NARROW_Q), f=()=>setN(m.matches);
+    m.addEventListener ? m.addEventListener('change',f) : m.addListener(f);
+    return ()=>{ m.removeEventListener ? m.removeEventListener('change',f) : m.removeListener(f); }; },[]);
+  return n;
+}
+
+/* ── 쟁점 태그 보이기 — 풀기 전에 쟁점(사실상 답)이 보이지 않게 기본은 숨긴다(2026-12-18) ── */
+const SHOW_ISSUES_KEY = 'cp_show_issues';
+function useShowIssues(){
+  const [v,setV] = useState(()=>localStorage.getItem(SHOW_ISSUES_KEY)==='1');
+  const set = x=>{ localStorage.setItem(SHOW_ISSUES_KEY, x?'1':'0'); setV(x); };
+  return [v,set];
+}
+
+/* ── 지금 문항 몫의 채점 근거(채점기준표 부분·사례집 답) — 워커 slicedBasis 와 같은 기준(sig 가 맞을 때만) ── */
+function basisFor(detail, g){
+  const bs = g?.basisSlice, cb = detail?.casebookAnswers||[];
+  if(!bs) return null;
+  const cbSig = ()=> cb.map(x=>(x.answerText||'').length).join(',');
+  if(bs.src==='rubric' && detail.rubricText && bs.sig===detail.rubricText.length && bs.ranges?.length)
+    return {rubric: bs.ranges.map(([a,b])=>detail.rubricText.slice(a,b)).join('\n\n…\n\n')};
+  if(bs.src==='casebookText' && cb[bs.ai] && bs.sig===cbSig() && bs.ranges?.length)
+    return {ai:bs.ai, cbText: bs.ranges.map(([x,y])=>(cb[bs.ai].answerText||'').slice(x,y)).join('\n\n…\n\n')};
+  if(bs.src==='casebook' && Array.isArray(bs.idx) && bs.idx.length && bs.sig===cbSig() && bs.idx.every(i=>cb[i]))
+    return {idx: bs.idx};
+  return null;
+}
+
+/* ── 사례집 목차 줄 → 풀 수 있는 회차·문항. 책이 「제N문」을 적어 둔 줄(CBT실전답안 등)은 그 문항으로 연다 ── */
+function tocTarget(c, examById){
+  if(!c.examId || !examById[c.examId]) return null;
+  if(c.groupKey) return {examId:c.examId, groupKey:c.groupKey};
+  const m = String(c.label||'').match(/^제\s*\d+\s*회\s*제\s*(\d+)\s*문$/);
+  if(m){
+    const re = new RegExp('^(?:제\\s*)?'+m[1]+'\\s*문(?!\\d)');
+    const g = (examById[c.examId].groups||[]).find(x=>re.test(x.label||x.key));
+    if(g) return {examId:c.examId, groupKey:g.key};
+  }
+  return {examId:c.examId, groupKey:null};
+}
 
 // AI 채점 Worker 주소. 배포한 뒤 여기에 넣으면 채점 버튼이 켜진다.
 // 비워 두면 채점 기능만 숨고 나머지는 그대로 돌아간다. (worker/README.md 참고)
@@ -915,8 +976,12 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
                    fType,setFType,fIssue,setFIssue,fDone,setFDone,incoming,onPick}){
   const [showAll,setShowAll] = useState(false);
   const [q,setQ] = useState("");
+  const [qe,setQe] = useState("");            // 회차별 검색
+  const [openSecs,setOpenSecs] = useState(null);   // 회차별 묶음 중 펼친 것(null 이면 기본: 변시·최근 모의)
+  const [showIssues,setShowIssues] = useShowIssues();
   const [fArea,setFArea] = useState(null);   // 쟁점 분야(헌법/행정법 …) 좁히기
-  useEffect(()=>{ setFArea(null); setShowAll(false); },[subject]);
+  useEffect(()=>{ setFArea(null); setShowAll(false); setQe(""); setOpenSecs(null); },[subject]);
+  const examById = React.useMemo(()=>Object.fromEntries(exams.map(e=>[e.id,e])),[exams]);
   const [issueSub,setIssueSub] = useState(fIssue ? "tag" : "toc");
   useEffect(()=>{ if(!casebookToc && issueSub==="toc") setIssueSub("tag"); },[casebookToc]);
   // 사례집 본문은 2MB가 넘어서 목록에서 하나를 고를 때만 받는다.
@@ -967,11 +1032,14 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
 
         {issueSub==="toc" &&
           (casebookToc
-            ? <CasebookBrowser casebookToc={casebookToc} onPick={onPick} onView={openCase} />
+            ? <CasebookBrowser casebookToc={casebookToc} examById={examById} onPick={onPick} onView={openCase} />
             : <div className="empty">사례집 목차 데이터가 없습니다.</div>)}
 
         {viewUid && caseTexts?.[viewUid] && (()=>{
           const c = caseTexts[viewUid];
+          // 이 사례를 풀 수 있는 회차(목차 줄에 적힌 연결) — 있으면 「풀기」 단추를 단다
+          const row = casebookToc && Object.values(casebookToc).flatMap(b=>b.parts.flatMap(p=>p.cases)).find(x=>x.uid===viewUid);
+          const viewTarget = row ? tocTarget(row, examById) : null;
           return (
             <div style={{position:'fixed',inset:0,background:'rgba(8,16,30,.55)',zIndex:60,
               display:'flex',alignItems:'center',justifyContent:'center',padding:16}}
@@ -986,7 +1054,13 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
                       {c.source.label} · {c.author} {c.book}
                     </div>
                   </div>
-                  <button className="btn" onClick={()=>setViewUid(null)}>닫기</button>
+                  <div className="row" style={{flexWrap:'nowrap'}}>
+                    {viewTarget &&
+                      <button className="btn pri" onClick={()=>{ const t=viewTarget; setViewUid(null);
+                        setTimeout(()=>onPick(t.examId,t.groupKey),150); }}>
+                        {c.source.kind==="exam" ? "원 기출 풀기" : "이 사례 풀기"}</button>}
+                    <button className="btn" onClick={()=>setViewUid(null)}>닫기</button>
+                  </div>
                 </div>
                 {c.source.kind==="unlabeled" &&
                   <div className="banner">출처가 적혀 있지 않은 사례입니다 — 저자 창작이거나
@@ -1037,7 +1111,7 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
               </div>
               {selExams.map(e=>
                 <ExamCard key={e.id} e={e} prog={prog} issueMap={issueMap}
-                  highlight={fIssue} onPick={onPick} />)}
+                  highlight={fIssue} showIssues={showIssues} onPick={onPick} />)}
             </div>}
         </div>}
       </div>
@@ -1049,11 +1123,34 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
   if(fType!=="all")  list=list.filter(e=>e.examType===fType);
   if(fDone==="todo") list=list.filter(e=>!prog[e.id]);
   if(fDone==="done") list=list.filter(e=>prog[e.id]);
+  const kw = nrm(qe);
+  if(kw) list=list.filter(e=>nrm([e.label,e.factSummary,srcLine(e),e.tag,
+    ...e.issueIds.map(i=>issueMap[i]?.label||'')].join(' ')).includes(kw));
+
+  // 한 줄로 길게 늘어놓지 않고 묶는다 — 변시는 한 묶음, 모의는 해마다, 사례집은 책마다(민사 506장이 한 줄이었다)
+  const secs = [];
+  for(const e of list){
+    const k = e.examType==="실제기출" ? "변시"
+      : e.examType==="모의고사" ? `모의:${e.year||"?"}`
+      : `책:${e.source||"사례집"}`;
+    let s = secs.find(x=>x.k===k);
+    if(!s){ s = {k, title: k==="변시" ? "변호사시험"
+        : k.startsWith("모의:") ? `${e.year||"연도 미상"}년 모의고사`
+        : (e.source||"사례집"), list:[]}; secs.push(s); }
+    s.list.push(e);
+  }
+  const firstMock = secs.find(s=>s.k.startsWith("모의:"))?.k;
+  const isOpen = s => kw || list.length<=30 || (openSecs ? openSecs.has(s.k) : (s.k==="변시" || s.k===firstMock));
+  const toggleSec = k => setOpenSecs(o=>{
+    const n = new Set(o || secs.filter(isOpen).map(s=>s.k));
+    n.has(k) ? n.delete(k) : n.add(k); return n; });
 
   return (
     <div>
       <ModeSwitch mode={mode} setMode={setMode} />
       <div className="card">
+        <input type="search" placeholder="회차·사례 검색 (예: 2019, 로사정 012, 유치권)" value={qe}
+          onChange={e=>setQe(e.target.value)} style={{width:'100%',marginBottom:11}} />
         {/* 칩이 넘쳐 다음 줄로 갈 때도 「구분」 글씨 밑이 아니라 칩 열에 맞춰 줄을 선다. */}
         <div className="frow" style={{marginBottom:9}}>
           <span className="muted">구분</span>
@@ -1069,15 +1166,37 @@ function ExamList({subject,exams,issues,issueMap,prog,byIssue,casebookToc,mode,s
             <span key={k} className={"tag click"+(fDone===k?" on":"")} onClick={()=>setFDone(k)}>{l}</span>)}
           </div>
         </div>
+        <div className="frow" style={{marginTop:9}}>
+          <span className="muted">쟁점</span>
+          <div className="row">
+            <span className={"tag click"+(showIssues?" on":"")} onClick={()=>setShowIssues(!showIssues)}>
+              {showIssues ? "쟁점 보이는 중" : "쟁점 숨김"}</span>
+            <span className="muted">풀기 전에 답이 보이지 않게 기본은 숨깁니다</span>
+          </div>
+        </div>
       </div>
       <div className="muted" style={{margin:'13px 2px 8px'}}>{list.length}건</div>
       {list.length===0 && <div className="empty">조건에 맞는 문제가 없습니다.</div>}
-      {list.map(e=><ExamCard key={e.id} e={e} prog={prog} issueMap={issueMap} onPick={onPick}/>)}
+      {secs.map(s=>{
+        const open = isOpen(s);
+        const doneN = s.list.filter(e=>prog[e.id]).length;
+        return (
+          <div key={s.k}>
+            {secs.length>1 &&
+              <div className="sec-hd click" onClick={()=>toggleSec(s.k)}>
+                <b>{s.title}</b>
+                <span className="muted">{s.list.length}건 · 푼 것 {doneN} {open?'▲':'▼'}</span>
+              </div>}
+            {(open || secs.length===1) && s.list.map(e=>
+              <ExamCard key={e.id} e={e} prog={prog} issueMap={issueMap} showIssues={showIssues} onPick={onPick}/>)}
+          </div>
+        );
+      })}
     </div>
   );
 }
 
-function CasebookBrowser({casebookToc,onPick,onView}){
+function CasebookBrowser({casebookToc,examById,onPick,onView}){
   const books = Object.keys(casebookToc);
   const [book,setBook] = useState(books[0]);
   const [openParts,setOpenParts] = useState(()=>new Set([0]));
@@ -1111,16 +1230,17 @@ function CasebookBrowser({casebookToc,onPick,onView}){
             </div>
             {isOpen && <div style={{borderTop:'1px solid var(--bd2)'}}>
               {p.cases.map(c=>{
-                // 회차로 건너뛸 수 있는 사례와, 사례 본문만 볼 수 있는 사례를 나눈다.
-                // 창작 사례는 붙일 회차가 없지만 쟁점 훈련에는 그대로 쓸모가 있다.
-                const jump = !!(c.examId && c.groupKey);
+                // 줄을 누르면 사례 본문(있으면)을 보고, 풀 수 있는 회차가 있으면 오른쪽 「풀기」로 바로 푼다.
+                // 전에는 문항(groupKey)까지 적힌 줄만 풀 수 있어, 회차만 적힌 줄(사례집 대부분)은 보기만 됐다(2026-12-18).
+                const tgt = tocTarget(c, examById||{});
+                const jump = !!tgt;
                 const view = !!c.uid;
                 return (
                   <div key={c.uid||c.caseNo} className={"row"+((jump||view)?" click":"")}
                     style={{justifyContent:'space-between',padding:'9px 14px',
                       borderBottom:'1px solid var(--bd2)',flexWrap:'nowrap',
                       opacity:(jump||view)?1:.45,cursor:(jump||view)?'pointer':'default'}}
-                    onClick={()=>jump ? onPick(c.examId,c.groupKey) : view && onView(c.uid)}
+                    onClick={()=>view ? onView(c.uid) : jump && onPick(tgt.examId,tgt.groupKey)}
                     title={(jump||view)?"":"연결된 문제를 찾지 못했습니다 (데이터 범위 밖이거나 인식 오류)"}>
                     <div style={{minWidth:0,flex:1}}>
                       <div style={{fontSize:13.5}}>
@@ -1130,6 +1250,9 @@ function CasebookBrowser({casebookToc,onPick,onView}){
                     </div>
                     {c.kind==="unlabeled" && <span className="tag">출처 미표기</span>}
                     {!jump && !view && <span className="tag">미연결</span>}
+                    {jump && view &&
+                      <button className="btn" style={{flex:'none'}}
+                        onClick={e=>{ e.stopPropagation(); onPick(tgt.examId,tgt.groupKey); }}>풀기</button>}
                   </div>
                 );
               })}
@@ -1166,7 +1289,10 @@ function TypeTag({t}){
     {TYPE_LABEL[t]||t}</span>;
 }
 
-function ExamCard({e,prog,issueMap,highlight,onPick}){
+function ExamCard({e,prog,issueMap,highlight,showIssues,onPick}){
+  // 쟁점은 기본으로 숨긴다 — 쟁점별로 들어왔으면 고른 쟁점 하나만 보인다
+  const ids = showIssues ? e.issueIds : highlight ? e.issueIds.filter(i=>i===highlight) : [];
+  const hidden = e.issueIds.length - Math.min(ids.length,8);
   return (
     <div className="card" style={{cursor:'pointer'}} onClick={()=>onPick(e.id)}>
       <div className="row" style={{justifyContent:'space-between',marginBottom:5}}>
@@ -1185,11 +1311,11 @@ function ExamCard({e,prog,issueMap,highlight,onPick}){
       {srcLine(e) && <div className="muted" style={{fontSize:12.5,marginBottom:4}}>{srcLine(e)}</div>}
       {e.factSummary &&
         <div className="muted" style={{fontSize:13,lineHeight:1.7,margin:'5px 0 9px'}}>{e.factSummary}</div>}
-      <div className="row">
-        {e.issueIds.slice(0,8).map(i=>
+      {e.issueIds.length>0 && <div className="row">
+        {ids.slice(0,8).map(i=>
           <span key={i} className={"tag"+(highlight===i?" gold":"")}>{issueMap[i]?.label||i}</span>)}
-        {e.issueIds.length>8 && <span className="muted">+{e.issueIds.length-8}</span>}
-      </div>
+        {hidden>0 && <span className="muted">{ids.length ? `+${hidden}` : `쟁점 ${hidden}개`}</span>}
+      </div>}
       <div className="row" style={{marginTop:9}}>
         {e.hasRubric   && <span className="tag ok">채점기준표</span>}
         {e.hasCasebook && <span className="tag ok">모범답안</span>}
@@ -1231,6 +1357,12 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   const [elapsed,setElapsed] = useState(0);
   const [saved,setSaved] = useState(false);
   const [showProblem,setShowProblem] = useState(true);
+  const [tagsOpen,setTagsOpen] = useState(()=>localStorage.getItem(SHOW_ISSUES_KEY)==='1');
+  const narrow = useNarrow();
+  const [mpane,setMpane] = useState("q");          // 폰: 문제(q) / 답안(a) 판
+  const paneY = useRef({q:null,a:null});
+  const [wholeBasis,setWholeBasis] = useState(false);   // 채점기준표·사례집 답: 이 문항 부분만(false) / 전체(true)
+  const [past,setPast] = useState([]);             // 이 회차의 지난 AI 첨삭(최신순)
   const startRef = useRef(Date.now());
   // 쟁점만 뽑기(drill: {text,res}) · 제한시간 답안(timedAns). 주소로 들어온 모드는 처음 연 문제에만 건다.
   const [drill,setDrill] = useState(()=> INCOMING_DRILL && !incomingModeUsed ? {text:"",res:null} : null);
@@ -1275,7 +1407,9 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   useEffect(()=>{
     let alive=true;
     setDetail(null); setErr(null); setPage(0); setReveal(false); setCbIdx(0); setSaved(false);
+    setMpane("q"); paneY.current={q:null,a:null}; setPast([]);
     startRef.current=Date.now(); setElapsed(0);
+    Store.getRecords({examId:exam.id, mode:'case'}).then(rs=>{ if(alive) setPast(rs.filter(r=>r.feedback)); }).catch(()=>{});
     (async()=>{
       try{
         const r = await fetch(`data/${subject}/exams/${encodeURIComponent(exam.id)}.json`);
@@ -1301,6 +1435,26 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
     return ()=>clearInterval(t);
   },[exam.id]);
 
+  // 모범답안 칸은 지금 문항의 사례집 답부터 연다 — 전에는 문항과 상관없이 첫 답(다른 문항일 때가 많다)이 열렸다(2026-12-18)
+  useEffect(()=>{
+    if(!detail) return;
+    const gs = detail.groups?.length ? detail.groups : [];
+    const b = basisFor(detail, gs[page]);
+    if(b?.idx) setCbIdx(b.idx[0]);
+    else if(b?.ai!=null) setCbIdx(b.ai);
+  },[detail,page]);
+
+  // 폰 풀이 화면: 머리 줄을 붙박지 않는다 — 「문제 / 답안」 판 바꾸기 줄이 맨 위에 붙는다
+  useEffect(()=>{ document.body.classList.add('solving'); return ()=>document.body.classList.remove('solving'); },[]);
+  const switchPane = to=>{
+    if(to===mpane) return;
+    paneY.current[mpane] = window.scrollY;
+    setMpane(to);
+    const top = gridRef.current ? gridRef.current.getBoundingClientRect().top + window.scrollY - 56 : 0;
+    const y = paneY.current[to];
+    requestAnimationFrame(()=>window.scrollTo(0, y!=null ? y : Math.max(0, Math.min(window.scrollY, top))));
+  };
+
   const groups = detail?.groups?.length ? detail.groups
     : (detail ? [{key:"전체",label:"전체",questions:detail.questions||[],points:0}] : []);
   const g = groups[page];
@@ -1308,10 +1462,13 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   // 삼는다 — 채점 Worker에도 같은 기준을 알려준다. 0으로 두면 화면에 `45 / 0점`이
   // 뜨고 진도 집계의 득점률도 무너진다.
   const maxPts = g?.points > 0 ? g.points : 100;
+  // 답안 제한시간은 회차 전체 배점으로 한 번만 잡는다(실전은 한 과목 사례형 전체에 시간이 걸린다).
+  // 전에는 지금 보는 문항의 배점으로 계산해, 문항을 넘길 때마다 남은 시간이 튀었다(2026-12-18).
+  const totPts = groups.reduce((t,x)=>t+(x.points>0?x.points:0),0) || (exam.totalPoints>0?exam.totalPoints:0) || 100*Math.max(1,groups.length);
 
-  // 제한시간(초). 쟁점만 뽑기는 답안 시간의 5분의 1(적어도 3분), 답안은 배점대로(100점에 60분).
+  // 제한시간(초). 쟁점만 뽑기는 그 문항 답안 시간의 5분의 1(적어도 3분), 답안은 회차 전체 배점대로(100점에 60분).
   const limit = drill && !drill.res ? Math.max(180, Math.round(maxPts*SEC_PER_POINT*0.2))
-              : timedAns && !drill ? maxPts*SEC_PER_POINT : null;
+              : timedAns && !drill ? totPts*SEC_PER_POINT : null;
   const left = limit!=null ? limit - elapsed : null;
   const over = left!=null && left<=0;
   const restart = ()=>{ startRef.current=Date.now(); setElapsed(0); };
@@ -1442,11 +1599,13 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
       const body = acc.replace(/\[\[SCORE:[^\]]*\]\]/g, "").trim();
       setGrade({max:gmax, label:glabel, running:false, text:body, score, error:err});
       if(score !== null){
-        await Store.record({
+        const rec = await Store.record({
           subject, mode:"case", examId:exam.id, label:`${exam.label} ${g.label}`,
           round, issueIds:exam.issueIds, score, maxScore:maxPts,
           text, feedback:body, seconds:elapsed,
         });
+        setPast(p=>[rec, ...p]);
+        onSubmitted && onSubmitted();   // 답안 이력에 바로 보이게
         // 시간을 재고 쓴 답안이면 허브 점수판에 남긴다
         if(timedAns) pushScore({k:'case', set:(exam.id===INCOMING_EXAM && INCOMING_SET)||null, area:subject, label:`${exam.label} ${g.label}`, score, max:maxPts, sec:elapsed});
       }
@@ -1475,6 +1634,8 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
   };
 
   const cb = detail.casebookAnswers||[];
+  const pastHere = past.filter(r=> groups.length===1 || String(r.label||"")===`${exam.label} ${g.label}`);
+  const bsl = basisFor(detail, g);   // 지금 문항 몫의 채점 근거(없으면 null)
 
   return (
     <div>
@@ -1487,26 +1648,41 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
           {/* 실전처럼 — 배점대로 제한시간을 걸고 쓴다(100점에 60분). 쟁점은 채점 뒤에 보인다. 끄면 경과 시간만 잰다 */}
           {!drill && !grade && !reveal && (timedAns
             ? <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>setTimedAns(false)}>시간 제한 끄기</button>
-            : <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedAns(true); restart(); }}>⏱ 시간 재고 쓰기 ({Math.round(maxPts*SEC_PER_POINT/60)}분)</button>)}
+            : <button className="btn" style={{padding:'4px 10px',fontSize:12.5}} onClick={()=>{ setTimedAns(true); restart(); }}>⏱ 시간 재고 쓰기 ({Math.round(totPts*SEC_PER_POINT/60)}분)</button>)}
           <span className="muted">· 작성 {filled}/{groups.length}문 · {totalChars}자</span>
         </div>
       </div>
 
+      {/* 폰: 지문을 다 내려가야 답안 칸이 나오던 것을 「문제 / 답안」 두 판으로 나눈다. 판마다 읽던 자리를 기억한다(2026-12-18) */}
+      {narrow &&
+        <div className="mswitch" role="tablist">
+          <button type="button" role="tab" aria-selected={mpane==="q"} className={mpane==="q"?"on":""}
+            onClick={()=>switchPane("q")}>문제{groups.length>1?` · ${g.label}`:""}</button>
+          <button type="button" role="tab" aria-selected={mpane==="a"} className={mpane==="a"?"on":""}
+            onClick={()=>switchPane("a")}>답안{(answers[g.key]||"").trim()?` · ${(answers[g.key]||"").trim().length}자`:""}</button>
+        </div>}
+
       <div className={"solve-grid"+(dragging?" dragging":"")} ref={gridRef}
         style={{gridTemplateColumns:`${split}fr 12px ${100-split}fr`}}>
         {/* ── 왼쪽: 문제 ── */}
-        <div className="solve-col">
+        <div className="solve-col" style={narrow && mpane!=="q" ? {display:'none'} : null}>
           <div className="card">
             <div className="row" style={{marginBottom:7}}>
               <TypeTag t={exam.examType}/>
               <b style={{fontSize:16}}>{exam.label}</b>
             </div>
             {srcLine(exam) && <div className="muted" style={{fontSize:12.5,margin:'-2px 0 7px'}}>{srcLine(exam)}</div>}
+            {/* 쟁점은 채점하거나 모범답안을 열기 전에는 숨긴다(직접 펼칠 수 있다). 쟁점별로 들어왔으면 그 쟁점만 보인다 */}
             {(drill && !drill.res) || (timedAns && !drill && !grade && !reveal)
               ? <div className="muted">쟁점은 채점한 뒤에 보입니다.</div>
-              : <div className="row">{exam.issueIds.map(i=>
+              : (grade || reveal || tagsOpen)
+              ? <div className="row">{exam.issueIds.map(i=>
               <span key={i} className={"tag"+(focusIssue===i?" gold":"")} title={i}>
-                {issueMap[i]?.label||i}</span>)}</div>}
+                {issueMap[i]?.label||i}</span>)}</div>
+              : exam.issueIds.length>0 && <div className="row">
+                  {focusIssue && issueMap[focusIssue] && <span className="tag gold">{issueMap[focusIssue].label}</span>}
+                  <span className="tag click" onClick={()=>setTagsOpen(true)}>쟁점 {exam.issueIds.length}개 보기</span>
+                </div>}
           </div>
 
           {ESTIMATED(exam) &&
@@ -1567,7 +1743,20 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
           title="드래그해서 좌우 폭 조절 (더블클릭: 5:5)" />
 
         {/* ── 오른쪽: 답안 작성 ── */}
-        <div className="solve-col">
+        <div className="solve-col" style={narrow && mpane!=="a" ? {display:'none'} : null}>
+          {/* 폰 답안 판: 무엇을 쓰는지 바로 보이게 이 문항의 설문을 위에 다시 둔다 */}
+          {narrow && !drill &&
+            <div className="card">
+              <div className="row" style={{justifyContent:'space-between',marginBottom:7}}>
+                <div className="title" style={{margin:0}}>{g.label} 설문</div>
+                <button type="button" className="btn" onClick={()=>switchPane("q")}>지문 보기</button>
+              </div>
+              {g.questions.map((q,i)=>
+                <div key={i} className="kv sq">
+                  <b>{q.no}</b><span style={{flex:1}}>{q.ask}</span>
+                  {q.points!=null && <span className="muted">{q.points}점</span>}
+                </div>)}
+            </div>}
           {drill && !drill.res &&
           <div className="card">
             <div className="title">{g.label} 쟁점만 뽑기</div>
@@ -1608,7 +1797,7 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
               어느 문항의 쟁점인지 가리지 못해 채점에서 뺀 쟁점: {drill.res.rest.map(i=>issueMap[i].label).join(" · ")}</div>}
             <div className="row">
               <button className="btn pri" onClick={()=>{ setDrill(null); setTimedAns(true); restart(); }}>
-                시간 재고 답안 쓰기 ({Math.round(maxPts*SEC_PER_POINT/60)}분) →</button>
+                시간 재고 답안 쓰기 ({Math.round(totPts*SEC_PER_POINT/60)}분) →</button>
               <button className="btn" onClick={()=>{ setDrill(null); restart(); }}>시간 없이 답안 쓰기</button>
             </div>
           </div>}
@@ -1648,13 +1837,24 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
           {GRADER_URL && basisNote &&
             <div className="muted" style={{marginTop:-4}}>{basisNote}</div>}
 
+          {/* 지난 AI 첨삭 — 전에는 회차를 나가면 다시 볼 곳이 없었다(답안 이력에서도 안 보였다) */}
+          {!grade && pastHere.length>0 && !drill &&
+            <div className="row" style={{marginTop:-2}}>
+              <span className="muted">지난 AI 첨삭</span>
+              {pastHere.slice(0,4).map(r=>
+                <span key={r.at} className="tag click" onClick={()=>setGrade({past:true, at:r.at, max:r.maxScore||maxPts,
+                  label:g.label, running:false, text:r.feedback, score:r.score, error:null})}>
+                  {fmtDate(r.at)}{r.score!=null?` · ${r.score}/${r.maxScore||maxPts}점`:""}</span>)}
+            </div>}
+
           {grade && wideGrade &&
             <div className="grade-back" onClick={()=>setWideGrade(false)} />}
           {grade &&
             <div className={"card grade-card"+(wideGrade?" wide":"")}>
               <div className="row" style={{justifyContent:'space-between',marginBottom:9}}>
                 <div className="row">
-                  <strong>AI 채점{groups.length>1 && grade.label ? ` · ${grade.label}` : ""}</strong>
+                  <strong>{grade.past?"지난 AI 첨삭":"AI 채점"}{groups.length>1 && grade.label ? ` · ${grade.label}` : ""}</strong>
+                  {grade.past && <span className="muted">{fmtDate(grade.at)}</span>}
                   {grade.score!==null && grade.score!==undefined &&
                     <span className="tag gold">{grade.score} / {grade.max||maxPts}점</span>}
                   {grade.running && <span className="muted">답안을 읽는 중…</span>}
@@ -1670,7 +1870,7 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
                 ? <div className="gv" dangerouslySetInnerHTML={{__html: renderGrade(grade.text)}} />
                 : grade.running && <div className="muted">
                     채점기준표와 대조하고 있습니다. 30초쯤 걸립니다.</div>}
-              {!grade.running && grade.text &&
+              {!grade.running && grade.text && !grade.past &&
                 <div className="muted" style={{marginTop:9}}>
                   이 피드백은 같은 ID의 기록에 저장됩니다. AI 채점은 참고용이며 실제 채점과 다를 수 있습니다.
                   {grade.sent>0 && ` 놓친 쟁점의 암기장 줄 ${grade.sent}개를 「모름」으로 보냈습니다.`}
@@ -1687,19 +1887,32 @@ function Solve({exam,subject,issueMap,round,focusIssue,focusGroupKey,onBack,onSu
                   <div className={"tab"+(pane==="casebook"?" on":"")} onClick={()=>setPane("casebook")}>
                     사례집 모범답안 ({cb.length})</div>}
               </div>
+              {/* 채점기준표·답이 문항별로 잘려 있으면 지금 문항 부분부터 보인다(전체 보기로 바꿀 수 있다) */}
+              {((pane==="rubric" && bsl?.rubric) || (pane==="casebook" && bsl?.cbText!=null && cbIdx===bsl.ai)) && groups.length>1 &&
+                <div className="row" style={{marginBottom:10}}>
+                  <span className={"tag click"+(!wholeBasis?" on":"")} onClick={()=>setWholeBasis(false)}>{g.label} 부분만</span>
+                  <span className={"tag click"+(wholeBasis?" on":"")} onClick={()=>setWholeBasis(true)}>전체</span>
+                </div>}
               {pane==="rubric" && (detail.rubricText
-                ? <RichDoc docId={exam.id+":rubric"} text={reflowPlain(detail.rubricText)} kind="rubric"/>
+                ? (bsl?.rubric && !wholeBasis && groups.length>1
+                    ? <RichDoc key={"rs:"+g.key} docId={exam.id+":rubric:"+g.key} text={reflowPlain(bsl.rubric)} kind="rubric"/>
+                    : <RichDoc docId={exam.id+":rubric"} text={reflowPlain(detail.rubricText)} kind="rubric"/>)
                 : <div className="empty">이 시험은 공식 채점기준표가 공개되지 않았습니다.<br/>
                     사례집 모범답안 탭을 참고하세요.</div>)}
               {pane==="casebook" && cb.length>0 &&
                 <div>
                   <div className="row" style={{marginBottom:11}}>
-                    {cb.map((b,i)=><span key={i} className={"tag click"+(cbIdx===i?" on":"")}
-                      onClick={()=>setCbIdx(i)}>{b.author} {b.caseNo}</span>)}
+                    {cb.map((b,i)=>{ const mine = bsl?.idx?.includes(i) || bsl?.ai===i;
+                      return <span key={i} className={"tag click"+(cbIdx===i?" on":mine?" gold":"")}
+                        title={mine?`${g.label}의 답`:undefined}
+                        onClick={()=>setCbIdx(i)}>{b.author} {b.caseNo}{mine && groups.length>1?" ★":""}</span>; })}
                   </div>
-                  <div className="muted" style={{marginBottom:9}}>{cb[cbIdx].header}</div>
-                  <RichDoc docId={exam.id+":cb:"+cb[cbIdx].author+":"+cb[cbIdx].caseNo+":"+cb[cbIdx].header}
-                    text={reflowAnswer(cb[cbIdx].answerText)} kind="answer"/>
+                  <div className="muted" style={{marginBottom:9}}>{cb[cbIdx]?.header}</div>
+                  {cb[cbIdx] && (bsl?.cbText!=null && cbIdx===bsl.ai && !wholeBasis && groups.length>1
+                    ? <RichDoc key={"cs:"+g.key} docId={exam.id+":cb:"+cb[cbIdx].author+":"+cb[cbIdx].caseNo+":"+g.key}
+                        text={reflowAnswer(bsl.cbText)} kind="answer"/>
+                    : <RichDoc docId={exam.id+":cb:"+cb[cbIdx].author+":"+cb[cbIdx].caseNo+":"+cb[cbIdx].header}
+                        text={reflowAnswer(cb[cbIdx].answerText)} kind="answer"/>)}
                 </div>}
               {(detail.caseCitations?.length>0||detail.statutes?.length>0) &&
                 <div style={{marginTop:15,paddingTop:13,borderTop:'1px solid var(--bd2)'}}>
@@ -1724,11 +1937,15 @@ function History({records,issueMap,onOpen,onDelete}){
   if(!records.length) return <div className="empty">아직 제출한 답안이 없습니다.</div>;
   return (
     <div>
-      <div className="muted" style={{margin:'0 2px 10px'}}>{records.length}건</div>
+      <div className="muted" style={{margin:'0 2px 10px'}}>
+        제출 {records.filter(r=>!r.feedback).length}건 · AI 첨삭 {records.filter(r=>r.feedback).length}건</div>
       {records.map(a=>(
         <div key={a.at} className="card">
           <div className="row" style={{justifyContent:'space-between',marginBottom:6}}>
-            <div className="row"><b>{a.label}</b><span className="tag">{a.round}회독</span></div>
+            <div className="row"><b>{a.label}</b><span className="tag">{a.round}회독</span>
+              {a.feedback
+                ? <span className="tag gold">AI 첨삭{a.score!=null?` ${a.score}/${a.maxScore||100}점`:""}</span>
+                : <span className="tag">제출</span>}</div>
             <div className="muted">{fmtDate(a.at)}</div>
           </div>
           <div className="row" style={{marginBottom:8}}>
@@ -1739,6 +1956,10 @@ function History({records,issueMap,onOpen,onDelete}){
             <div className="row" style={{marginBottom:9}}>
               {a.issueIds.slice(0,6).map(i=><span key={i} className="tag">{issueMap[i]?.label||i}</span>)}
             </div>}
+          {/* AI 첨삭을 받은 답안은 첨삭 전문을 다시 읽을 수 있다 — 전에는 점수도 첨삭도 이력에 안 보였다(2026-12-18) */}
+          {a.feedback &&
+            <details style={{marginBottom:8}}><summary className="muted" style={{cursor:'pointer'}}>첨삭 보기</summary>
+              <div className="gv" style={{marginTop:10}} dangerouslySetInnerHTML={{__html: renderGrade(a.feedback)}} /></details>}
           <details><summary className="muted" style={{cursor:'pointer'}}>답안 전문 보기</summary>
             <div className="pre" style={{marginTop:10,padding:12,background:'var(--sf2)',borderRadius:8}}>
               {a.text}</div></details>
@@ -1766,7 +1987,13 @@ function Stats({exams,issues,prog,records,byIssue,onPickIssue}){
   }).filter(s=>s.all>0).sort((a,b)=>(a.done/a.all)-(b.done/b.all)||b.all-a.all);
 
   const weak=stat.filter(s=>s.done===0&&s.all>=3);
-  const sec=records.reduce((s,a)=>s+a.seconds,0), chars=records.reduce((s,a)=>s+a.chars,0);
+  // AI 첨삭은 같은 답안을 한 번 더 기록한다 — 작성량·시간은 제출 기록으로 세고,
+  // 제출 없이 첨삭만 받은 회차(같은 회독)는 첨삭 기록으로 센다. 전에는 둘 다 세어 두 번 잡혔다(2026-12-18)
+  const subKey = new Set(records.filter(a=>!a.feedback).map(a=>a.examId+"|"+a.round));
+  const counted = records.filter(a=>!a.feedback || !subKey.has(a.examId+"|"+a.round));
+  const sec=counted.reduce((s,a)=>s+(a.seconds||0),0), chars=counted.reduce((s,a)=>s+(a.chars||0),0);
+  const graded = records.filter(a=>a.feedback && a.score!=null && a.maxScore);
+  const avgPct = graded.length ? Math.round(graded.reduce((s,a)=>s+a.score/a.maxScore,0)/graded.length*100) : null;
 
   return (
     <div>
@@ -1782,11 +2009,12 @@ function Stats({exams,issues,prog,records,byIssue,onPickIssue}){
         </div>
         <div className="card">
           <div className="title">누적</div>
-          <div className="kv"><b>제출 답안</b><span>{records.length}건</span></div>
+          <div className="kv"><b>제출 답안</b><span>{records.filter(a=>!a.feedback).length}건</span></div>
+          <div className="kv"><b>AI 첨삭</b><span>{graded.length}건{avgPct!=null?` · 평균 ${avgPct}%`:""}</span></div>
           <div className="kv"><b>총 작성량</b><span>{chars.toLocaleString()}자</span></div>
           <div className="kv"><b>총 소요시간</b><span>{Math.floor(sec/3600)}시간 {Math.floor(sec%3600/60)}분</span></div>
           <div className="kv" style={{borderBottom:'none'}}><b>평균 작성량</b>
-            <span>{records.length?Math.round(chars/records.length).toLocaleString():0}자</span></div>
+            <span>{counted.length?Math.round(chars/counted.length).toLocaleString():0}자</span></div>
         </div>
       </div>
 
