@@ -13,6 +13,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { handleAuth, handleDb, acctCors, adminView, adminUserPatch, isAdminSession } from './account.js';
 import { handleLaw } from './law.js';
+import { handleWidget } from './widget.js';
 
 // 앱이 배포된 곳. 여기서 온 요청만 받는다.
 const ALLOWED_ORIGINS = [
@@ -1133,6 +1134,9 @@ export default {
     // 의견함은 채점과 길이 다르다 — 받는 방식(GET·PATCH)도, 필요한 것(API 키 없음)도 다르다.
     const fbPath = new URL(request.url).pathname.replace(/\/+$/, '');
     const isFeedback = fbPath === '/feedback' || fbPath === '/feedback/push' || fbPath === '/feedback/inbox';
+
+    // 홈 화면 위젯 (widget.js) — 공부 시간 받기 · 공개 요약. 요약(/widget/<아이디>.json)은 출처를 가리지 않는다
+    if (fbPath === '/widget' || fbPath.startsWith('/widget/')) return handleWidget(request, env, origin, ALLOWED_ORIGINS, ctx);
 
     // 계정·이용자 기록 (account.js) — 앱들이 옛 Firebase 대신 이 창구를 쓴다
     const isAcct = fbPath.startsWith('/auth/') || fbPath === '/db' || fbPath.startsWith('/db/');

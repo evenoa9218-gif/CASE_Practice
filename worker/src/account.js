@@ -20,7 +20,7 @@ const ROOTS2 = ['criminal/users', 'public/users'];          // 선택형 형사�
 const ROOTS1 = ['users', 'notes_users', 'case_users'];      // 선택형 민사법 · 암기장 · 사례형·기록형
 const SHARED = ['edits', 'feedbacks'];                      // 선택형 문항 고침(모두가 함께 본다) · 옛 문항별 의견
 const APPS = ['HUB', 'MCQ', 'CASE', 'RECORD', 'NOTES'];
-const ID_RE = /^[A-Za-z0-9가-힣_-]{2,20}$/;                 // 앱들이 길에 넣을 때 바꾸는 글자(. # $ [ ] /)는 처음부터 안 받는다
+export const ID_RE = /^[A-Za-z0-9가-힣_-]{2,20}$/;                 // 앱들이 길에 넣을 때 바꾸는 글자(. # $ [ ] /)는 처음부터 안 받는다
 const MAX_ROW = 1800000;                                    // D1 한 줄 2MB 한도 아래
 const MAX_DEPTH = 30;
 const PBKDF2_ROUNDS = 100000;                               // Workers 가 받아 주는 최대
@@ -62,7 +62,7 @@ function sameStr(a, b) {
   return d === 0;
 }
 const pwOk = (pw) => typeof pw === 'string' && pw.length >= 4 && pw.length <= 72;
-const kstDay = (t = Date.now()) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
+export const kstDay = (t = Date.now()) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
 
 async function newSession(db, uid, request) {
   const token = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -73,8 +73,11 @@ async function newSession(db, uid, request) {
 const bearer = (request) => (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
 
 async function sessionOf(request, db) {
-  const tok = bearer(request);
-  if (!/^[0-9a-f]{64}$/.test(tok)) return null;
+  return sessionByToken(db, bearer(request));
+}
+// 표(토큰)를 머리글이 아니라 본문으로 받는 창구도 있다 — 위젯 이용시간 보내기(widget.js)
+export async function sessionByToken(db, tok) {
+  if (typeof tok !== 'string' || !/^[0-9a-f]{64}$/.test(tok)) return null;
   const th = await sha256(tok);
   const r = await db.prepare(
     `SELECT s.th, s.uid, a.name, a.status, a.admin, a.last_seen FROM sessions s JOIN accounts a ON a.id = s.uid WHERE s.th = ?`,

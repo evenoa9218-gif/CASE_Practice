@@ -49,6 +49,14 @@ type = "ratelimit"
 namespace_id = "1003"
 simple = { limit = 90, period = 60 }
 
+# 홈 화면 위젯 공개 요약(/widget/<아이디>.json). 누구나 부를 수 있는 창구라 IP별로 묶는다.
+# 2분간 간직한 답(캐시)은 이 횟수에 들지 않는다.
+[[unsafe.bindings]]
+name = "WIDGET_LIMIT"
+type = "ratelimit"
+namespace_id = "1004"
+simple = { limit = 60, period = 60 }
+
 # API 키는 여기 적지 않는다. 배포 후 아래로 넣는다:
 #   npx wrangler secret put ANTHROPIC_API_KEY
 
