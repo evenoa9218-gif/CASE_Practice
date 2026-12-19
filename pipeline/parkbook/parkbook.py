@@ -27,12 +27,12 @@ import collections, functools, glob, io, json, os, re, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 _IN_REPO = os.path.basename(os.path.dirname(HERE)) == 'pipeline'      # 저장소(CASE_Practice\pipeline\parkbook) 안에서 돌 때
 # 자리는 환경변수로 바꿀 수 있다. 저장소 안에서는 저장소 것을, PC 작업 폴더(_civil\tools)에서는 옛 자리를 쓴다.
-CASE = os.environ.get('PARK_CASE') or (os.path.dirname(os.path.dirname(HERE)) if _IN_REPO else r'C:\Users\82109\CASE_Practice')
-OUT = os.environ.get('PARK_OUT') or (os.path.join(CASE, 'pipeline', 'work', 'parkbook') if _IN_REPO else r'C:\Users\82109\_civil\out')
+CASE = os.environ.get('PARK_CASE') or (os.path.dirname(os.path.dirname(HERE)) if _IN_REPO else r'C:\작업\변호사시험\앱\CASE_Practice')
+OUT = os.environ.get('PARK_OUT') or (os.path.join(CASE, 'pipeline', 'work', 'parkbook') if _IN_REPO else r'C:\작업\변호사시험\작업\_civil\out')
 KEEP = os.environ.get('PARK_KEEP') or (os.path.join(HERE, 'keep') if _IN_REPO else OUT)   # 엮어 둔 글(park_pre.json)·쪽 뼈대(park_sym_*.json)
-PDF = os.environ.get('PARK_PDF') or r'C:\Users\82109\_scan\src\park25.pdf'
-SCAN = os.environ.get('PARK_SCAN') or r'C:\Users\82109\_scan\out'
-for _p in (r'C:\Users\82109\_kcase\tools', r'C:\Users\82109\_civil\tools', r'C:\Users\82109\_crim\tools') + tuple(
+PDF = os.environ.get('PARK_PDF') or r'C:\작업\변호사시험\작업\_scan\src\park25.pdf'
+SCAN = os.environ.get('PARK_SCAN') or r'C:\작업\변호사시험\작업\_scan\out'
+for _p in (r'C:\작업\변호사시험\작업\_kcase\tools', r'C:\작업\변호사시험\작업\_civil\tools', r'C:\작업\변호사시험\작업\_crim\tools') + tuple(
         x for x in (os.environ.get('PARK_TOOLS') or '').split(os.pathsep) if x):
     sys.path.insert(0, _p)
 sys.path.insert(0, HERE)

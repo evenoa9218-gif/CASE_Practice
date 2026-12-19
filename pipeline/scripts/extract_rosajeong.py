@@ -27,7 +27,7 @@ import rosajeong_ocr_fixes
 from paths import CASEBOOK
 
 PDF = Path(os.environ.get(
-    "ROSAJEONG_PDF", r"D:\pdf\사례\민사법\(26.02)[정연석] 로사정.pdf"))
+    "ROSAJEONG_PDF", r"C:\작업\변호사시험\pdf\1. 민사법\사례\(26.02)[정연석] 로사정.pdf"))
 OUT = CASEBOOK / "rosajeong_cases.json"
 VERIFY = CASEBOOK / "rosajeong_verify.txt"
 

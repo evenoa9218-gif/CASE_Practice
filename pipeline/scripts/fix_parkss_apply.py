@@ -10,8 +10,8 @@ import io, json, sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import parkss_text_fixes as F
 
-SRC = r"C:\Users\82109\CASE_Practice\pipeline\casebook\parkss_basic_cases.json"
-REP = r"C:\Users\82109\CASE_Practice\pipeline\work\_parkss_fix_report.txt"
+SRC = r"C:\작업\변호사시험\앱\CASE_Practice\pipeline\casebook\parkss_basic_cases.json"
+REP = r"C:\작업\변호사시험\앱\CASE_Practice\pipeline\work\_parkss_fix_report.txt"
 
 write = "--write" in sys.argv
 cases = json.load(io.open(SRC, encoding="utf-8"))

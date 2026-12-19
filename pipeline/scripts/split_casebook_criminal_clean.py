@@ -19,7 +19,7 @@ import fitz
 
 from paths import CASEBOOK
 
-PDF = Path(r"D:/pdf/사례/형사법/(25.04)[조균석·강수진·이효진] 형사법 사례형 해설.pdf")
+PDF = Path(r"C:/작업/변호사시험/pdf/3. 형사법/사례/(25.04)[조균석·강수진·이효진] 형사법 사례형 해설.pdf")
 OUT = CASEBOOK / "criminal_casebook_blocks.json"
 BOOK = "형사법 사례형 해설"
 AUTHOR = "조균석·강수진·이효진"

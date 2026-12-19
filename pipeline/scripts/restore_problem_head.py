@@ -33,7 +33,7 @@ from clean_text import clean_hwp
 from extract_exam_plans import hwp_text
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = Path(r"C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf\모의고사 기출문제, 모범답안")
+RAW = Path(r"C:\작업\변호사시험\pdf\5. 변시·모의 기출\모의고사 기출문제, 모범답안(과목별)")
 
 # (시험 id, 과목, 원본 hwp 경로, 앞머리가 시작하는 자리, 끝나는 자리)
 # 시작·끝을 글자로 못박는다. 앞쪽에는 시험지 제목과 답안지 유의사항 꼬리가

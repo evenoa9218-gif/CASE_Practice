@@ -198,7 +198,7 @@ set HWP5TXT=C:\Python312\Scripts\hwp5txt.exe
 
 2단계 이후(`source/`부터 앱 데이터까지)는 원본 없이 저장소만으로 돌아간다.
 
-기본값은 원 작업 PC(`C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf\...`) 기준이다.
+기본값은 원 작업 PC(`C:\작업\변호사시험\pdf\6. 공통·기타\...`) 기준이다.
 [`scripts/paths.py`](scripts/paths.py) 참고.
 
 ---
@@ -220,7 +220,7 @@ set HWP5TXT=C:\Python312\Scripts\hwp5txt.exe
 
 286사례의 사례집 모범답안(`민사법_박승수_NNN_사례.json`)은 `build_parkss_민사법.py` 가 아니라
 쪽 그림 대조 도구 `parkbook/parkbook.py` 가 만든 것이다. 2026-12-08 까지 PC 작업 폴더
-(`C:\Users\82109\_civil\tools`)에만 있던 것을 손 교정 표와 함께 저장소로 옮겼다.
+(`C:\작업\변호사시험\작업\_civil\tools`)에만 있던 것을 손 교정 표와 함께 저장소로 옮겼다.
 
 ```bash
 cd pipeline/parkbook

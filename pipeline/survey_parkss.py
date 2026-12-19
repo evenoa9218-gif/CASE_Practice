@@ -3,7 +3,7 @@
 # 고치기 전에 각 유형이 몇 건인지부터 센다.
 import io, os, re, json, collections
 
-D = r"C:\Users\82109\CASE_Practice\data\민사법\exams"
+D = r"C:\작업\변호사시험\앱\CASE_Practice\data\민사법\exams"
 files = sorted(f for f in os.listdir(D) if "박승수" in f and f.endswith(".json"))
 
 cnt = collections.Counter()
@@ -73,7 +73,7 @@ for fn in files:
     if not pt.strip():
         note("⑥ problemText 비어 있음", fn)
 
-out = io.open(r"C:\Users\82109\CASE_Practice\pipeline\_survey.txt", "w", encoding="utf-8")
+out = io.open(r"C:\작업\변호사시험\앱\CASE_Practice\pipeline\_survey.txt", "w", encoding="utf-8")
 out.write("박승수 파일 %d개\n\n" % len(files))
 for k in sorted(cnt, key=lambda x: -cnt[x]):
     out.write("%-28s %4d건\n" % (k, cnt[k]))

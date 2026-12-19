@@ -9,7 +9,7 @@ READ = ['(5점)', '[권대법정남]', '(2점)', '(1점)', '— 재항변', '—
         '(3점)', '(7점)', '(2점)', '(2점)', '(+1점)', '(+1점)', '(2점)', '(5점)', '— 본안요건', '(2점)',
         '(2점)', '(6점)', '[성진참침제]', '(+1점)', '[권율액반범방기]', '[권율액반범방기]', '(2점)']
 _here = os.path.dirname(os.path.abspath(__file__))
-_f = next((f for f in (os.path.join(_here, 'keep', 'park_tags_v1.json'), os.path.join(r'C:\Users\82109\_civil\out', 'park_tags_v1.json')) if os.path.exists(f)), None)
+_f = next((f for f in (os.path.join(_here, 'keep', 'park_tags_v1.json'), os.path.join(r'C:\작업\변호사시험\작업\_civil\out', 'park_tags_v1.json')) if os.path.exists(f)), None)
 _tags = json.load(io.open(_f, encoding='utf-8'))
 assert len(_tags) == len(READ) == 57, (len(_tags), len(READ))
 TAG_TEXT = {}

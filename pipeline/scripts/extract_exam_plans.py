@@ -32,12 +32,12 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "pipeline" / "casebook" / "exam_plans.json"
 
 SRC_DIRS = {
-    "민사법": r"C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf\모의고사 기출문제, 모범답안\민사법\문제\사례형",
-    "공법": r"C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf\모의고사 기출문제, 모범답안\공법\문제\사례형",
-    "형사법": r"C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf\모의고사 기출문제, 모범답안\형사법\문제\사례형",
+    "민사법": r"C:\작업\변호사시험\pdf\5. 변시·모의 기출\모의고사 기출문제, 모범답안(과목별)\민사법\문제\사례형",
+    "공법": r"C:\작업\변호사시험\pdf\5. 변시·모의 기출\모의고사 기출문제, 모범답안(과목별)\공법\문제\사례형",
+    "형사법": r"C:\작업\변호사시험\pdf\5. 변시·모의 기출\모의고사 기출문제, 모범답안(과목별)\형사법\문제\사례형",
 }
 
-HWP5PROC = r"C:\Users\82109\AppData\Local\Programs\Python\Python312\Scripts\hwp5proc.exe"
+HWP5PROC = r"C:\Users\eveno\AppData\Local\Programs\Python\Python312\Scripts\hwp5proc.exe"
 
 # 문항 표제. 「제1문」·「제1문의 2」가 보통이지만 2013년 모의고사 두 회차는
 # 「〈 제 1-2 문 〉」처럼 붙임표를 쓴다. 이걸 못 잡으면 본문 표제가 통째로 사라지고,

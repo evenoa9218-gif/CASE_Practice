@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""박승수 「민법 기본사례」 286사례를 CASE_Practice 민사법 데이터에 얹는다.
 
-    set CASE_PDF_ROOT=D:\pdf
+    set CASE_PDF_ROOT=C:\작업\변호사시험\pdf
     python parse_parkss_toc.py
     python extract_parkss.py
     python build_parkss_민사법.py

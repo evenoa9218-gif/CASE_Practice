@@ -29,10 +29,10 @@ def _env(name, default):
 
 # 원본 hwp/pdf 기출자료 루트. 하위에 과목별 문제/채점기준표/사례집 폴더가 있다.
 RAW = _env("CASE_RAW",
-           r"C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf\모의고사 기출문제, 모범답안")
+           r"C:\작업\변호사시험\pdf\5. 변시·모의 기출\모의고사 기출문제, 모범답안(과목별)")
 
 # 변환 전 원본 PDF 루트 (RAW의 상위)
-PDF_ROOT = _env("CASE_PDF_ROOT", r"C:\Users\82109\Desktop\2026\변시대비 자료 및 pdf")
+PDF_ROOT = _env("CASE_PDF_ROOT", r"C:\작업\변호사시험\pdf\6. 공통·기타")
 
 # 중간 산출물 작업 폴더. 재생성 가능하므로 커밋하지 않는다(.gitignore).
 WORK = _env("CASE_WORK", str(PIPELINE / "work"))
@@ -40,10 +40,10 @@ WORK = _env("CASE_WORK", str(PIPELINE / "work"))
 # pyhwp의 hwp5txt 실행파일 (hwp → txt 추출 단계에서만 필요)
 HWP5TXT = os.environ.get(
     "HWP5TXT",
-    r"C:\Users\82109\AppData\Local\Programs\Python\Python312\Scripts\hwp5txt.exe")
+    r"C:\Users\eveno\AppData\Local\Programs\Python\Python312\Scripts\hwp5txt.exe")
 
 # MCQ(선택형) 저장소 로컬 경로 — fix_mcq_paths.py 등 MCQ 보수 스크립트 전용
-MCQ_REPO = _env("MCQ_REPO", r"C:\Users\82109\Desktop\2026\projects\MCQ")
+MCQ_REPO = _env("MCQ_REPO", r"C:\작업\변호사시험\앱\MCQ_check")
 
 for _d in (WORK,):
     _d.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""박승수 「민법 기본사례」(2025) PDF → pipeline/casebook/parkss_basic_cases.json
 
-    set CASE_PDF_ROOT=D:\pdf
+    set CASE_PDF_ROOT=C:\작업\변호사시험\pdf
     python parse_parkss_toc.py     # 먼저 목차(사례 경계의 뼈대)
     python extract_parkss.py
 

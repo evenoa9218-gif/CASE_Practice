@@ -18,7 +18,7 @@ from extract_rosajeong import normalize
 from paths import CASEBOOK, WORK
 
 PDF = Path(os.environ.get(
-    "ROSAJEONG_PDF", r"D:\pdf\사례\민사법\(26.02)[정연석] 로사정.pdf"))
+    "ROSAJEONG_PDF", r"C:\작업\변호사시험\pdf\1. 민사법\사례\(26.02)[정연석] 로사정.pdf"))
 OUT = Path(WORK) / "verify"
 DPI, ROWS, CTX = 150, 24, 210
 
