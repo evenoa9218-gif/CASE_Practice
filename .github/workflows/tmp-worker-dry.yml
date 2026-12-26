@@ -1,0 +1,19 @@
+name: 임시 확인 (서버 묶기)
+on:
+  push:
+    branches: [claude/worker-cloud-deploy]
+permissions:
+  contents: read
+jobs:
+  dry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22}
+      - run: npm ci
+      - run: npx wrangler deploy --dry-run
