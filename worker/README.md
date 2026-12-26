@@ -4,8 +4,8 @@
 
 앱은 GitHub Pages에 정적으로 올라가므로 API 키를 둘 곳이 없다 — 공개 저장소라
 올리는 즉시 노출된다. 그래서 키는 이 Worker의 secret에만 두고, 앱은 답안을
-여기로 보내 결과만 받는다. 피드백은 [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md)의
-프라이버시 경계에 따라 **기기 로컬에만** 저장된다.
+여기로 보내 결과만 받는다. 피드백은 기기와 로그인한 계정의 서버 자리에
+저장된다([`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md)의 데이터 표).
 
 ---
 
