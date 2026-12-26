@@ -1,22 +1,17 @@
 name: 채점·계정 서버 배포
 
 # PC 없이 worker/ 를 Cloudflare 에 올린다(PC 의 `npx wrangler deploy` 와 같은 일).
-# 자동으로 돌지 않는다 — SOL 이 배포를 허락한 뒤 Actions 탭이나 Claude 가 main 에서 손으로 돌린다(docs/SECURITY.md).
+# worker/ 코드가 main 에 들어왔다고 저절로 올라가지 않는다. SOL 이 배포를 허락한 뒤에만(docs/SECURITY.md)
+#   1) worker/DEPLOY.txt 에 한 줄 적어 main 에 올리거나   2) Actions 탭에서 「Run workflow」 를 누른다.
+# 새 표가 있으면 DEPLOY.txt 에 `migration: 0008_이름.sql` 줄을 둔다. 배포한 다음 그 줄은 지운다.
 # 필요한 저장소 시크릿: CLOUDFLARE_API_TOKEN(「Edit Cloudflare Workers」 + D1 Edit), CLOUDFLARE_ACCOUNT_ID
 #
 # 이 저장소는 공개라 실행 기록도 누구나 본다. 표의 내용(이용자·의견·기록)을 찍는 명령은 여기 넣지 않는다.
 on:
+  push:
+    branches: [main]
+    paths: ['worker/DEPLOY.txt']
   workflow_dispatch:
-    inputs:
-      do:
-        description: 할 일
-        type: choice
-        options: [미리보기(올리지 않음), 배포]
-        default: 미리보기(올리지 않음)
-      migration:
-        description: 배포 전에 한 번 넣을 표 파일 이름 (예 0008_x.sql, 없으면 비움)
-        type: string
-        default: ''
 
 permissions:
   contents: read
@@ -30,29 +25,29 @@ jobs:
     defaults:
       run:
         working-directory: worker
-    env:
-      WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: {node-version: 22}
+      - name: 시크릿 확인
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: '[ -n "$TOKEN" ] && [ -n "$ACCOUNT" ] || { echo "::error::Cloudflare 시크릿이 없어 올리지 않음"; exit 1; }'
       - run: npm ci
-      - name: 미리보기
+      - name: 묶어 보기
         run: npx wrangler deploy --dry-run
-      - name: 표 넣기
-        if: inputs.do == '배포' && inputs.migration != ''
+      - name: 표 넣기 (DEPLOY.txt 에 적힌 것만)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          FILE: ${{ inputs.migration }}
         run: |
-          [[ "$FILE" =~ ^[0-9]{4}_[a-z0-9_]+\.sql$ && -f "migrations/$FILE" ]] || { echo "::error::migrations/ 에 없는 이름"; exit 1; }
-          npx wrangler d1 execute grade-usage --remote --yes --file "migrations/$FILE" > /dev/null
+          f=$(sed -n 's/^migration:[[:space:]]*//p' DEPLOY.txt | tr -d '\r' | head -1)
+          [ -z "$f" ] && { echo "넣을 표 없음"; exit 0; }
+          [[ "$f" =~ ^[0-9]{4}_[a-z0-9_]+\.sql$ && -f "migrations/$f" ]] || { echo "::error::migrations/ 에 없는 이름"; exit 1; }
+          npx wrangler d1 execute grade-usage --remote --yes --file "migrations/$f" > /dev/null
       - name: 배포
-        if: inputs.do == '배포'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN 시크릿이 없음"; exit 1; }
-          npx wrangler deploy
+        run: npx wrangler deploy

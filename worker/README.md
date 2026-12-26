@@ -21,6 +21,9 @@ npx wrangler deploy
 npx wrangler secret put ANTHROPIC_API_KEY   # 붙여넣기 (화면에 안 보인다)
 ```
 
+PC 없이 올리려면 GitHub Actions 「채점·계정 서버 배포」(`.github/workflows/worker-deploy.yml`)를 쓴다 — `worker/DEPLOY.txt` 를 고쳐
+main 에 올리면 돌고, 저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 가 있어야 한다.
+
 배포되면 `https://case-grader.<계정>.workers.dev` 같은 주소가 나온다.
 그 주소를 앱의 `index.html` 안 `GRADER_URL`에 넣고 커밋하면 채점 버튼이 켜진다.
 `GRADER_URL`이 비어 있으면 앱은 채점 기능을 숨긴 채 그대로 동작한다.
