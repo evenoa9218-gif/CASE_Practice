@@ -359,17 +359,18 @@ async function handlePushSubscribe(request, env, origin) {
         return fbJson({ ok: true, status: 'off' }, origin);
       }
       const cid = fbCid(b?.cid), uid = clip(b?.uid, 60) || null;
-      if (!cid && !uid) return fail(400, '의견을 보낸 적이 없는 기기');
+      const vuid = (await verifiedUid(request, env)) || null;
+      if (!cid && !uid && !vuid) return fail(400, '의견을 보낸 적이 없는 기기');
       const n = await env.USAGE_DB.prepare(`SELECT count(*) AS n FROM fb_reply_subs`).first();
       if (Number(n?.n || 0) >= REPLY_SUBS_MAX) {
         const had = await env.USAGE_DB.prepare(`SELECT id FROM fb_reply_subs WHERE endpoint = ?`).bind(endpoint).first();
         if (!had) return fail(429, '알림을 켠 기기가 너무 많습니다');
       }
       await env.USAGE_DB.prepare(
-        `INSERT INTO fb_reply_subs (endpoint, p256dh, auth, cid, uid) VALUES (?1, ?2, ?3, ?4, ?5)
-         ON CONFLICT(endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, cid = COALESCE(?4, cid), uid = ?5`,
-      ).bind(endpoint, p256dh, auth, cid, uid).run();
-      return fbJson({ ok: true, status: 'active' }, origin);
+        `INSERT INTO fb_reply_subs (endpoint, p256dh, auth, cid, uid, vuid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT(endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, cid = COALESCE(?4, cid), uid = ?5, vuid = ?6`,
+      ).bind(endpoint, p256dh, auth, cid, uid, vuid).run();
+      return fbJson({ ok: true, status: 'active', acct: !!vuid }, origin);
     } catch (e) {
       console.error('reply subscribe failed', e?.message);
       return fail(500, '알림을 켜지 못했습니다');
@@ -395,6 +396,15 @@ async function handlePushSubscribe(request, env, origin) {
 // 앱을 닫아 두어도 온다. 받는 조건은 답장함(/feedback/inbox)과 같다: cid 가 맞거나, cid 없는 옛 의견은 로그인 ID.
 // 표는 처음 쓸 때 만든다(migrations/0006 과 같은 글) — 노트북에서 마이그레이션을 따로 돌리지 않아도 되게.
 const REPLY_SUBS_MAX = 3000;
+// 로그인 표가 맞으면 그 계정 아이디(2026-12-24). 의견은 보낸 브라우저 표식(cid)으로만 돌려주었는데, 그러면
+// 같은 사람이라도 다른 기기·폰 홈 화면 앱(사파리와 저장소가 따로)에서는 답장을 못 받았다. 표로 확인된 아이디만 믿는다.
+async function verifiedUid(request, env) {
+  const tok = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!tok || !env.USAGE_DB) return '';
+  const s = await sessionByToken(env.USAGE_DB, tok).catch(() => null);
+  return s && s.status === 'active' ? String(s.uid) : '';
+}
+
 let replySubsOnce = null;
 function replySubsReady(env) {
   if (!replySubsOnce) {
@@ -403,8 +413,11 @@ function replySubsReady(env) {
          id INTEGER PRIMARY KEY AUTOINCREMENT,
          ts TEXT NOT NULL DEFAULT (datetime('now')),
          endpoint TEXT NOT NULL UNIQUE, p256dh TEXT NOT NULL, auth TEXT NOT NULL,
-         cid TEXT, uid TEXT, last_ok TEXT, last_err TEXT)`,
-    ).run().catch((e) => { replySubsOnce = null; throw e; });
+         cid TEXT, uid TEXT, last_ok TEXT, last_err TEXT, vuid TEXT)`,
+    ).run()
+      // 옛 표에는 vuid(로그인 표로 확인된 아이디) 칸이 없다 — 있으면 오류가 나니 무시한다
+      .then(() => env.USAGE_DB.prepare(`ALTER TABLE fb_reply_subs ADD COLUMN vuid TEXT`).run().catch(() => {}))
+      .catch((e) => { replySubsOnce = null; throw e; });
   }
   return replySubsOnce;
 }
@@ -416,7 +429,7 @@ async function notifyReply(env, id, reply) {
     if (!f) return;
     const subs = (await env.USAGE_DB.prepare(
       `SELECT id, endpoint, p256dh, auth FROM fb_reply_subs
-       WHERE (?1 != '' AND cid = ?1) OR (?1 = '' AND ?2 != '' AND uid = ?2) LIMIT 20`,
+       WHERE (?1 != '' AND cid = ?1) OR (?1 = '' AND ?2 != '' AND uid = ?2) OR (?2 != '' AND vuid = ?2) LIMIT 20`,
     ).bind(f.cid || '', f.user || '').all()).results || [];
     const payload = {
       reply: true, id, kind: f.kind || '', mine: f.text || '', ts: new Date().toISOString(),
@@ -450,6 +463,7 @@ const fbCid = (v) => (typeof v === 'string' && /^[a-z0-9]{16,40}$/.test(v) ? v :
 //   GET  /feedback/inbox?…&all=1       받은 답장 모두(확인한 것 포함, 최근 30개) — 「받은 답장」 창
 //   POST /feedback/inbox {id,cid,uid}  「확인」 — 다시 띄우지 않는다
 // cid 가 맞는 답장, 또는 cid 가 없는 옛 의견(표식을 만들기 전 #1~)은 로그인 ID 가 맞는 답장만 준다.
+// 로그인 표(Authorization)가 맞으면 그 계정으로 보낸 의견의 답장도 준다 — 다른 기기에서도 받는다(2026-12-24).
 // ⚠ 로그인 ID 는 누구나 칠 수 있는 이름이다. 그래서 cid 가 있는 의견은 ID 로는 내주지 않는다.
 async function handleFeedbackInbox(request, env, origin) {
   const fail = (status, msg) => bad(status, msg, origin, FEEDBACK_ORIGINS);
@@ -466,8 +480,10 @@ async function handleFeedbackInbox(request, env, origin) {
   else return fail(405, '지원하지 않는 방식');
   const cid = fbCid(p?.cid) || '';
   const uid = clip(p?.uid, 60);
-  if (!cid && !uid) return fbJson({ replies: [] }, origin);
-  const mine = `(cid = ?1 OR (cid IS NULL AND ?2 != '' AND user = ?2))`;
+  const vuid = await verifiedUid(request, env);
+  if (!cid && !uid && !vuid) return fbJson({ replies: [] }, origin);
+  // 이 브라우저가 보낸 것(cid), cid 없는 옛 의견은 로그인 ID, 그리고 로그인 표로 확인된 아이디로 보낸 것 — 어느 기기에서 봐도 같다
+  const mine = `(cid = ?1 OR (cid IS NULL AND ?2 != '' AND user = ?2) OR (?3 != '' AND user = ?3))`;
   try {
     if (request.method === 'GET') {
       const rows = await env.USAGE_DB.prepare(p?.all
@@ -475,14 +491,14 @@ async function handleFeedbackInbox(request, env, origin) {
            WHERE reply IS NOT NULL AND ${mine} ORDER BY reply_ts DESC, id DESC LIMIT 30`
         : `SELECT id, ts, kind, substr(text, 1, 300) AS text, reply, reply_ts FROM feedback
            WHERE reply IS NOT NULL AND reply_seen IS NULL AND ${mine} ORDER BY id LIMIT 10`,
-      ).bind(cid, uid).all();
+      ).bind(cid, uid, vuid).all();
       return fbJson({ replies: rows.results || [] }, origin);
     }
     const id = Number(p?.id);
     if (!Number.isInteger(id) || id < 1) return fail(400, '알 수 없는 의견');
     await env.USAGE_DB.prepare(
-      `UPDATE feedback SET reply_seen = datetime('now') WHERE id = ?3 AND ${mine}`,
-    ).bind(cid, uid, id).run();
+      `UPDATE feedback SET reply_seen = datetime('now') WHERE id = ?4 AND ${mine}`,
+    ).bind(cid, uid, vuid, id).run();
     return fbJson({ ok: true }, origin);
   } catch (e) {
     console.error('feedback inbox failed', e?.message);
